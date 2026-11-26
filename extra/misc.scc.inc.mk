@@ -30,7 +30,7 @@ debug/scc:
 
 .PHONY: scc
 scc:
-	SCC_FILES_TMP=($(filter-out $(SCC_FILES_FILTER_OUT), $(SCC_FILES))); \
+	SCC_FILES_TMP=($(sort $(filter-out $(SCC_FILES_FILTER_OUT), $(SCC_FILES)))); \
 	[[ "$${#SCC_FILES_TMP[@]}" = "0" ]] || { \
 		$(SCC) $(SCC_FLAGS) $${SCC_FILES_TMP[@]}; \
 	}

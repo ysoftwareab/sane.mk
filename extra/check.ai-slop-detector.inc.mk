@@ -48,7 +48,7 @@ debug/ai-slop-detector:
 
 .PHONY: check/ai-slop-detector
 check/ai-slop-detector:
-	AI_SLOP_DETECTOR_FILES_TMP=($(filter-out $(AI_SLOP_DETECTOR_FILES_FILTER_OUT), $(AI_SLOP_DETECTOR_FILES))); \
+	AI_SLOP_DETECTOR_FILES_TMP=($(sort $(filter-out $(AI_SLOP_DETECTOR_FILES_FILTER_OUT), $(AI_SLOP_DETECTOR_FILES)))); \
 	[[ "$${#AI_SLOP_DETECTOR_FILES_TMP[@]}" = "0" ]] || { \
 		$(AI_SLOP_DETECTOR) $(AI_SLOP_DETECTOR_FLAGS) --project .; \
 	}

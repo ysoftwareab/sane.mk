@@ -33,7 +33,7 @@ debug/pytest:
 
 .PHONY: test/pytest
 test/pytest:
-	PYTEST_FILES_TMP=($(filter-out $(PYTEST_FILES_FILTER_OUT), $(PYTEST_FILES))); \
+	PYTEST_FILES_TMP=($(sort $(filter-out $(PYTEST_FILES_FILTER_OUT), $(PYTEST_FILES)))); \
 	[[ "$${#PYTEST_FILES_TMP[@]}" = "0" ]] || { \
 		$(PYTEST) $(PYTEST_FLAGS) $${PYTEST_FILES_TMP[@]}; \
 	}

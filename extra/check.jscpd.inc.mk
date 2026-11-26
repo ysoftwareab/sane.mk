@@ -36,7 +36,7 @@ debug/jscpd:
 
 .PHONY: check/jscpd
 check/jscpd:
-	JSCPD_FILES_TMP=($(filter-out $(JSCPD_FILES_FILTER_OUT), $(JSCPD_FILES))); \
+	JSCPD_FILES_TMP=($(sort $(filter-out $(JSCPD_FILES_FILTER_OUT), $(JSCPD_FILES)))); \
 	[[ "$${#JSCPD_FILES_TMP[@]}" = "0" ]] || { \
 		$(JSCPD) $(JSCPD_FLAGS) $${JSCPD_FILES_TMP[@]}; \
 	}

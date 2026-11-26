@@ -31,7 +31,7 @@ debug/actionlint:
 
 .PHONY: check/actionlint
 check/actionlint:
-	ACTIONLINT_FILES_TMP=($(filter-out $(ACTIONLINT_FILES_FILTER_OUT), $(ACTIONLINT_FILES))); \
+	ACTIONLINT_FILES_TMP=($(sort $(filter-out $(ACTIONLINT_FILES_FILTER_OUT), $(ACTIONLINT_FILES)))); \
 	[[ "$${#ACTIONLINT_FILES_TMP[@]}" = "0" ]] || { \
 		[[ "$(MAKE_PATH)" != "$(GIT_ROOT)" ]] || { \
 			[[ -e .github/actionlint.yaml ]] || $(MAKE_DASH_F) .github/actionlint.yaml; \

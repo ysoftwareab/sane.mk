@@ -60,7 +60,7 @@ debug/bats:
 
 .PHONY: test/bats
 test/bats:
-	BATS_FILES_TMP=($(filter-out $(BATS_FILES_FILTER_OUT), $(BATS_FILES))); \
+	BATS_FILES_TMP=($(sort $(filter-out $(BATS_FILES_FILTER_OUT), $(BATS_FILES)))); \
 	[[ "$${#BATS_FILES_TMP[@]}" = "0" ]] || { \
 		$(BATS_VARS) $(BATS) $(BATS_FLAGS) $${BATS_FILES_TMP[@]}; \
 	}

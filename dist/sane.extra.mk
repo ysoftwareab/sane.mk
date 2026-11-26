@@ -1800,7 +1800,7 @@ debug/actionlint:
 
 .PHONY: check/actionlint
 check/actionlint:
-	ACTIONLINT_FILES_TMP=($(filter-out $(ACTIONLINT_FILES_FILTER_OUT), $(ACTIONLINT_FILES))); \
+	ACTIONLINT_FILES_TMP=($(sort $(filter-out $(ACTIONLINT_FILES_FILTER_OUT), $(ACTIONLINT_FILES)))); \
 	[[ "$${#ACTIONLINT_FILES_TMP[@]}" = "0" ]] || { \
 		[[ "$(MAKE_PATH)" != "$(GIT_ROOT)" ]] || { \
 			[[ -e .github/actionlint.yaml ]] || $(MAKE_DASH_F) .github/actionlint.yaml; \
@@ -1856,7 +1856,7 @@ debug/editorconfig-checker:
 .PHONY: check/editorconfig-checker
 check/editorconfig-checker:
 	EDITORCONFIG_CHECKER_FILES_TMP=( \
-		$(filter-out $(EDITORCONFIG_CHECKER_FILES_FILTER_OUT), $(EDITORCONFIG_CHECKER_FILES))); \
+		$(sort $(filter-out $(EDITORCONFIG_CHECKER_FILES_FILTER_OUT), $(EDITORCONFIG_CHECKER_FILES)))); \
 	[[ "$${#EDITORCONFIG_CHECKER_FILES_TMP[@]}" = "0" ]] || { \
 		$(EDITORCONFIG_CHECKER) -exclude "$(EDITORCONFIG_CHECKER_EXCLUDE)" $(EDITORCONFIG_CHECKER_FLAGS) \
 			$${EDITORCONFIG_CHECKER_FILES_TMP[@]} 2>&1 \
@@ -1910,7 +1910,7 @@ debug/jscpd:
 
 .PHONY: check/jscpd
 check/jscpd:
-	JSCPD_FILES_TMP=($(filter-out $(JSCPD_FILES_FILTER_OUT), $(JSCPD_FILES))); \
+	JSCPD_FILES_TMP=($(sort $(filter-out $(JSCPD_FILES_FILTER_OUT), $(JSCPD_FILES)))); \
 	[[ "$${#JSCPD_FILES_TMP[@]}" = "0" ]] || { \
 		$(JSCPD) $(JSCPD_FLAGS) $${JSCPD_FILES_TMP[@]}; \
 	}
@@ -1969,7 +1969,7 @@ debug/markdownlint:
 
 .PHONY: check/markdownlint
 check/markdownlint:
-	MARKDOWNLINT_FILES_TMP=($(filter-out $(MARKDOWNLINT_FILES_FILTER_OUT), $(MARKDOWNLINT_FILES))); \
+	MARKDOWNLINT_FILES_TMP=($(sort $(filter-out $(MARKDOWNLINT_FILES_FILTER_OUT), $(MARKDOWNLINT_FILES)))); \
 	[[ "$${#MARKDOWNLINT_FILES_TMP[@]}" = "0" ]] || { \
 		[[ "$(MAKE_PATH)" != "$(GIT_ROOT)" ]] || { \
 			[[ -e .markdownlint.json ]] \
@@ -2049,7 +2049,7 @@ debug/ruff:
 
 .PHONY: check/ruff
 check/ruff:
-	RUFF_FILES_TMP=($(filter-out $(RUFF_FILES_FILTER_OUT), $(RUFF_FILES))); \
+	RUFF_FILES_TMP=($(sort $(filter-out $(RUFF_FILES_FILTER_OUT), $(RUFF_FILES)))); \
 	[[ "$${#RUFF_FILES_TMP[@]}" = "0" ]] || { \
 		$(RUFF) check --diff $(RUFF_FLAGS) $${RUFF_FILES_TMP[@]} || { \
 			[[ -z "$${GITHUB_ACTIONS:-}" ]] || \
@@ -2123,7 +2123,7 @@ debug/shellcheck:
 
 .PHONY: check/shellcheck
 check/shellcheck:
-	SHELLCHECK_FILES_TMP=($(filter-out $(SHELLCHECK_FILES_FILTER_OUT), $(SHELLCHECK_FILES))); \
+	SHELLCHECK_FILES_TMP=($(sort $(filter-out $(SHELLCHECK_FILES_FILTER_OUT), $(SHELLCHECK_FILES)))); \
 	[[ "$${#SHELLCHECK_FILES_TMP[@]}" = "0" ]] || { \
 		[[ "$(MAKE_PATH)" != "$(GIT_ROOT)" ]] || { \
 			[[ -e .shellcheckrc ]] \
@@ -2182,7 +2182,7 @@ debug/shfmt:
 
 .PHONY: check/shfmt
 check/shfmt:
-	SHFMT_FILES_TMP=($(filter-out $(SHFMT_FILES_FILTER_OUT), $(SHFMT_FILES))); \
+	SHFMT_FILES_TMP=($(sort $(filter-out $(SHFMT_FILES_FILTER_OUT), $(SHFMT_FILES)))); \
 	[[ "$${#SHFMT_FILES_TMP[@]}" = "0" ]] || { \
 		$(SHFMT) --diff $(SHFMT_FLAGS) $${SHFMT_FILES_TMP[@]} || { \
 			$(SHFMT) --write $(SHFMT_FLAGS) $${SHFMT_FILES_TMP[@]}; \
@@ -2296,7 +2296,7 @@ debug/pyrefly:
 .PHONY: check/pyrefly
 check/pyrefly:
 ifneq (,$(wildcard pyproject.toml))
-	PYREFLY_FILES_TMP=($(filter-out $(PYREFLY_FILES_FILTER_OUT), $(PYREFLY_FILES))); \
+	PYREFLY_FILES_TMP=($(sort $(filter-out $(PYREFLY_FILES_FILTER_OUT), $(PYREFLY_FILES)))); \
 	[[ "$${#PYREFLY_FILES_TMP[@]}" = "0" ]] || { \
 		$(PYREFLY) check $(PYREFLY_FLAGS) $${PYREFLY_FILES_TMP[@]} || exit 1; \
 	}
@@ -2360,7 +2360,7 @@ debug/ty:
 .PHONY: check/ty
 check/ty:
 ifneq (,$(wildcard pyproject.toml))
-	TY_FILES_TMP=($(filter-out $(TY_FILES_FILTER_OUT), $(TY_FILES))); \
+	TY_FILES_TMP=($(sort $(filter-out $(TY_FILES_FILTER_OUT), $(TY_FILES)))); \
 	[[ "$${#TY_FILES_TMP[@]}" = "0" ]] || { \
 		$(TY) check $(TY_FLAGS) $${TY_FILES_TMP[@]} || { \
 			[[ -z "$${GITHUB_ACTIONS:-}" ]] || \
@@ -2432,7 +2432,7 @@ debug/yamllint:
 #	NOTE FileNotFoundError: [Errno 2] No such file or directory: '.gitignore'
 .PHONY: check/yamllint
 check/yamllint:
-	YAMLLINT_FILES_TMP=($(filter-out $(YAMLLINT_FILES_FILTER_OUT), $(YAMLLINT_FILES))); \
+	YAMLLINT_FILES_TMP=($(sort $(filter-out $(YAMLLINT_FILES_FILTER_OUT), $(YAMLLINT_FILES)))); \
 	[[ "$${#YAMLLINT_FILES_TMP[@]}" = "0" ]] || { \
 		[[ "$(MAKE_PATH)" != "$(GIT_ROOT)" ]] \
 			|| [[ -e .yamllint ]] \
@@ -2518,7 +2518,7 @@ debug/bats:
 
 .PHONY: test/bats
 test/bats:
-	BATS_FILES_TMP=($(filter-out $(BATS_FILES_FILTER_OUT), $(BATS_FILES))); \
+	BATS_FILES_TMP=($(sort $(filter-out $(BATS_FILES_FILTER_OUT), $(BATS_FILES)))); \
 	[[ "$${#BATS_FILES_TMP[@]}" = "0" ]] || { \
 		$(BATS_VARS) $(BATS) $(BATS_FLAGS) $${BATS_FILES_TMP[@]}; \
 	}
@@ -2560,7 +2560,7 @@ debug/pytest:
 
 .PHONY: test/pytest
 test/pytest:
-	PYTEST_FILES_TMP=($(filter-out $(PYTEST_FILES_FILTER_OUT), $(PYTEST_FILES))); \
+	PYTEST_FILES_TMP=($(sort $(filter-out $(PYTEST_FILES_FILTER_OUT), $(PYTEST_FILES)))); \
 	[[ "$${#PYTEST_FILES_TMP[@]}" = "0" ]] || { \
 		$(PYTEST) $(PYTEST_FLAGS) $${PYTEST_FILES_TMP[@]}; \
 	}
@@ -2815,7 +2815,7 @@ debug/scc:
 
 .PHONY: scc
 scc:
-	SCC_FILES_TMP=($(filter-out $(SCC_FILES_FILTER_OUT), $(SCC_FILES))); \
+	SCC_FILES_TMP=($(sort $(filter-out $(SCC_FILES_FILTER_OUT), $(SCC_FILES)))); \
 	[[ "$${#SCC_FILES_TMP[@]}" = "0" ]] || { \
 		$(SCC) $(SCC_FLAGS) $${SCC_FILES_TMP[@]}; \
 	}

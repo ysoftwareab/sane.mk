@@ -44,7 +44,7 @@ debug/ruff:
 
 .PHONY: check/ruff
 check/ruff:
-	RUFF_FILES_TMP=($(filter-out $(RUFF_FILES_FILTER_OUT), $(RUFF_FILES))); \
+	RUFF_FILES_TMP=($(sort $(filter-out $(RUFF_FILES_FILTER_OUT), $(RUFF_FILES)))); \
 	[[ "$${#RUFF_FILES_TMP[@]}" = "0" ]] || { \
 		$(RUFF) check --diff $(RUFF_FLAGS) $${RUFF_FILES_TMP[@]} || { \
 			[[ -z "$${GITHUB_ACTIONS:-}" ]] || \

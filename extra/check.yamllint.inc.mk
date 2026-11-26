@@ -43,7 +43,7 @@ debug/yamllint:
 #	NOTE FileNotFoundError: [Errno 2] No such file or directory: '.gitignore'
 .PHONY: check/yamllint
 check/yamllint:
-	YAMLLINT_FILES_TMP=($(filter-out $(YAMLLINT_FILES_FILTER_OUT), $(YAMLLINT_FILES))); \
+	YAMLLINT_FILES_TMP=($(sort $(filter-out $(YAMLLINT_FILES_FILTER_OUT), $(YAMLLINT_FILES)))); \
 	[[ "$${#YAMLLINT_FILES_TMP[@]}" = "0" ]] || { \
 		[[ "$(MAKE_PATH)" != "$(GIT_ROOT)" ]] \
 			|| [[ -e .yamllint ]] \

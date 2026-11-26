@@ -35,7 +35,7 @@ debug/shfmt:
 
 .PHONY: check/shfmt
 check/shfmt:
-	SHFMT_FILES_TMP=($(filter-out $(SHFMT_FILES_FILTER_OUT), $(SHFMT_FILES))); \
+	SHFMT_FILES_TMP=($(sort $(filter-out $(SHFMT_FILES_FILTER_OUT), $(SHFMT_FILES)))); \
 	[[ "$${#SHFMT_FILES_TMP[@]}" = "0" ]] || { \
 		$(SHFMT) --diff $(SHFMT_FLAGS) $${SHFMT_FILES_TMP[@]} || { \
 			$(SHFMT) --write $(SHFMT_FLAGS) $${SHFMT_FILES_TMP[@]}; \

@@ -45,7 +45,7 @@ debug/markdownlint:
 
 .PHONY: check/markdownlint
 check/markdownlint:
-	MARKDOWNLINT_FILES_TMP=($(filter-out $(MARKDOWNLINT_FILES_FILTER_OUT), $(MARKDOWNLINT_FILES))); \
+	MARKDOWNLINT_FILES_TMP=($(sort $(filter-out $(MARKDOWNLINT_FILES_FILTER_OUT), $(MARKDOWNLINT_FILES)))); \
 	[[ "$${#MARKDOWNLINT_FILES_TMP[@]}" = "0" ]] || { \
 		[[ "$(MAKE_PATH)" != "$(GIT_ROOT)" ]] || { \
 			[[ -e .markdownlint.json ]] \
