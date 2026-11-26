@@ -1,0 +1,42 @@
+dist/sane.extra.mk
+  h_aad1b8d8fc64af 1803,1859,1913,1972,2052,2126,2185,2299,2363,2435,2521,2563,2818
+extra/check.actionlint.inc.mk
+  h_aad1b8d8fc64af 34
+extra/check.ai-slop-detector.inc.mk
+  h_aad1b8d8fc64af 51
+extra/check.editorconfig-checker.inc.mk
+  h_aad1b8d8fc64af 37
+extra/check.jscpd.inc.mk
+  h_aad1b8d8fc64af 39
+extra/check.markdownlint.inc.mk
+  h_aad1b8d8fc64af 48
+extra/check.pyrefly.inc.mk
+  h_aad1b8d8fc64af 43
+extra/check.ruff.inc.mk
+  h_aad1b8d8fc64af 47
+extra/check.shellcheck.inc.mk
+  h_aad1b8d8fc64af 45
+extra/check.shfmt.inc.mk
+  h_aad1b8d8fc64af 38
+extra/check.ty.inc.mk
+  h_aad1b8d8fc64af 46
+extra/check.yamllint.inc.mk
+  h_aad1b8d8fc64af 46
+extra/misc.scc.inc.mk
+  h_aad1b8d8fc64af 33
+extra/test.bats.inc.mk
+  h_aad1b8d8fc64af 63
+extra/test.pytest.inc.mk
+  h_aad1b8d8fc64af 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "812affee1cbcf8df19d8ae7f97c7f2af2378c35e",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
