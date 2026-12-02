@@ -15,5 +15,5 @@ mkdir -p "${HOME}/.docker/cli-plugins"
 [[ ! -d "$(brew --prefix)/lib/docker/cli-plugins" ]] \
     || find "$(brew --prefix)/lib/docker/cli-plugins" -mindepth 1 -maxdepth 1 | while IFS= read -r f; do
         [[ -e "${HOME}/.docker/cli-plugins/$(basename "${f}")" ]] \
-        || ln -sfn "${f}" "${HOME}/.docker/cli-plugins/$(basename "${f}")"
+            || ln -sfn "${f}" "${HOME}/.docker/cli-plugins/$(basename "${f}")"
     done
