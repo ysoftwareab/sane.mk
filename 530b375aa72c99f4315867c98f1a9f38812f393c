@@ -1,0 +1,14 @@
+extra/misc.docker.inc.mk
+  h_aad1b8d8fc64af 8-9,15-17,45-56,106,133-135,142-152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "530b375aa72c99f4315867c98f1a9f38812f393c",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
