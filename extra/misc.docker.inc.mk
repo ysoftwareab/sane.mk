@@ -5,11 +5,28 @@ ifneq (,$(CI))
 export BUILDKIT_PROGRESS=plain
 endif
 
+# ------------------------------------------------------------------------------
+
 DOCKER_REGISTRY ?= docker.io
 
 DOCKER_IMAGE_NAME ?= $(shell basename $(GIT_REMOTE_ORIGIN_SLUG))
 DOCKER_IMAGE_SLUG ?= $(GIT_REMOTE_ORIGIN_SLUG)/$(DOCKER_IMAGE_NAME)
 DOCKER_IMAGE ?= $(DOCKER_REGISTRY)/$(DOCKER_IMAGE_SLUG)
+DOCKER_IMAGE_TAG ?= latest
+# Recipe lines run by docker/login before docker login (override in the Makefile).
+DOCKER_LOGIN_HELP ?= \
+	$(ECHO_INFO) "Host:     $(DOCKER_REGISTRY)"; \
+	$(ECHO_INDENT) "Username: your Docker Hub username"; \
+	$(ECHO_INDENT) "Password: a personal access token (Docker Hub: Account settings, Personal access tokens)"
+
+# Arguments for docker/ci: the checkout is mounted read-only at /repo.
+DOCKER_CI_ARGS ?= \
+	--rm \
+	-e DOCKER_CI=true \
+	-e CI=true \
+	-e MAKEFILE_LAZY=false \
+	-v "$(CURDIR):/repo:ro" \
+	-w /repo
 
 DOCKER_ARCH ?= $(ARCH_NORMALIZED)
 DOCKER_BUILD_PLATFORM ?= linux/amd64
@@ -36,6 +53,18 @@ DOCKER_BUILDX = $(DOCKER) buildx --builder "$(DOCKER_BUILDX_NAME)"
 DOCKER_BUILDX_ARGS += \
 	$(DOCKER_BUILD_ARGS) \
 	--platform $(DOCKER_BUILD_PLATFORM_CSV)
+
+# The image that docker/shell and docker/ci run. With a Dockerfile in the repo, it is the
+# local build from docker/build/local. Without one, it is DOCKER_IMAGE:DOCKER_IMAGE_TAG from the registry.
+ifneq (,$(wildcard Dockerfile))
+DOCKER_CI_IMAGE = $(DOCKER_IMAGE):local
+DOCKER_CI_PREREQ = docker/build/local
+DOCKER_CI_PULL = --pull=never
+else
+DOCKER_CI_IMAGE = $(DOCKER_IMAGE):$(DOCKER_IMAGE_TAG)
+DOCKER_CI_PREREQ =
+DOCKER_CI_PULL =
+endif
 
 # ------------------------------------------------------------------------------
 
@@ -86,6 +115,7 @@ docker/login: ## Login to the docker registry.
 ifneq (,$(CI))
 	$(ECHO) "$(DOCKER_PASSWORD)" | $(DOCKER) login -u "$(DOCKER_USERNAME)" --password-stdin "$(DOCKER_REGISTRY)"
 else
+	$(DOCKER_LOGIN_HELP)
 	$(DOCKER) login $(DOCKER_REGISTRY)
 endif
 
@@ -112,16 +142,26 @@ docker/push: ## Build and push local docker image.
 
 .PHONY: docker/shell
 docker/shell: docker/login
-docker/shell: Dockerfile
-docker/shell: ## Run a shell in the local docker image.
-	$(DOCKER) run --pull=never --rm -it \
+docker/shell: $(DOCKER_CI_PREREQ)
+docker/shell: ## Run a shell in DOCKER_IMAGE (the local build if there is a Dockerfile).
+	$(DOCKER) run $(DOCKER_CI_PULL) --rm -it \
 		--platform linux/$(DOCKER_ARCH) \
 		--privileged \
 		--network=host \
 		--ipc=host \
 		--volume "$(PWD):$(PWD):rw" \
 		--workdir "$(PWD)" \
-		$(DOCKER_IMAGE):local
+		$(DOCKER_CI_IMAGE)
+
+
+# docker/ci runs make ci in the image, with this checkout mounted read-only (DOCKER_CI_ARGS in the Makefile).
+.PHONY: docker/ci
+docker/ci: docker/login
+docker/ci: $(DOCKER_CI_PREREQ)
+docker/ci: ## Run make ci in DOCKER_IMAGE, with this checkout mounted read-only (nothing is written back).
+	$(RM) Makefile.lazy
+	$(DOCKER) run $(DOCKER_CI_PULL) $(DOCKER_CI_ARGS) $(DOCKER_CI_IMAGE) \
+		sh -c 'git config --global --add safe.directory "*" && make system && make ci'
 
 
 .PHONY: docker/build
