@@ -1,0 +1,23 @@
+target.std.inc.mk
+  s_35d2ca81e7f49a::t_d18176855f0c7d 59
+dist/sane.extra.mk
+  s_35d2ca81e7f49a::t_05b55c208ad7d7 887
+dist/sane.std.mk
+  s_35d2ca81e7f49a::t_0dbc0cb767d736 887
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0309fdfd87cab2748f9d45624faaa4995733d99c",
+  "prompts": {},
+  "sessions": {
+    "s_35d2ca81e7f49a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a5dd483-9af9-48e8-aef4-653f3906c69d",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
