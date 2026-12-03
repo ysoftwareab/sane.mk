@@ -1,0 +1,22 @@
+extra/misc.docker.inc.mk
+  s_9b6f9f88b8fb6f::t_e3655696e9d455 162-164
+  s_9b6f9f88b8fb6f::t_8b95a30a7fd800 16-29
+  s_9b6f9f88b8fb6f::t_3627b713f46b43 15
+  s_9b6f9f88b8fb6f::t_7a038cd829fded 159-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4e8e9cf8c0d9b21fb9018d2d99ce709296ba4b7d",
+  "prompts": {},
+  "sessions": {
+    "s_9b6f9f88b8fb6f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "deacf7f6-8754-434c-8522-5b522c6ec70b",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
