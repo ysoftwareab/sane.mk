@@ -56,7 +56,7 @@ posthook/%:
 
 .PHONY: system
 system: prehook/system
-deps/system: ## Install system dependencies.
+system: ## Install system dependencies.
 	$(MAKE_DASH_F) $(SANE_SYSTEM)
 	$(MAKE_DASH_F) posthook/$@
 
