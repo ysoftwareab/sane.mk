@@ -23,6 +23,10 @@ $(foreach VAR,OS OS_SHORT,$(call make-lazy,$(VAR)))
 HOST ?= $(shell hostname)
 HOST_SHORT = $(shell hostname -s)
 
+# XDG base directories: XDG spec defaults when unset or empty
+XDG_CONFIG_HOME ?= $(HOME)/.config
+XDG_DATA_HOME ?= $(HOME)/.local/share
+
 SANE_DEBUG_OS = \
 	debug/os \
 	debug/os/$(OS_SHORT) \
