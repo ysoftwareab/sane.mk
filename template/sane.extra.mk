@@ -44,6 +44,7 @@ include $(SANE_MK_ROOT)/extra/system.brewfile.inc.mk
 
 include $(SANE_MK_ROOT)/extra/debug.env.inc.mk
 
+include $(SANE_MK_ROOT)/extra/deps.aqua.inc.mk
 include $(SANE_MK_ROOT)/extra/deps.corepack.inc.mk
 include $(SANE_MK_ROOT)/extra/deps.git.inc.mk
 include $(SANE_MK_ROOT)/extra/deps.uv.inc.mk
@@ -71,10 +72,12 @@ SANE_SYSTEM += \
 	system/brewfile \
 
 SANE_DEPS += \
+	deps/aqua \
 	deps/corepack \
 	deps/uv \
 
 SANE_DEPS_UPGRADE += \
+	deps/upgrade/aqua \
 	deps/upgrade/corepack \
 	deps/upgrade/uv \
 
