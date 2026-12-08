@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -eEuo pipefail -o errtrace -o functrace
+shopt -s inherit_errexit 2>/dev/null || true
+export PS4='+(${BASH_SOURCE[0]}:${LINENO}): ${FUNCNAME[0]:+${FUNCNAME[0]}(): }'
+# shellcheck disable=SC2154
+trap 'e=$?; set +x; s() { cmd="${BASH_COMMAND}"; >&2 echo "bash: *** [command] ${cmd}"; local i=0; while caller $i; do ((++i)); done | while read l f p; do echo "bash: *** [$p:$l $f]${e:+ Error }$e"; e=""; done; }; >&2 echo; >&2 s' ERR # editorconfig-checker-disable-line
+# shellcheck disable=SC2145,SC2294
+function exe() { printf '%s\n' "$(pwd)\$ $(printf '%q ' "$@")" >&2 && "$@"; }
+export -f exe
+[[ -z "${VERBOSE:-${V:-}}" ]] || set -x
+
+# useful wrapper to install dependencies via "uv tool" e.g. "uv tool install <tool>"
+# points VS Code extensions at the uv-tool-installed python for "<TOOL>":
+# set the extension's "pythonPath" / interpreter setting to the path of this script
+
+TOOL=$(basename "$(dirname "$0")")
+UV_TOOL_DIR="${HOME}/.local/share/uv/tools/${TOOL}"
+# UV_TOOL_DIR_PYTHONPATH=$(find "${UV_TOOL_DIR}" -path "*/site-packages" -maxdepth 4 2>/dev/null | head -1)
+
+# export PYTHONPATH="${UV_TOOL_DIR_PYTHONPATH}${PYTHONPATH:+:${PYTHONPATH}}"
+
+"${UV_TOOL_DIR}/bin/python3" "$@"
