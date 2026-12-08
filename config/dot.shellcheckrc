@@ -33,3 +33,6 @@ disable=SC2164
 # SC2317: Command appears to be unreachable. Check usage (or ignore if invoked indirectly).
 # false positives https://github.com/koalaman/shellcheck/issues?q=is%3Aissue+sort%3Aupdated-desc+SC2317
 disable=SC2317
+
+# SC2337: In pipefail mode, the exit code of grep -q is subject to a race.
+disable=SC2337
