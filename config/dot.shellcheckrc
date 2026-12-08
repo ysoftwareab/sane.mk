@@ -34,9 +34,5 @@ disable=SC2164
 # false positives https://github.com/koalaman/shellcheck/issues?q=is%3Aissue+sort%3Aupdated-desc+SC2317
 disable=SC2317
 
-# SC2337: In pipefail mode, the exit code of grep -q/-m/-L is subject to a race.
-# Ignored for now: version pipes read tool | head -n1 | grep -q, grep -q keeps the reading order
-disable=SC2337
-
 # SC2337: In pipefail mode, the exit code of grep -q is subject to a race.
 disable=SC2337
