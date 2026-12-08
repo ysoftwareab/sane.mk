@@ -48,7 +48,10 @@ include $(SANE_MK_ROOT)/extra/deps.aqua.inc.mk
 include $(SANE_MK_ROOT)/extra/deps.corepack.inc.mk
 include $(SANE_MK_ROOT)/extra/deps.git.inc.mk
 include $(SANE_MK_ROOT)/extra/deps.uv.inc.mk
+include $(SANE_MK_ROOT)/extra/deps.venv.inc.mk
 include $(SANE_MK_ROOT)/extra/deps.vscode.inc.mk
+
+include $(SANE_MK_ROOT)/misc.path.inc.mk # after system and deps modules on purpose
 
 include $(SANE_MK_ROOT)/extra/check.actionlint.inc.mk
 include $(SANE_MK_ROOT)/extra/check.editorconfig-checker.inc.mk

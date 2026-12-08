@@ -5,9 +5,10 @@ $(call make-lazy,AQUA)
 AQUA_ROOT_DIR ?= $(XDG_DATA_HOME)/aquaproj-aqua
 AQUA_BIN = $(AQUA_ROOT_DIR)/bin
 
+PATH_AQUA ?=
 ifneq (AQUA_NOT_FOUND,$(AQUA))
 ifneq (,$(wildcard aqua.yaml))
-export PATH := $(AQUA_BIN):$(PATH)
+PATH_AQUA += $(AQUA_BIN)
 endif
 endif
 

@@ -22,31 +22,31 @@ endif
 export HOMEBREW_PREFIX
 endif
 
-# Helper: prepend a $(HOMEBREW_PREFIX)-relative directory to PATH if not already present
-brew-path-prepend = $(if $(filter $(HOMEBREW_PREFIX)/$(1),$(subst :, ,$(PATH))),$(PATH),$(HOMEBREW_PREFIX)/$(1):$(PATH))
+PATH_BREW_DIRS = \
+	opt/zip/bin \
+	opt/unzip/bin \
+	opt/tfenv/bin \
+	opt/openssl@3/bin \
+	opt/gnu-getopt/bin \
+	opt/curl/bin \
+	opt/make/libexec/gnubin \
+	opt/gzip/libexec/gnubin \
+	opt/grep/libexec/gnubin \
+	opt/gpatch/libexec/gnubin \
+	opt/gnu-which/libexec/gnubin \
+	opt/gnu-time/libexec/gnubin \
+	opt/gnu-tar/libexec/gnubin \
+	opt/gnu-sed/libexec/gnubin \
+	opt/gawk/libexec/gnubin \
+	opt/findutils/libexec/gnubin \
+	opt/coreutils/libexec/gnubin \
+	sbin \
+	bin \
 
+PATH_BREW ?=
 ifneq (,$(HOMEBREW_PREFIX))
-PATH := $(call brew-path-prepend,bin)
-PATH := $(call brew-path-prepend,sbin)
-PATH := $(call brew-path-prepend,opt/coreutils/libexec/gnubin)
-PATH := $(call brew-path-prepend,opt/findutils/libexec/gnubin)
-PATH := $(call brew-path-prepend,opt/gawk/libexec/gnubin)
-PATH := $(call brew-path-prepend,opt/gnu-sed/libexec/gnubin)
-PATH := $(call brew-path-prepend,opt/gnu-tar/libexec/gnubin)
-PATH := $(call brew-path-prepend,opt/gnu-time/libexec/gnubin)
-PATH := $(call brew-path-prepend,opt/gnu-which/libexec/gnubin)
-PATH := $(call brew-path-prepend,opt/gpatch/libexec/gnubin)
-PATH := $(call brew-path-prepend,opt/grep/libexec/gnubin)
-PATH := $(call brew-path-prepend,opt/gzip/libexec/gnubin)
-PATH := $(call brew-path-prepend,opt/make/libexec/gnubin)
-PATH := $(call brew-path-prepend,opt/curl/bin)
-PATH := $(call brew-path-prepend,opt/gnu-getopt/bin)
-PATH := $(call brew-path-prepend,opt/openssl@3/bin)
-PATH := $(call brew-path-prepend,opt/tfenv/bin)
-PATH := $(call brew-path-prepend,opt/unzip/bin)
-PATH := $(call brew-path-prepend,opt/zip/bin)
+PATH_BREW += $(addprefix $(HOMEBREW_PREFIX)/,$(PATH_BREW_DIRS))
 endif
-export PATH
 
 BREWFILE = Brewfile
 BREWFILE_SH = Brewfile.sh
