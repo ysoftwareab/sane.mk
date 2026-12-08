@@ -3,6 +3,7 @@ include template/sane.extra.mk
 DEFAULT_FILES_FILTER_OUT += \
 	.devcontainer/devcontainer.json \
 	$(wildcard bin/transcrypt@*/transcrypt) \
+	$(wildcard bin/bashword@*/bashword) \
 	gitconfig/dot.gitattributes_global \
 	gitconfig/dot.gitignore_global \
 	$(wildcard dist/*) \
