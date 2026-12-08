@@ -27,7 +27,7 @@ MARKDOWNLINT_FILES_FILTER_OUT += \
 	$(DEFAULT_FILES_FILTER_OUT) \
 
 MARKDOWNLINT_WARN_HINT = \
-	$(ECHO_INFO) "markdownlint: warning-level violations do not fail this check."
+	$(ECHO_INFO) "markdownlint: warning-level violations do not fail this check."; \
 	$(ECHO_INDENT) "Fix easy warnings when you can; ignore complicated ones (no markdownlint-disable)."
 
 # ------------------------------------------------------------------------------
