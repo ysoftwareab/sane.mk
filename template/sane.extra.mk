@@ -69,6 +69,7 @@ include $(SANE_MK_ROOT)/extra/test.bats.inc.mk
 include $(SANE_MK_ROOT)/extra/test.pytest.inc.mk
 
 include $(SANE_MK_ROOT)/extra/misc.docker.inc.mk
+include $(SANE_MK_ROOT)/extra/misc.gocan.inc.mk
 include $(SANE_MK_ROOT)/extra/misc.scc.inc.mk
 
 SANE_SYSTEM += \
@@ -126,6 +127,7 @@ SANE_DEBUG += \
 	$(patsubst deps/%,debug/%,$(SANE_DEPS)) \
 	$(patsubst check/%,debug/%,$(SANE_CHECK)) \
 	$(patsubst test/%,debug/%,$(SANE_TEST)) \
+	debug/gocan \
 	debug/scc \
 
 ifeq ($(MAKE_PATH),$(GIT_ROOT))
