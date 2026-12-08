@@ -47,6 +47,7 @@ dist/mk:
 	$(MKDIR) dist
 	$(CP) sane.mk dist/
 	$(CP) template/sane.tf.mk dist/sane.tf.mk
+	$(CP) template/sane.light.mk dist/sane.light.mk
 	./template/sane.std.mk.tpl > dist/sane.std.mk
 	./template/sane.extra.mk.tpl > dist/sane.extra.mk
 	for FILE in dist/sane.mk dist/sane.tf.mk dist/sane.std.mk dist/sane.extra.mk; do \

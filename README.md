@@ -83,6 +83,21 @@ It includes the core targets from `sane.std.mk`, then layers in common extras fo
 *   lint and quality checks (for shell, YAML, Markdown, Python, secrets)
 *   test targets (`bats`, `pytest`)
 
+## dist/sane.light.mk
+
+`dist/sane.light.mk` is a one-page subset of `sane.mk`, for projects that
+cannot vendor the whole framework as a git submodule or package dependency,
+and can only copy-paste.
+
+It keeps the same target interface as full sane.mk (`all`, `deps`, `check`,
+`test`, `build`, `ci`, `clean`, pre/post hooks, `SANE_*` aggregator
+variables, `make help`) so switching back to the full
+`include sane.mk/dist/sane.std.mk` later is a one-line change.
+
+Dropped: the `exe.*`/`misc.*` helpers, `deps/files|folders|gitignore`,
+`deps/upgrade`, `dist`, `debug`, `system`, and CI env plumbing — see
+`sane.std.mk`/`sane.extra.mk` for those.
+
 ## dist/sane.tf.mk
 
 `dist/sane.tf.mk` is a Terraform-oriented Makefile template built on top of `sane.extra.mk`.
