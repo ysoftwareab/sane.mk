@@ -1,0 +1,11 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/aqua-yaml.json
+checksum:
+  enabled: true
+  require_checksum: true
+  supported_envs:
+  - all
+registries:
+- type: standard
+  ref: v4.600.0  # renovate: depName=aquaproj/aqua-registry
+packages:

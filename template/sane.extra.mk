@@ -175,6 +175,10 @@ SANE_CHECK_LINTERS_CORE += \
 
 endif
 
+.aqua.yaml:
+	$(CP) $(SANE_MK_ROOT_REL)/config/dot$@ $@
+
+
 .editorconfig:
 	$(LN) -s $(SANE_MK_ROOT_REL)/config/dot$@ $@
 
