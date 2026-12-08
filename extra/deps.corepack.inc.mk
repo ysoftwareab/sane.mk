@@ -1,4 +1,9 @@
 export NPM_CONFIG_UPDATE_NOTIFIER = false
+
+ifneq (,$(wildcard $(MAKE_PATH)/node_modules/.bin))
+export PATH := $(MAKE_PATH)/node_modules/.bin:$(PATH)
+endif
+
 COREPACK ?= $(call which,COREPACK,corepack)
 ifeq (COREPACK_NOT_FOUND,$(COREPACK))
 COREPACK = $(NPX) --yes corepack
