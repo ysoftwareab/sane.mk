@@ -26,6 +26,10 @@ MARKDOWNLINT_FILES_SHEBANG = \
 MARKDOWNLINT_FILES_FILTER_OUT += \
 	$(DEFAULT_FILES_FILTER_OUT) \
 
+MARKDOWNLINT_WARN_HINT = \
+	$(ECHO_INFO) "markdownlint: warning-level violations do not fail this check."
+	$(ECHO_INDENT) "Fix easy warnings when you can; ignore complicated ones (no markdownlint-disable)."
+
 # ------------------------------------------------------------------------------
 
 .PHONY: debug/markdownlint
@@ -55,6 +59,7 @@ check/markdownlint:
 				|| [[ -e .markdownlintrc ]] \
 				|| $(MAKE_DASH_F) .markdownlint.jsonc; \
 		}; \
+		$(MARKDOWNLINT_WARN_HINT); \
 		$(MARKDOWNLINT) $(MARKDOWNLINT_FLAGS_IGNORE) $(MARKDOWNLINT_FLAGS) $${MARKDOWNLINT_FILES_TMP[@]} || { \
 			$(MARKDOWNLINT) $(MARKDOWNLINT_FLAGS_IGNORE) $(MARKDOWNLINT_FLAGS) --fix $${MARKDOWNLINT_FILES_TMP[@]}; \
 			exit 1; \
@@ -72,6 +77,7 @@ check/markdownlint/%:
 			|| [[ -e .markdownlintrc ]] \
 			|| $(MAKE_DASH_F) .markdownlint.jsonc; \
 	}; \
+	$(MARKDOWNLINT_WARN_HINT); \
 	$(MARKDOWNLINT) $(MARKDOWNLINT_FLAGS_IGNORE) $(MARKDOWNLINT_FLAGS) $* || { \
 		$(MARKDOWNLINT) $(MARKDOWNLINT_FLAGS_IGNORE) $(MARKDOWNLINT_FLAGS) --fix $*; \
 		exit 1; \
