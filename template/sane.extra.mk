@@ -30,6 +30,8 @@ include $(SANE_MK_ROOT)/tpl.extra/deps.vscode.inc.mk
 
 include $(SANE_MK_ROOT)/misc.path.inc.mk # after system and deps modules on purpose
 
+include $(SANE_MK_ROOT)/tpl.extra/build.go.inc.mk
+
 include $(SANE_MK_ROOT)/tpl.extra/check.actionlint.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/check.editorconfig-checker.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/check.go.inc.mk
@@ -81,6 +83,9 @@ SANE_CHECK_INFOSEC += \
 
 SANE_TEST += \
 	test/go \
+
+SANE_BUILD += \
+	build/go \
 
 endif
 
