@@ -1,0 +1,14 @@
+config/dot.aqua.yaml
+  h_aad1b8d8fc64af 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "15ddef0e329e215662791bccb155a1fc63afea3d",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
