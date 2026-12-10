@@ -142,6 +142,10 @@ generated files, folders and `.gitignore` entries (`SANE_DEPS_FILES`, `SANE_DEPS
 `SANE_DEPS_GITIGNORE`) are wired into the aggregators only when the Makefile sits at the
 git root (`MAKE_PATH == GIT_ROOT`). In a sub-directory the targets exist but do not run by default.
 
+Layout: modules for each template live in `tpl.extra/`, `tpl.full/` and `tpl.tf/`;
+modules shared by every template (std and up) live at the repo root.
+The `template/sane.*.mk` files still list the includes, since order matters.
+
 `misc.lazy` loads once, last, from the top-most template that is included
 (`std`, `extra`, `full`, or `tf`); nested templates leave it to that one.
 
@@ -166,9 +170,9 @@ same `deps`, `check`, and `test` aggregations used elsewhere in this repo.
 
 ## Miscellaneous
 
-*   [extra/misc.backlog.inc.mk](./extra/misc.backlog.inc.mk) provides a `backlog` target
+*   [tpl.full/misc.backlog.inc.mk](./tpl.full/misc.backlog.inc.mk) provides a `backlog` target
   to initialize [Backlog.md](https://github.com/MrLesk/Backlog.md).
-*   [extra/misc.gcp.inc.mk](./extra/misc.gcp.inc.mk) provides targets to interact with GCP projects via `gcloud`.
+*   [tpl.full/misc.gcp.inc.mk](./tpl.full/misc.gcp.inc.mk) provides targets to interact with GCP projects via `gcloud`.
 
 ## Ref
 

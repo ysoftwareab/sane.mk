@@ -13,36 +13,36 @@ include $(SANE_MK_ROOT)/template/sane.std.mk
 # BEGIN # extra
 
 
-include $(SANE_MK_ROOT)/extra/debug.env.extra.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/debug.env.extra.inc.mk
 
-include $(SANE_MK_ROOT)/target.brew.inc.mk
-include $(SANE_MK_ROOT)/extra/system.brewfile.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/target.brew.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/system.brewfile.inc.mk
 
 
-include $(SANE_MK_ROOT)/extra/deps.aqua.inc.mk
-include $(SANE_MK_ROOT)/extra/deps.corepack.inc.mk
-include $(SANE_MK_ROOT)/extra/deps.git.inc.mk
-include $(SANE_MK_ROOT)/extra/deps.uv.inc.mk
-include $(SANE_MK_ROOT)/extra/deps.venv.inc.mk
-include $(SANE_MK_ROOT)/extra/deps.vscode.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/deps.aqua.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/deps.corepack.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/deps.git.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/deps.uv.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/deps.venv.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/deps.vscode.inc.mk
 
 include $(SANE_MK_ROOT)/misc.path.inc.mk # after system and deps modules on purpose
 
-include $(SANE_MK_ROOT)/extra/check.actionlint.inc.mk
-include $(SANE_MK_ROOT)/extra/check.editorconfig-checker.inc.mk
-include $(SANE_MK_ROOT)/extra/check.markdownlint.inc.mk
-include $(SANE_MK_ROOT)/extra/check.ruff.inc.mk
-include $(SANE_MK_ROOT)/extra/check.shellcheck.inc.mk
-include $(SANE_MK_ROOT)/extra/check.shfmt.inc.mk
-include $(SANE_MK_ROOT)/extra/check.trufflehog.inc.mk
-include $(SANE_MK_ROOT)/extra/check.ty.inc.mk
-include $(SANE_MK_ROOT)/extra/check.yamllint.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/check.actionlint.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/check.editorconfig-checker.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/check.markdownlint.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/check.ruff.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/check.shellcheck.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/check.shfmt.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/check.trufflehog.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/check.ty.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/check.yamllint.inc.mk
 
-include $(SANE_MK_ROOT)/extra/test.bats.inc.mk
-include $(SANE_MK_ROOT)/extra/test.pytest.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/test.bats.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/test.pytest.inc.mk
 
-include $(SANE_MK_ROOT)/extra/misc.gocan.inc.mk
-include $(SANE_MK_ROOT)/extra/misc.scc.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/misc.gocan.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/misc.scc.inc.mk
 
 SANE_SYSTEM += \
 	system/brewfile \

@@ -5,7 +5,7 @@ endif
 SANE_MK_TPL ?= tf
 
 include $(SANE_MK_ROOT)/template/sane.extra.mk
-include $(SANE_MK_ROOT)/extra/check.trivy.inc.mk
+include $(SANE_MK_ROOT)/tpl.tf/check.trivy.inc.mk
 
 include $(SANE_MK_ROOT)/misc.lazy.inc.mk
 
