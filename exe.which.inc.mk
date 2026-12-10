@@ -11,12 +11,13 @@ $(shell \
 endef
 PRINTVARS_VARIABLES_IGNORE += global-which
 
+# $(3) is an optional fallback, instead of $(1)_NOT_FOUND
 # NOTE can't use $(ECHO)
 define which
-$(shell \
+$(or $(filter-out $(1)_NOT_FOUND,$(shell \
 	export PATH="$(PATH)"; \
 	hash -r; \
 	export RESULT="$$(for CMD in $(2); do $(COMMAND_Q) $${CMD} && break || continue; done)"; \
-	echo "$${RESULT:-$(1)_NOT_FOUND}")
+	echo "$${RESULT:-$(1)_NOT_FOUND}")),$(strip $(3)),$(1)_NOT_FOUND)
 endef
 PRINTVARS_VARIABLES_IGNORE += which

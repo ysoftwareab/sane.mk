@@ -48,12 +48,8 @@ NPX = $(call which,NPX,npx)
 $(foreach VAR,N NODE NPM NPX,$(call make-lazy,$(VAR)))
 
 # node corepack
-COREPACK ?= $(call which,COREPACK,corepack)
-ifeq (COREPACK_NOT_FOUND,$(COREPACK))
-COREPACK = $(NPX) --yes corepack
-else
+COREPACK ?= $(call which,COREPACK,corepack,$(NPX) --yes corepack)
 $(call make-lazy,COREPACK)
-endif
 ifneq (,$(PKG_PACKAGE_MANAGER))
 ifneq ($(PKG_PACKAGE_MANAGER),$(patsubst npm@%,%,$(PKG_PACKAGE_MANAGER)))
 NPM = $(COREPACK) npm

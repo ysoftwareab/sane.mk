@@ -1,10 +1,6 @@
-GOVULNCHECK ?= $(call which,GOVULNCHECK,govulncheck)
-ifeq (GOVULNCHECK_NOT_FOUND,$(GOVULNCHECK))
-export GOVULNCHECK_VSN ?= v1.10.0
-GOVULNCHECK = $(GO) run golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VSN)
-else
+GOVULNCHECK_VSN ?= v1.10.0
+GOVULNCHECK ?= $(call which,GOVULNCHECK,govulncheck,$(GO) run golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VSN))
 $(call make-lazy-once,GOVULNCHECK)
-endif
 
 GOVULNCHECK_FLAGS += \
 

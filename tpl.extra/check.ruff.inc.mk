@@ -1,10 +1,6 @@
-RUFF ?= $(call which,RUFF,ruff)
-ifeq (RUFF_NOT_FOUND,$(RUFF))
-export RUFF_VSN ?= >=0.15.0,<0.16
-RUFF = $(UVX) "ruff$(RUFF_VSN)"
-else
+RUFF_VSN ?= >=0.15.0,<0.16
+RUFF ?= $(call which,RUFF,ruff,$(UVX) "ruff$(RUFF_VSN)")
 $(call make-lazy-once,RUFF)
-endif
 
 RUFF_FLAGS += \
 

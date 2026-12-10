@@ -1,9 +1,5 @@
-AI_SLOP_DETECTOR ?= $(call which,AI_SLOP_DETECTOR,ai-slop-detector)
-ifeq (AI_SLOP_DETECTOR_NOT_FOUND,$(AI_SLOP_DETECTOR))
-AI_SLOP_DETECTOR = $(UVX) "ai-slop-detector[full]"
-else
-$(call make-lazy,AI_SLOP_DETECTOR)
-endif
+AI_SLOP_DETECTOR ?= $(call which,AI_SLOP_DETECTOR,ai-slop-detector,$(UVX) "ai-slop-detector[full]")
+$(call make-lazy-once,AI_SLOP_DETECTOR)
 
 AI_SLOP_DETECTOR_FLAGS += \
 	--ci-mode hard \

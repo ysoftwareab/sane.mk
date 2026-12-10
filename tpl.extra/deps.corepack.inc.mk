@@ -5,13 +5,6 @@ ifneq (,$(wildcard $(MAKE_PATH)/node_modules/.bin))
 PATH_COREPACK += $(MAKE_PATH)/node_modules/.bin
 endif
 
-COREPACK ?= $(call which,COREPACK,corepack)
-ifeq (COREPACK_NOT_FOUND,$(COREPACK))
-COREPACK = $(NPX) --yes corepack
-else
-$(call make-lazy,COREPACK)
-endif
-
 DEFAULT_FILES_FILTER_OUT += \
 	$(shell $(GIT_LS) | $(GREP) -e "package-lock\.json$$") \
 	$(shell $(GIT_LS) | $(GREP) -e "pnpm-lock\.yaml$$") \

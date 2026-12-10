@@ -1,10 +1,7 @@
-GOLANGCI_LINT ?= $(call which,GOLANGCI_LINT,golangci-lint)
-ifeq (GOLANGCI_LINT_NOT_FOUND,$(GOLANGCI_LINT))
-export GOLANGCI_LINT_VSN ?= v2.15.0
-GOLANGCI_LINT = $(GO) run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VSN)
-else
+GOLANGCI_LINT_VSN ?= v2.15.0
+GOLANGCI_LINT ?= $(call which,GOLANGCI_LINT,golangci-lint,\
+	$(GO) run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VSN))
 $(call make-lazy-once,GOLANGCI_LINT)
-endif
 
 GOLANGCI_LINT_FLAGS += \
 

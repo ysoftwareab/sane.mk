@@ -1,10 +1,6 @@
-PYTEST ?= $(call which,PYTEST,pytest)
-ifeq (PYTEST_NOT_FOUND,$(PYTEST))
-export PYTEST_VSN ?= >=9.0.0,<10.0.0
-PYTEST = $(UV) run pytest
-else
+PYTEST_VSN ?= >=9.0.0,<10.0.0
+PYTEST ?= $(call which,PYTEST,pytest,$(UV) run pytest)
 $(call make-lazy-once,PYTEST)
-endif
 
 PYTEST_FLAGS += \
 
