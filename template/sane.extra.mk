@@ -37,7 +37,6 @@ include $(SANE_MK_ROOT)/extra/check.ruff.inc.mk
 include $(SANE_MK_ROOT)/extra/check.shellcheck.inc.mk
 include $(SANE_MK_ROOT)/extra/check.shfmt.inc.mk
 include $(SANE_MK_ROOT)/extra/check.trufflehog.inc.mk
-include $(SANE_MK_ROOT)/extra/check.pyrefly.inc.mk
 include $(SANE_MK_ROOT)/extra/check.ty.inc.mk
 include $(SANE_MK_ROOT)/extra/check.yamllint.inc.mk
 

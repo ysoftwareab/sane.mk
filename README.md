@@ -127,7 +127,7 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | Versioning (`misc.version`, uses `PKG_NAME` and `PKG_VSN`) | – | ● | ● | ● |
 | Homebrew targets:<br>• `brew/list`<br>• `brew/upgrade` | – | – | ● | ● |
 | Language and system deps:<br>• `deps/aqua`<br>• `deps/corepack`<br>• `deps/git`<br>• `deps/uv`<br>• `deps/venv` (PATH only)<br>• `deps/vscode`<br>• `system/brewfile` | – | – | ● | ● |
-| Lint and checks:<br>• `actionlint`<br>• `editorconfig-checker`<br>• `markdownlint`<br>• `pyrefly`<br>• `ruff`<br>• `shellcheck`<br>• `shfmt`<br>• `trufflehog`<br>• `ty`<br>• `yamllint` | – | – | ● | ● |
+| Lint and checks:<br>• `actionlint`<br>• `editorconfig-checker`<br>• `markdownlint`<br>• `ruff`<br>• `shellcheck`<br>• `shfmt`<br>• `trufflehog`<br>• `ty`<br>• `yamllint` | – | – | ● | ● |
 | Tests:<br>• `test/bats`<br>• `test/pytest` | – | – | ● | ● |
 | **Miscellaneous** | | | | |
 | Support: `misc.python` | – | – | ● | ● |
