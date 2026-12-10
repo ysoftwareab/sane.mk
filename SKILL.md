@@ -21,7 +21,8 @@ description: |
 ## Quick model
 
 *   Choose the smallest entrypoint: `sane.mk`, `sane.std.mk`, `sane.extra.mk`,
-  `sane.full.mk` (extra plus Docker, GCP, Backlog.md, password, transcrypt),
+  `sane.full.mk` (extra plus Docker, GCP, Backlog.md, password, transcrypt, npm dist publishing,
+  opt-in ai-slop-detector),
   `template/sane.light.mk` (one-page copy-paste subset), or `template/sane.tf.mk`.
 *   Extend behavior by appending leaf targets to `SANE_*` variables such as
   `SANE_DEPS`, `SANE_CHECK`, `SANE_TEST`, and `SANE_SYSTEM`.

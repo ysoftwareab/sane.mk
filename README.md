@@ -75,10 +75,9 @@ By default, running `make` or `make all` is equivalent to `make deps check build
 ## sane.extra.mk
 
 More often than not, you'll need `sane.extra.mk` though, which is the batteries-included entrypoint.
-It includes the core targets from `sane.std.mk`, then layers in common extras for local/CI development:
+It includes everything from `sane.std.mk` (executables, helper macros, standard targets),
+then layers in common extras for local/CI development:
 
-*   executables and helper macros (`exe.*.inc.mk`, `misc.*.inc.mk`)
-*   standard targets (`target.*.inc.mk`)
 *   local/system dependency setup targets (for `uv`, `aqua`, `corepack`, git, Homebrew, and VS Code)
 *   lint and quality checks (for shell, YAML, Markdown, Python, secrets)
 *   test targets (`bats`, `pytest`)
@@ -86,7 +85,8 @@ It includes the core targets from `sane.std.mk`, then layers in common extras fo
 ## sane.full.mk
 
 `sane.full.mk` is `sane.extra.mk` plus the heavier modules: Docker, GCP,
-Backlog.md, password, and transcrypt tooling.
+Backlog.md, password, and transcrypt tooling, npm dist-branch publishing
+(`misc.npm-version-publish`), and an opt-in `check/ai-slop-detector`.
 Use it when a project needs one of those; otherwise `sane.extra.mk` is enough.
 
 ## dist/sane.light.mk
