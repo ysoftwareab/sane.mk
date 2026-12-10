@@ -32,6 +32,9 @@ include $(SANE_MK_ROOT)/misc.path.inc.mk # after system and deps modules on purp
 
 include $(SANE_MK_ROOT)/tpl.extra/check.actionlint.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/check.editorconfig-checker.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/check.go.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/check.golangci-lint.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/check.govulncheck.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/check.markdownlint.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/check.ruff.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/check.shellcheck.inc.mk
@@ -66,6 +69,15 @@ SANE_DEPS += \
 SANE_DEPS_UPGRADE += \
 	deps/upgrade/go \
 
+SANE_CHECK_LINTERS_GO += \
+	check/go/generate \
+	check/go/tidy \
+	check/go/vet \
+	check/golangci-lint \
+
+SANE_CHECK_INFOSEC += \
+	check/govulncheck \
+
 endif
 
 SANE_CHECK_LINTERS_CORE += \
@@ -85,6 +97,7 @@ SANE_CHECK_LINTERS += \
 	$(SANE_CHECK_LINTERS_CORE) \
 	$(SANE_CHECK_LINTERS_SHELL) \
 	$(SANE_CHECK_LINTERS_PYTHON) \
+	$(SANE_CHECK_LINTERS_GO) \
 
 SANE_CHECK_INFOSEC += \
 	check/trufflehog \
