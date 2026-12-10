@@ -19,7 +19,6 @@ include $(SANE_MK_ROOT)/extra/misc.version.inc.mk
 include $(SANE_MK_ROOT)/target.brew.inc.mk
 include $(SANE_MK_ROOT)/extra/system.brewfile.inc.mk
 
-include $(SANE_MK_ROOT)/extra/debug.env.inc.mk
 
 include $(SANE_MK_ROOT)/extra/deps.aqua.inc.mk
 include $(SANE_MK_ROOT)/extra/deps.corepack.inc.mk
@@ -96,10 +95,8 @@ SANE_TEST += \
 	test/pytest \
 
 SANE_DEBUG_OS ?=
-SANE_DEBUG_ENV ?=
 SANE_DEBUG += \
 	$(SANE_DEBUG_OS) \
-	$(SANE_DEBUG_ENV) \
 	$(patsubst deps/%,debug/%,$(SANE_DEPS)) \
 	$(patsubst check/%,debug/%,$(SANE_CHECK)) \
 	$(patsubst test/%,debug/%,$(SANE_TEST)) \

@@ -29,6 +29,11 @@ include $(SANE_MK_ROOT)/target.shell.inc.mk
 include $(SANE_MK_ROOT)/target.std.inc.mk
 include $(SANE_MK_ROOT)/target.verbose.inc.mk
 
+include $(SANE_MK_ROOT)/extra/debug.env.inc.mk
+
+SANE_DEBUG += \
+	$(SANE_DEBUG_ENV) \
+
 -include Makefile.lazy
 
 # END # includes
