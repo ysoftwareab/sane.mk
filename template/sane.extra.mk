@@ -27,9 +27,10 @@ include $(SANE_MK_ROOT)/tpl.extra/deps.go.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.mise.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.uv.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.venv.inc.mk
-include $(SANE_MK_ROOT)/tpl.extra/deps.vscode.inc.mk
 
 include $(SANE_MK_ROOT)/misc.path.inc.mk # after system and deps modules on purpose
+
+include $(SANE_MK_ROOT)/tpl.extra/deps.vscode.inc.mk # gates on `code`, so after PATH is built
 
 include $(SANE_MK_ROOT)/tpl.extra/build.go.inc.mk
 
