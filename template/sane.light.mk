@@ -3,7 +3,7 @@
 # can only copy-paste. Same target interface as sane.mk's target.std.inc.mk
 # (all/deps/check/test/build/ci/clean/dist/debug/system, prehook/posthook, SANE_* aggregator
 # variables, make help). Dropped: exe.*.inc.mk (tool resolution table),
-# misc.*.inc.mk helpers, deps/files|folders|gitignore, deps/upgrade,
+# misc.*.inc.mk helpers, deps/upgrade,
 # CI env plumbing, lazy variables.
 #
 # Usage: save this file next to your Makefile and `include sane.light.mk`,
@@ -56,7 +56,10 @@ SANE_CLEAN ?= noop
 SANE_DIST ?= noop
 SANE_DEBUG ?= noop
 SANE_SYSTEM ?= noop
-SANE_DEPS ?= noop
+SANE_DEPS_FILES ?= noop
+SANE_DEPS_FOLDERS ?= noop
+SANE_DEPS_GITIGNORE ?= noop
+SANE_DEPS ?= noop deps/folders deps/files deps/gitignore
 SANE_TEST ?= noop
 
 SANE_ALL ?= noop deps check build
@@ -83,6 +86,27 @@ all: ## deps, check, and build (default on plain `make`).
 deps: prehook/deps
 deps: ## Run the targets listed in SANE_DEPS.
 	$(MAKE_DASH_F) $(SANE_DEPS)
+	$(MAKE_DASH_F) posthook/$@
+
+
+.PHONY: deps/files
+deps/files: prehook/deps/files
+deps/files:
+	$(MAKE_DASH_F) $(SANE_DEPS_FILES)
+	$(MAKE_DASH_F) posthook/$@
+
+
+.PHONY: deps/folders
+deps/folders: prehook/deps/folders
+deps/folders:
+	$(MAKE_DASH_F) $(SANE_DEPS_FOLDERS)
+	$(MAKE_DASH_F) posthook/$@
+
+
+.PHONY: deps/gitignore
+deps/gitignore: prehook/deps/gitignore
+deps/gitignore:
+	$(MAKE_DASH_F) $(SANE_DEPS_GITIGNORE)
 	$(MAKE_DASH_F) posthook/$@
 
 

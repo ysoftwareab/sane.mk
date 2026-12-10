@@ -100,7 +100,7 @@ It keeps the same target interface as full sane.mk (`all`, `deps`, `check`,
 variables, `make help`) so switching back to the full
 `include sane.mk/dist/sane.std.mk` later is a one-line change.
 
-Dropped: the `exe.*`/`misc.*` helpers, `deps/files|folders|gitignore`,
+Dropped: the `exe.*`/`misc.*` helpers,
 `deps/upgrade`, and CI env plumbing — see
 `sane.std.mk`/`sane.extra.mk` for those.
 
@@ -116,7 +116,8 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | `prehook/*` and `posthook/*` hooks | ● | ● | ● | ● |
 | `SANE_*` aggregator variables | ● | ● | ● | ● |
 | `debug` and `system` (placeholders in light) | ● | ● | ● | ● |
-| Other core targets:<br>• `deps/files`<br>• `deps/folders`<br>• `deps/gitignore`<br>• `deps/upgrade` | – | ● | ● | ● |
+| `deps/files`, `deps/folders`, `deps/gitignore` (placeholders in light, populated in extra) | ● | ● | ● | ● |
+| `deps/upgrade` | – | ● | ● | ● |
 | `debug/env`, `debug/env/git\|gh\|node\|python` and their `SANE_DEBUG` entries | – | ● | ● | ● |
 | `debug/env/homebrew` | – | – | ● | ● |
 | `debug/env/docker` | – | – | – | ● |
