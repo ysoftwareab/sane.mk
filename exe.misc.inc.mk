@@ -34,6 +34,8 @@ $(foreach VAR,GIT GIT_LS GIT_LS_NEW GIT_LS_SUB,$(call make-lazy,$(VAR)))
 
 # golang
 export GOTELEMETRY ?= off
+GOBIN ?=
+GOPATH ?=
 GO = $(call which,GO,go)
 $(call make-lazy,GO)
 
