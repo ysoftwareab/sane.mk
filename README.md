@@ -111,19 +111,20 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | Feature | light | std | extra | full |
 | --- | :---: | :---: | :---: | :---: |
 | Standalone, no `sane.mk` checkout needed | ● | – | – | – |
-| `DEFAULT_GOAL := all` | ● | ● | ● | ● |
+| Baseline: default goal `all` | ● | ● | ● | ● |
 | Core targets: `all` `deps` `check` `build` `test` `ci` `clean` `help` | ● | ● | ● | ● |
 | `prehook/*` and `posthook/*` hooks | ● | ● | ● | ● |
 | `SANE_*` aggregator variables | ● | ● | ● | ● |
 | Extra core targets: `dist` `debug` `system` `deps/files` `deps/folders` `deps/gitignore` `deps/upgrade` | – | ● | ● | ● |
 | Tool resolution (`exe.*`: which, echo, GNU userland, misc) | – | ● | ● | ● |
 | Misc helpers (`misc.chars`, `misc.git`, `misc.os`, `misc.source-const`, `misc.github`) | – | ● | ● | ● |
-| Homebrew target (`brew/list`, `brew/upgrade`) | – | ● | ● | ● |
 | Lazy variables (`make-lazy`, `Makefile.lazy`) | – | ● | ● | ● |
 | `PATH` ordering (`misc.path`) | – | ● | ● | ● |
+| Homebrew targets (`brew/list`, `brew/upgrade`) | – | – | ● | ● |
 | Language and system deps: `deps/aqua` `deps/uv` `deps/git` `deps/vscode` `deps/corepack` `system/brewfile`, plus `deps/venv` (PATH only) | – | – | ● | ● |
 | Lint and checks: shellcheck, shfmt, yamllint, markdownlint, ruff, ty, pyrefly, actionlint, editorconfig-checker, trufflehog | – | – | ● | ● |
 | Tests: `test/bats`, `test/pytest` | – | – | ● | ● |
+| **Miscellaneous** | | | | |
 | Debug and support: `debug/env`, `misc.transcrypt`, `misc.version`, `misc.password`, `misc.python`, `misc.backlog` | – | – | ● | ● |
 | Metrics: `misc.gocan`, `misc.scc` | – | – | ● | ● |
 | Docker: `misc.docker` | – | – | – | ● |
