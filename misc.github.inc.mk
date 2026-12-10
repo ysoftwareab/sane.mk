@@ -7,6 +7,7 @@ GITHUB_USERNAME = $(shell \
 endif
 export GH_HOST ?= $(shell basename "$(GITHUB_SERVER_URL)")
 
+# ------------------------------------------------------------------------------
 
 # Opt-in: SANE_RELEASE += release/github
 .PHONY: release/github

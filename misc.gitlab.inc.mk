@@ -9,6 +9,7 @@ ifneq (,$(GITLAB_CI))
 export GITLAB_HOST ?= $(shell basename "$(CI_SERVER_URL)")
 endif
 
+# ------------------------------------------------------------------------------
 
 # Opt-in: SANE_RELEASE += release/gitlab
 .PHONY: release/gitlab
