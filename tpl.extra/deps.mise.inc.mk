@@ -1,13 +1,16 @@
 MISE ?= $(call which,MISE,mise)
 $(call make-lazy,MISE)
 
-# Tool bin dirs of the installed mise tools (applied by misc.path.inc.mk)
+# Bin dirs of the installed tools (applied by misc.path.inc.mk).
+# Runs the mise binary, so it must only be expanded at its own step in
+# misc.path.inc.mk, after Homebrew and aqua, which may install mise. No
+# `ifneq ... $(MISE)` here: that would look mise up before PATH is built.
+# Expanded once per make call, `mise bin-paths` is not free (~35ms).
 PATH_MISE ?=
-ifneq (MISE_NOT_FOUND,$(MISE))
 ifneq (,$(wildcard mise.toml .mise.toml .tool-versions))
-PATH_MISE += $(shell $(MISE) bin-paths 2>/dev/null | $(TR) '\n' ' ')
+PATH_MISE += $(if $(filter-out MISE_NOT_FOUND,$(MISE)),$(shell $(MISE) bin-paths 2>/dev/null))
 endif
-endif
+$(call make-lazy-once,PATH_MISE)
 
 # ------------------------------------------------------------------------------
 
