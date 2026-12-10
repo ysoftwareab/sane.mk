@@ -189,7 +189,7 @@ $(foreach VAR,WATCH,$(call make-lazy,$(VAR))) # editorconfig-checker-disable-lin
 SANE_CHECK += check/gnu
 
 .PHONY: check/gnu
-check/gnu: ## Check GNU sed, awk and grep are in use; warn on old make and bash.
+check/gnu: # Check GNU sed, awk and grep are in use; warn on old make and bash.
 	@FAIL=0; \
 	for TOOL in $(AWK) $(GREP) $(SED); do \
 		$${TOOL} --version 2>&1 | $(GREP) -qE '^GNU |\(GNU ' || { \
