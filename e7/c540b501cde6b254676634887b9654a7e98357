@@ -1,0 +1,19 @@
+extra/system.brewfile.inc.mk
+  s_0b810c8727cc65::t_750756d82acc45 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e7c540b501cde6b254676634887b9654a7e98357",
+  "prompts": {},
+  "sessions": {
+    "s_0b810c8727cc65": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "51b5db3f-0ac0-4af2-92ec-340a0a2a054e",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
