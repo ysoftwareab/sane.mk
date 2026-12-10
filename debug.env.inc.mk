@@ -13,7 +13,6 @@ debug/env:
 	$(ECHO_DO) "Debug env..."
 	$(ECHO) "BASH=$(BASH)"
 	$(ECHO) "CI=$(CI)"
-	$(ECHO) "DOCKER=$(DOCKER)"
 	$(ECHO) "HOST=$(HOST)"
 	$(ECHO) "LANG=$(LANG)"
 	$(ECHO) "LC_ALL=$(LC_ALL)"
