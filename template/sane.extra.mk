@@ -49,7 +49,6 @@ include $(SANE_MK_ROOT)/tpl.extra/test.bats.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/test.go.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/test.pytest.inc.mk
 
-include $(SANE_MK_ROOT)/tpl.extra/misc.gocan.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/misc.scc.inc.mk
 
 SANE_SYSTEM += \
@@ -123,7 +122,6 @@ SANE_DEBUG += \
 	$(patsubst deps/%,debug/%,$(SANE_DEPS)) \
 	$(patsubst check/%,debug/%,$(SANE_CHECK)) \
 	$(patsubst test/%,debug/%,$(SANE_TEST)) \
-	debug/gocan \
 	debug/scc \
 
 ifeq ($(MAKE_PATH),$(GIT_ROOT))

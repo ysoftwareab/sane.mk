@@ -135,11 +135,12 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | Lint and checks:<br>• `actionlint`<br>• `editorconfig-checker`<br>• `go/generate`, `go/tidy`, `go/vet`, `golangci-lint`, `govulncheck` (need `go.mod`)<br>• `markdownlint`<br>• `ruff`<br>• `shellcheck`<br>• `shfmt`<br>• `trufflehog`<br>• `ty`<br>• `yamllint` | – | – | ● | ● |
 | Tests:<br>• `test/bats`<br>• `test/go` (needs `go.mod`; `test/go/fuzz` is opt-in)<br>• `test/pytest` | – | – | ● | ● |
 | Build:<br>• `build/go` (needs `go.mod`) | – | – | ● | ● |
-| Metrics:<br>• `misc.gocan`<br>• `misc.scc` | – | – | ● | ● |
+| Metrics: `misc.scc` | – | – | ● | ● |
 | **From full** | | | | |
 | `debug/env/docker` | – | – | – | ● |
 | Docker: `misc.docker` | – | – | – | ● |
 | GCP: `misc.gcp` | – | – | – | ● |
+| Metrics: `misc.gocan` | – | – | – | ● |
 | Tooling:<br>• `misc.backlog`<br>• `misc.npm-version-publish`<br>• `misc.password`<br>• `misc.transcrypt` | – | – | – | ● |
 | `check/ai-slop-detector` (opt-in, `noop/` prefixed) | – | – | – | ● |
 

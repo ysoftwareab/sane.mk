@@ -15,10 +15,14 @@ include $(SANE_MK_ROOT)/template/sane.extra.mk
 include $(SANE_MK_ROOT)/tpl.full/misc.docker.inc.mk
 include $(SANE_MK_ROOT)/tpl.full/misc.backlog.inc.mk
 include $(SANE_MK_ROOT)/tpl.full/misc.gcp.inc.mk
+include $(SANE_MK_ROOT)/tpl.full/misc.gocan.inc.mk
 include $(SANE_MK_ROOT)/tpl.full/misc.password.inc.mk
 include $(SANE_MK_ROOT)/tpl.full/misc.transcrypt.inc.mk
 include $(SANE_MK_ROOT)/tpl.full/misc.npm-version-publish.inc.mk
 include $(SANE_MK_ROOT)/tpl.full/check.ai-slop-detector.inc.mk
+
+SANE_DEBUG += \
+	debug/gocan \
 
 # NOTE ai-slop-detector runs in hard CI mode. Disabled; drop the noop/ prefix to enable
 SANE_CHECK_MISC += \
