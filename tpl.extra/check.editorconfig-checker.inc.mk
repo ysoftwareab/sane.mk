@@ -1,5 +1,11 @@
 EDITORCONFIG_CHECKER ?= $(call which,EDITORCONFIG_CHECKER,editorconfig-checker)
+ifeq (EDITORCONFIG_CHECKER_NOT_FOUND,$(EDITORCONFIG_CHECKER))
+# NOTE the PyPI package ships the same binary, as `ec`. It can lag behind brew.
+export EDITORCONFIG_CHECKER_VSN ?= >=3,<5
+EDITORCONFIG_CHECKER = $(UVX) --from "editorconfig-checker$(EDITORCONFIG_CHECKER_VSN)" ec
+else
 $(call make-lazy,EDITORCONFIG_CHECKER)
+endif
 
 # NOTE add more patterns with |
 EDITORCONFIG_CHECKER_EXCLUDE ?= ^$$
