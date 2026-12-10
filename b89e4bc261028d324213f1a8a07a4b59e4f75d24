@@ -1,0 +1,24 @@
+extra/deps.aqua.inc.mk
+  h_aad1b8d8fc64af 8,11
+extra/deps.corepack.inc.mk
+  h_aad1b8d8fc64af 3,5
+extra/deps.venv.inc.mk
+  h_aad1b8d8fc64af 1-9
+extra/system.brewfile.inc.mk
+  h_aad1b8d8fc64af 25-46,48,50
+misc.path.inc.mk
+  h_aad1b8d8fc64af 1-13
+template/sane.extra.mk
+  h_aad1b8d8fc64af 51,54-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b89e4bc261028d324213f1a8a07a4b59e4f75d24",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
