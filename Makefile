@@ -1,17 +1,13 @@
 include template/sane.full.mk
 
 DEFAULT_FILES_FILTER_OUT += \
+SANE_BUILD += \
 	.devcontainer/devcontainer.json \
 	$(wildcard bin/transcrypt@*/transcrypt) \
 	$(wildcard bin/bashword@*/bashword) \
 	gitconfig/dot.gitattributes_global \
 	gitconfig/dot.gitignore_global \
 	$(wildcard dist/*) \
-
-JSCPD_FILES_FILTER_OUT += \
-	template/sane.extra.mk.tpl \
-	template/sane.full.mk.tpl \
-	template/sane.std.mk.tpl \
 
 SANE_BUILD += \
 	.devcontainer/devcontainer.json \

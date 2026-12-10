@@ -10,7 +10,6 @@ function exe() { printf '%s\n' "$(pwd)\$ $(printf '%q ' "$@")" >&2 && "$@"; } &&
 
 actionlint --version | head -n1 | grep -q "^1\."
 editorconfig-checker --version | head -n1 | grep -q "^3\."
-jscpd --version | head -n1 | grep -q "^4\."
 markdownlint --version | head -n1 | grep -q "^0\."
 ruff --version | head -n1 | grep -q "^ruff 0\\..*"
 scc --version | head -n1 | grep -q "^scc version 3\."

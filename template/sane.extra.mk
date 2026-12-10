@@ -31,7 +31,6 @@ include $(SANE_MK_ROOT)/misc.path.inc.mk # after system and deps modules on purp
 
 include $(SANE_MK_ROOT)/extra/check.actionlint.inc.mk
 include $(SANE_MK_ROOT)/extra/check.editorconfig-checker.inc.mk
-include $(SANE_MK_ROOT)/extra/check.jscpd.inc.mk
 include $(SANE_MK_ROOT)/extra/check.markdownlint.inc.mk
 include $(SANE_MK_ROOT)/extra/check.ruff.inc.mk
 include $(SANE_MK_ROOT)/extra/check.shellcheck.inc.mk
@@ -79,10 +78,6 @@ SANE_CHECK_LINTERS += \
 
 SANE_CHECK_INFOSEC += \
 	check/trufflehog \
-
-# NOTE jscpd is slow. Disabled
-SANE_CHECK_MISC += \
-	noop/check/jscpd \
 
 SANE_CHECK += \
 	$(SANE_CHECK_LINTERS) \
