@@ -79,14 +79,14 @@ It includes the core targets from `sane.std.mk`, then layers in common extras fo
 
 *   executables and helper macros (`exe.*.inc.mk`, `misc.*.inc.mk`)
 *   standard targets (`target.*.inc.mk`)
-*   local/system dependency setup targets (for `uv`, `aqua`, git, and VS Code)
+*   local/system dependency setup targets (for `uv`, `aqua`, `corepack`, git, Homebrew, and VS Code)
 *   lint and quality checks (for shell, YAML, Markdown, Python, secrets)
 *   test targets (`bats`, `pytest`)
 
 ## sane.full.mk
 
 `sane.full.mk` is `sane.extra.mk` plus the heavier modules: Docker, GCP,
-GoCan, transcrypt, Homebrew (`system/brewfile`), `debug/env`, and `corepack`.
+Backlog.md, password, and transcrypt tooling.
 Use it when a project needs one of those; otherwise `sane.extra.mk` is enough.
 
 ## dist/sane.light.mk
@@ -101,7 +101,7 @@ variables, `make help`) so switching back to the full
 `include sane.mk/dist/sane.std.mk` later is a one-line change.
 
 Dropped: the `exe.*`/`misc.*` helpers, `deps/files|folders|gitignore`,
-`deps/upgrade`, `dist`, `debug`, `system`, and CI env plumbing — see
+`deps/upgrade`, `debug`, `system`, and CI env plumbing — see
 `sane.std.mk`/`sane.extra.mk` for those.
 
 ## Support matrix
@@ -116,7 +116,8 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | `prehook/*` and `posthook/*` hooks | ● | ● | ● | ● |
 | `SANE_*` aggregator variables | ● | ● | ● | ● |
 | Other core targets:<br>• `debug`<br>• `deps/files`<br>• `deps/folders`<br>• `deps/gitignore`<br>• `deps/upgrade`<br>• `system` | – | ● | ● | ● |
-| `debug/env` and its `SANE_DEBUG` entries | – | ● | ● | ● |
+| `debug/env`, `debug/env/git\|gh\|node\|python` and their `SANE_DEBUG` entries | – | ● | ● | ● |
+| `debug/env/docker`, `debug/env/homebrew` | – | – | ● | ● |
 | Tool resolution (`exe.*`: which, echo, GNU userland, misc) | – | ● | ● | ● |
 | Misc helpers:<br>• `misc.chars`<br>• `misc.git`<br>• `misc.github`<br>• `misc.os`<br>• `misc.source-const` | – | ● | ● | ● |
 | Lazy variables (`make-lazy`, `Makefile.lazy`) | – | ● | ● | ● |
@@ -132,6 +133,9 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | Tooling:<br>• `misc.backlog`<br>• `misc.password`<br>• `misc.transcrypt` | – | – | – | ● |
 | Docker: `misc.docker` | – | – | – | ● |
 | GCP: `misc.gcp` | – | – | – | ● |
+
+`misc.lazy` loads once, last, from the top-most template that is included
+(`std`, `extra`, `full`, or `tf`); nested templates leave it to that one.
 
 `dist/sane.tf.mk` is built on `sane.extra.mk`, so it matches the extra column
 plus Terraform and Trivy targets.
