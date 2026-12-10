@@ -1,0 +1,18 @@
+extra/deps.uv.inc.mk
+  h_aad1b8d8fc64af 5-13
+extra/system.brewfile.inc.mk
+  h_aad1b8d8fc64af 50
+template/sane.extra.mk
+  h_aad1b8d8fc64af 53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "64607058cadca6d77cbc811696f514c64b450f54",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
