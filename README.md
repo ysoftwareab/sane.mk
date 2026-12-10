@@ -91,8 +91,6 @@ Use it when a project needs one of those; otherwise `sane.extra.mk` is enough.
 
 ## dist/sane.light.mk
 
-
-
 `dist/sane.light.mk` is a one-page subset of `sane.mk`, for projects that
 cannot vendor the whole framework as a git submodule or package dependency,
 and can only copy-paste.
@@ -122,12 +120,12 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | Misc helpers (`misc.chars`, `misc.git`, `misc.os`, `misc.source-const`, `misc.github`) | – | ● | ● | ● |
 | Homebrew target (`brew/list`, `brew/upgrade`) | – | ● | ● | ● |
 | Lazy variables (`make-lazy`, `Makefile.lazy`) | – | ● | ● | ● |
-| `PATH` ordering (`misc.path`) | – | – | ● | ● |
-| Language and system deps: `deps/aqua` `deps/uv` `deps/venv` `deps/git` `deps/vscode` `deps/corepack` `system/brewfile` | – | – | ● | ● |
-| Debug and support: `debug/env`, `misc.transcrypt`, `misc.version`, `misc.password`, `misc.python`, `misc.backlog` | – | – | ● | ● |
-| Metrics: `misc.gocan`, `misc.scc` | – | – | ● | ● |
+| `PATH` ordering (`misc.path`) | – | ● | ● | ● |
+| Language and system deps: `deps/aqua` `deps/uv` `deps/git` `deps/vscode` `deps/corepack` `system/brewfile`, plus `deps/venv` (PATH only) | – | – | ● | ● |
 | Lint and checks: shellcheck, shfmt, yamllint, markdownlint, ruff, ty, pyrefly, actionlint, editorconfig-checker, trufflehog | – | – | ● | ● |
 | Tests: `test/bats`, `test/pytest` | – | – | ● | ● |
+| Debug and support: `debug/env`, `misc.transcrypt`, `misc.version`, `misc.password`, `misc.python`, `misc.backlog` | – | – | ● | ● |
+| Metrics: `misc.gocan`, `misc.scc` | – | – | ● | ● |
 | Docker: `misc.docker` | – | – | – | ● |
 | GCP: `misc.gcp` | – | – | – | ● |
 
