@@ -137,6 +137,12 @@ SANE_DEPS_FILES += \
 	.gitattributes \
 	.mailmap \
 
+ifneq (,$(wildcard go.mod))
+ifeq (,$(wildcard .golangci.yml .golangci.yaml .golangci.toml .golangci.json))
+SANE_DEPS_FILES += .golangci.yml
+endif
+endif
+
 ifeq (,$(wildcard .markdownlint.json .markdownlint.jsonc .markdownlint.yaml .markdownlint.yml .markdownlintrc))
 SANE_DEPS_FILES += .markdownlint.jsonc
 endif
@@ -193,6 +199,10 @@ endif
 
 .mailmap:
 	$(TOUCH) $@
+
+
+.golangci.yml:
+	$(CP) $(SANE_MK_ROOT_REL)/config/dot$@ $@
 
 
 .markdownlint.jsonc:

@@ -1,0 +1,121 @@
+# golangci-lint v2 config. Starter: copied once by `make deps/files`, then yours to tune.
+# Reference: https://golangci-lint.run/docs/configuration/
+version: '2'
+
+run:
+  # Fail instead of silently updating go.mod or go.sum.
+  modules-download-mode: readonly
+
+linters:
+  # standard = errcheck, govet, ineffassign, staticcheck, unused
+  default: standard
+  enable:
+    # bugs
+    - asasalint
+    - bidichk
+    - bodyclose
+    - contextcheck
+    - copyloopvar
+    - durationcheck
+    - errchkjson
+    - errorlint
+    - exptostd
+    - fatcontext
+    - forcetypeassert
+    - gocheckcompilerdirectives
+    - gosec
+    - makezero
+    - musttag
+    - nilerr
+    - noctx
+    - reassign
+    - rowserrcheck
+    - spancheck
+    - sqlclosecheck
+    - testifylint
+    - wastedassign
+    # style and hygiene
+    - gocritic
+    - intrange
+    - misspell
+    - nolintlint
+    - perfsprint
+    - predeclared
+    - revive
+    - thelper
+    - tparallel
+    - unconvert
+    - unparam
+    - usestdlibvars
+    - usetesting
+  settings:
+    errcheck:
+      check-type-assertions: true
+    govet:
+      enable-all: true
+      disable:
+        - fieldalignment # micro-optimization, noisy
+        - shadow # `err` shadowing is idiomatic
+    nolintlint:
+      # A suppression must say which linter and why: //nolint:gosec // reason
+      require-explanation: true
+      require-specific: true
+    staticcheck:
+      checks:
+        - all
+        - -ST1000 # package comment on every package
+    revive:
+      rules:
+        - name: blank-imports
+        - name: context-as-argument
+        - name: context-keys-type
+        - name: error-return
+        - name: error-strings
+        - name: error-naming
+        - name: exported
+          arguments:
+            - disableStutteringCheck
+        - name: increment-decrement
+        - name: var-declaration
+        - name: package-comments
+          disabled: true
+        - name: range
+        - name: receiver-naming
+        - name: time-naming
+        - name: unexported-return
+        - name: indent-error-flow
+        - name: errorf
+        - name: empty-block
+        - name: superfluous-else
+        - name: unused-parameter
+        - name: unreachable-code
+        - name: redefines-builtin-id
+  exclusions:
+    # Skip generated files and well-known false positives.
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters:
+          - gosec
+          - unparam
+
+formatters:
+  enable:
+    - gofumpt # gofmt, stricter
+    - goimports
+
+# To group your own module last, under formatters: add
+#   settings:
+#     goimports:
+#       local-prefixes:
+#         - example.com/you/service
+
+issues:
+  # Show everything, do not cap per linter or per message.
+  max-issues-per-linter: 0
+  max-same-issues: 0

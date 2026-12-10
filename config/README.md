@@ -1,5 +1,16 @@
 # config
 
+## .golangci.yml
+
+A golangci-lint v2 starter, copied once (not linked) when a `go.mod` exists and no golangci config does,
+so it is yours to tune:
+
+*   `standard` linters plus a curated set for bugs (`bodyclose`, `noctx`, `errorlint`, `gosec`, `contextcheck`, ...)
+    and hygiene (`gocritic`, `revive`, `nolintlint`, `perfsprint`, ...)
+*   `gofumpt` and `goimports` as formatters
+*   `//nolint` must name the linter and give a reason
+*   no line-length or function-length limits, no issue caps
+
 ## .markdownlint.jsonc
 
 Follow [Google style](https://google.github.io/styleguide/docguide/style.html), with some adjustments:
