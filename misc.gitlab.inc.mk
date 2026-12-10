@@ -10,7 +10,7 @@ export GITLAB_HOST ?= $(shell basename "$(CI_SERVER_URL)")
 endif
 
 
-# Opt-in: SANE_VERSION_RELEASE += version/release/gitlab
-.PHONY: version/release/gitlab
-version/release/gitlab:
+# Opt-in: SANE_RELEASE += release/gitlab
+.PHONY: release/gitlab
+release/gitlab:
 	$(GLAB) release create $(GIT_TAG) --notes "Release $(GIT_TAG)"

@@ -1,10 +1,5 @@
 # ------------------------------------------------------------------------------
 
-# Opt-in, forge specific: SANE_VERSION_RELEASE += version/release/github (or .../gitlab).
-# Not part of `make version`: run `make version/release` after the tag is pushed.
-SANE_VERSION_RELEASE ?= noop
-
-
 # Git only: the branch, the tag and the moving branches (latest, vX, vX.Y) in one atomic push.
 .PHONY: version/push
 version/push:
@@ -20,12 +15,6 @@ version/push:
 		V= $(MAKE_DASH_F) version/revert; \
 		exit 1; \
 	}
-
-
-# Separate flow, safe to retry: a release for the tag at HEAD.
-.PHONY: version/release
-version/release:
-	$(MAKE_DASH_F) $(SANE_VERSION_RELEASE)
 
 
 .PHONY: version/revert

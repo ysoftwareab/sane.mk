@@ -125,7 +125,8 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | Misc helpers:<br>• `misc.chars`<br>• `misc.git`<br>• `misc.github`<br>• `misc.gitlab`<br>• `misc.os`<br>• `misc.source-const` | – | ● | ● | ● |
 | Lazy variables (`make-lazy`, `Makefile.lazy`) | – | ● | ● | ● |
 | `PATH` ordering (`misc.path`) | – | ● | ● | ● |
-| Versioning (`misc.version`, uses `PKG_NAME` and `PKG_VSN`; `make version` pushes git only; forge releases are a separate, opt-in `make version/release` with `SANE_VERSION_RELEASE += version/release/github` or `.../gitlab`) | – | ● | ● | ● |
+| Release (`misc.release`, opt-in: `SANE_RELEASE += release/github` or `release/gitlab`; independent of `make version`) | – | ● | ● | ● |
+| Versioning (`misc.version`, uses `PKG_NAME` and `PKG_VSN`) | – | ● | ● | ● |
 | `debug/env`, `debug/env/git\|gh\|node` and their `SANE_DEBUG` entries | – | ● | ● | ● |
 | **From extra** | | | | |
 | `debug/env/homebrew`, `debug/env/python` | – | – | ● | ● |

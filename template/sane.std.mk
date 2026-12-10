@@ -40,6 +40,7 @@ include $(SANE_MK_ROOT)/debug.env.inc.mk
 SANE_DEBUG += \
 	$(SANE_DEBUG_ENV) \
 
+include $(SANE_MK_ROOT)/misc.release.inc.mk
 include $(SANE_MK_ROOT)/misc.version.inc.mk
 
 -include Makefile.lazy

@@ -8,7 +8,7 @@ endif
 export GH_HOST ?= $(shell basename "$(GITHUB_SERVER_URL)")
 
 
-# Opt-in: SANE_VERSION_RELEASE += version/release/github
-.PHONY: version/release/github
-version/release/github:
+# Opt-in: SANE_RELEASE += release/github
+.PHONY: release/github
+release/github:
 	$(GH) release create --verify-tag --generate-notes $(GIT_TAG)

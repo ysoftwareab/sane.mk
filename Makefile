@@ -17,8 +17,8 @@ SANE_BUILD += \
 SANE_DIST += \
 	dist/mk \
 
-SANE_VERSION_RELEASE += \
-	version/release/github \
+SANE_RELEASE += \
+	release/github \
 
 # ------------------------------------------------------------------------------
 
