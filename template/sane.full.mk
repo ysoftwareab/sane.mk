@@ -11,7 +11,10 @@ include $(SANE_MK_ROOT)/template/sane.extra.mk
 # heavy modules, on top of sane.extra.mk
 
 include $(SANE_MK_ROOT)/extra/misc.docker.inc.mk
+include $(SANE_MK_ROOT)/extra/misc.backlog.inc.mk
 include $(SANE_MK_ROOT)/extra/misc.gcp.inc.mk
+include $(SANE_MK_ROOT)/extra/misc.password.inc.mk
+include $(SANE_MK_ROOT)/extra/misc.transcrypt.inc.mk
 
 # END # includes
 
