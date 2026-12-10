@@ -14,9 +14,9 @@ SANE_MK_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")"/.. && pwd)"
 # Header
 sed -n '1,/^# BEGIN # includes$/p' "${SANE_MK_ROOT}/template/sane.std.mk"
 
-# Inline each *.inc.mk include with BEGIN/END markers
+# Inline each root *.mk include (sane.mk and *.inc.mk) with BEGIN/END markers
 while IFS= read -r LINE; do
-    if [[ "${LINE}" =~ ^include[[:space:]]+\$\(SANE_MK_ROOT\)/([^[:space:]]+\.inc\.mk) ]]; then
+    if [[ "${LINE}" =~ ^include[[:space:]]+\$\(SANE_MK_ROOT\)/([^[:space:]]+\.mk) ]]; then
         FILE="${BASH_REMATCH[1]}"
         echo
         echo "# BEGIN # ${FILE}"
