@@ -20,7 +20,10 @@ include $(SANE_MK_ROOT)/misc.git.inc.mk
 include $(SANE_MK_ROOT)/misc.github.inc.mk
 include $(SANE_MK_ROOT)/misc.os.inc.mk
 include $(SANE_MK_ROOT)/misc.source-const.inc.mk
-include $(SANE_MK_ROOT)/misc.path.inc.mk # extra runs it again after its deps modules
+# only the top-most template loads misc.path here; extra loads it after its deps modules
+ifeq (std,$(SANE_MK_TOP))
+include $(SANE_MK_ROOT)/misc.path.inc.mk
+endif
 
 include $(SANE_MK_ROOT)/target.env.inc.mk
 include $(SANE_MK_ROOT)/target.help.inc.mk

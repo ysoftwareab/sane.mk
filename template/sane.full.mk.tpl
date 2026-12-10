@@ -16,11 +16,18 @@ sed -n '1,/^# BEGIN # includes$/p' "${SANE_MK_ROOT}/template/sane.full.mk"
 
 # Inline each root *.mk include with BEGIN/END markers; copy other body lines as-is.
 # template/*.mk includes are generated from their own .tpl.
+# An include inside an `ifeq (...,$(SANE_MK_TOP))` block belongs to the top-most
+# template only; nested templates skip it.
+IN_TOP_GUARD=
 while IFS= read -r LINE; do
+    if [[ "${LINE}" =~ ^ifeq.*SANE_MK_TOP ]]; then
+        IN_TOP_GUARD=1
+    elif [[ "${LINE}" == endif ]]; then
+        IN_TOP_GUARD=
+    fi
     if [[ "${LINE}" =~ ^include[[:space:]]+\$\(SANE_MK_ROOT\)/([^[:space:]]+\.mk) ]]; then
         FILE="${BASH_REMATCH[1]}"
-        # nested templates leave misc.lazy to the top-most one
-        if [[ "${FILE}" == misc.lazy.inc.mk && -n "${SANE_MK_NESTED:-}" ]]; then
+        if [[ -n "${IN_TOP_GUARD}" && -n "${SANE_MK_NESTED:-}" ]]; then
             continue
         fi
         echo

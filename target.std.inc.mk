@@ -61,10 +61,6 @@ system: ## Install system dependencies.
 	$(MAKE_DASH_F) posthook/$@
 
 
-.PHONY: deps/system
-deps/system: system
-
-
 .PHONY: all
 all: prehook/all
 all:
