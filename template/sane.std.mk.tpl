@@ -16,11 +16,11 @@ sed -n '1,/^# BEGIN # includes$/p' "${SANE_MK_ROOT}/template/sane.std.mk"
 
 # Inline each root *.mk include with BEGIN/END markers; copy other body lines as-is.
 # template/*.mk includes are generated from their own .tpl.
-# An include inside an `ifeq (...,$(SANE_MK_TOP))` block belongs to the top-most
+# An include inside an `ifeq (...,$(SANE_MK_TPL))` block belongs to the top-most
 # template only; nested templates skip it.
 IN_TOP_GUARD=
 while IFS= read -r LINE; do
-    if [[ "${LINE}" =~ ^ifeq.*SANE_MK_TOP ]]; then
+    if [[ "${LINE}" =~ ^ifeq.*SANE_MK_TPL ]]; then
         IN_TOP_GUARD=1
     elif [[ "${LINE}" == endif ]]; then
         IN_TOP_GUARD=

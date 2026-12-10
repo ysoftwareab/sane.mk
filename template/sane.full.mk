@@ -6,7 +6,7 @@ endif
 
 # BEGIN # includes
 
-SANE_MK_TOP ?= full
+SANE_MK_TPL ?= full
 
 include $(SANE_MK_ROOT)/template/sane.extra.mk
 
@@ -19,7 +19,7 @@ include $(SANE_MK_ROOT)/extra/misc.password.inc.mk
 include $(SANE_MK_ROOT)/extra/misc.transcrypt.inc.mk
 
 # only the top-most template loads misc.lazy, after all other modules
-ifeq (full,$(SANE_MK_TOP))
+ifeq (full,$(SANE_MK_TPL))
 include $(SANE_MK_ROOT)/misc.lazy.inc.mk
 endif
 

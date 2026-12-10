@@ -6,7 +6,7 @@ endif
 
 # BEGIN # includes
 
-SANE_MK_TOP ?= std
+SANE_MK_TPL ?= std
 
 include $(SANE_MK_ROOT)/sane.mk
 
@@ -21,7 +21,7 @@ include $(SANE_MK_ROOT)/misc.github.inc.mk
 include $(SANE_MK_ROOT)/misc.os.inc.mk
 include $(SANE_MK_ROOT)/misc.source-const.inc.mk
 # only the top-most template loads misc.path here; extra loads it after its deps modules
-ifeq (std,$(SANE_MK_TOP))
+ifeq (std,$(SANE_MK_TPL))
 include $(SANE_MK_ROOT)/misc.path.inc.mk
 endif
 
@@ -44,7 +44,7 @@ include $(SANE_MK_ROOT)/extra/misc.version.inc.mk
 -include Makefile.lazy
 
 # only the top-most template loads misc.lazy, after all other modules
-ifeq (std,$(SANE_MK_TOP))
+ifeq (std,$(SANE_MK_TPL))
 include $(SANE_MK_ROOT)/misc.lazy.inc.mk
 endif
 

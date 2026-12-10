@@ -8,7 +8,7 @@ else ifeq (,$(SANE_MK_ROOT))
 $(error "Could not find template/sane.extra.mk in $(MAKE_SELF_PATH) or $(MAKE_SELF_PATH)/.. or $$SANE_MK_ROOT.")
 endif
 
-SANE_MK_TOP ?= tf
+SANE_MK_TPL ?= tf
 
 include $(SANE_MK_ROOT)/template/sane.extra.mk
 include $(SANE_MK_ROOT)/extra/check.trivy.inc.mk

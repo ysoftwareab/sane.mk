@@ -6,7 +6,7 @@ endif
 
 # BEGIN # includes
 
-SANE_MK_TOP ?= extra
+SANE_MK_TPL ?= extra
 
 include $(SANE_MK_ROOT)/template/sane.std.mk
 
@@ -220,7 +220,7 @@ deps/folders/tmp: .gitignore
 # END # extra
 
 # only the top-most template loads misc.lazy, after all other modules
-ifeq (extra,$(SANE_MK_TOP))
+ifeq (extra,$(SANE_MK_TPL))
 include $(SANE_MK_ROOT)/misc.lazy.inc.mk
 endif
 
