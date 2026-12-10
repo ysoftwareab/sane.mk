@@ -110,6 +110,7 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 
 | Feature | light | std | extra | full |
 | --- | :---: | :---: | :---: | :---: |
+| **From light** | | | | |
 | Standalone, no `sane.mk` checkout needed | ● | – | – | – |
 | Baseline: default goal `all` | ● | ● | ● | ● |
 | Core targets:<br>• `all`<br>• `build`<br>• `check`<br>• `ci`<br>• `clean`<br>• `deps`<br>• `dist`<br>• `help`<br>• `test` | ● | ● | ● | ● |
@@ -117,25 +118,27 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | `SANE_*` aggregator variables | ● | ● | ● | ● |
 | `debug` and `system` (placeholders in light) | ● | ● | ● | ● |
 | `deps/files`, `deps/folders`, `deps/gitignore` (placeholders in light, populated in extra) | ● | ● | ● | ● |
+| **From std** | | | | |
 | `deps/upgrade` | – | ● | ● | ● |
-| `debug/env`, `debug/env/git\|gh\|node\|python` and their `SANE_DEBUG` entries | – | ● | ● | ● |
-| `debug/env/homebrew` | – | – | ● | ● |
-| `debug/env/docker` | – | – | – | ● |
 | Tool resolution (`exe.*`: which, echo, GNU userland, misc) | – | ● | ● | ● |
 | Misc helpers:<br>• `misc.chars`<br>• `misc.git`<br>• `misc.github`<br>• `misc.os`<br>• `misc.python`<br>• `misc.source-const` | – | ● | ● | ● |
 | Lazy variables (`make-lazy`, `Makefile.lazy`) | – | ● | ● | ● |
 | `PATH` ordering (`misc.path`) | – | ● | ● | ● |
 | Versioning (`misc.version`, uses `PKG_NAME` and `PKG_VSN`) | – | ● | ● | ● |
+| `debug/env`, `debug/env/git\|gh\|node\|python` and their `SANE_DEBUG` entries | – | ● | ● | ● |
+| **From extra** | | | | |
+| `debug/env/homebrew` | – | – | ● | ● |
 | Homebrew targets:<br>• `brew/list`<br>• `brew/upgrade` | – | – | ● | ● |
 | Language and system deps:<br>• `deps/aqua`<br>• `deps/corepack`<br>• `deps/git`<br>• `deps/uv`<br>• `deps/venv` (PATH only)<br>• `deps/vscode`<br>• `system/brewfile` | – | – | ● | ● |
 | Lint and checks:<br>• `actionlint`<br>• `editorconfig-checker`<br>• `markdownlint`<br>• `ruff`<br>• `shellcheck`<br>• `shfmt`<br>• `trufflehog`<br>• `ty`<br>• `yamllint` | – | – | ● | ● |
 | Tests:<br>• `test/bats`<br>• `test/pytest` | – | – | ● | ● |
-| **Miscellaneous** | | | | |
 | Metrics:<br>• `misc.gocan`<br>• `misc.scc` | – | – | ● | ● |
-| Tooling:<br>• `misc.backlog`<br>• `misc.npm-version-publish`<br>• `misc.password`<br>• `misc.transcrypt` | – | – | – | ● |
+| **From full** | | | | |
+| `debug/env/docker` | – | – | – | ● |
 | Docker: `misc.docker` | – | – | – | ● |
-| `check/ai-slop-detector` (opt-in, `noop/` prefixed) | – | – | – | ● |
 | GCP: `misc.gcp` | – | – | – | ● |
+| Tooling:<br>• `misc.backlog`<br>• `misc.npm-version-publish`<br>• `misc.password`<br>• `misc.transcrypt` | – | – | – | ● |
+| `check/ai-slop-detector` (opt-in, `noop/` prefixed) | – | – | – | ● |
 
 Git root only: in `extra` and above, `deps/git`, `deps/vscode`, `actionlint` and the
 generated files, folders and `.gitignore` entries (`SANE_DEPS_FILES`, `SANE_DEPS_FOLDERS`,
