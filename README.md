@@ -116,8 +116,9 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | Core targets:<br>• `all`<br>• `build`<br>• `check`<br>• `ci`<br>• `clean`<br>• `deps`<br>• `dist`<br>• `help`<br>• `test` | ● | ● | ● | ● |
 | `prehook/*` and `posthook/*` hooks | ● | ● | ● | ● |
 | `SANE_*` aggregator variables | ● | ● | ● | ● |
-| `debug` and `system` (placeholders in light) | ● | ● | ● | ● |
-| `deps/files`, `deps/folders`, `deps/gitignore` (placeholders in light, populated in extra) | ● | ● | ● | ● |
+| `debug` (placeholder in light, populated from std) | ● | ● | ● | ● |
+| `system` (placeholder in light and std, populated in extra) | ● | ● | ● | ● |
+| `deps/files`, `deps/folders`, `deps/gitignore` (placeholders in light and std, populated in extra) | ● | ● | ● | ● |
 | **From std** | | | | |
 | `deps/upgrade` | – | ● | ● | ● |
 | Tool resolution (`exe.*`: which, echo, GNU userland, misc) | – | ● | ● | ● |
