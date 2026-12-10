@@ -32,6 +32,11 @@ GIT_LS_NEW = $(GIT_LS) --others --directory --no-empty-directory
 GIT_LS_SUB = $(CAT) .gitmodules | $(GREP) "path =" | $(SED) "s/.\{0,\}path = //"
 $(foreach VAR,GIT GIT_LS GIT_LS_NEW GIT_LS_SUB,$(call make-lazy,$(VAR)))
 
+# golang
+export GOTELEMETRY ?= off
+GO = $(call which,GO,go)
+$(call make-lazy,GO)
+
 # node
 export N_PREFIX = $(TMPDIR)
 N = $(call which,N,n)
