@@ -1,23 +1,7 @@
 SANE_DEBUG_ENV += \
-	debug/env/docker \
 	debug/env/homebrew \
 
 # ------------------------------------------------------------------------------
-
-
-.PHONY: debug/env/docker
-debug/env/docker:
-	$(ECHO)
-	$(ECHO_DO) "Debug env (Docker)..."
-	$(ECHO) "DOCKER=$(DOCKER)"
-	set -x && $(DOCKER) --version || true
-	set -x && $(DOCKER) version || true
-	set -x && $(DOCKER) info || true
-	set -x && $(DOCKER) buildx version || true
-	set -x && $(DOCKER) buildx ls || true
-	set -x && $(DOCKER) buildx inspect --bootstrap || true
-	set -x && $(DOCKER) compose version || true
-	$(ECHO_DONE)
 
 
 .PHONY: debug/env/homebrew

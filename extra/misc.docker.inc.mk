@@ -251,3 +251,21 @@ docker/containers/prune: ## Remove containers related to $DOCKER_IMAGE.
 	[ -z "$${CONTAINERS}" ] || for C in $${CONTAINERS}; do \
 		$(DOCKER) container rm "$${C}" 2>/dev/null || $(ECHO) "Could not remove container $${C}"; \
 	done
+
+SANE_DEBUG_ENV += \
+	debug/env/docker \
+
+
+.PHONY: debug/env/docker
+debug/env/docker:
+	$(ECHO)
+	$(ECHO_DO) "Debug env (Docker)..."
+	$(ECHO) "DOCKER=$(DOCKER)"
+	set -x && $(DOCKER) --version || true
+	set -x && $(DOCKER) version || true
+	set -x && $(DOCKER) info || true
+	set -x && $(DOCKER) buildx version || true
+	set -x && $(DOCKER) buildx ls || true
+	set -x && $(DOCKER) buildx inspect --bootstrap || true
+	set -x && $(DOCKER) compose version || true
+	$(ECHO_DONE)

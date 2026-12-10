@@ -1,11 +1,5 @@
-MAKE_SELF_PATH := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
-SANE_MK_ROOT ?=
-ifneq (,$(MAKE_SELF_PATH)/../template/sane.extra.mk)
-SANE_MK_ROOT := $(MAKE_SELF_PATH)/..
-else ifneq (,$(MAKE_SELF_PATH)/template/sane.extra.mk)
-SANE_MK_ROOT := $(MAKE_SELF_PATH)
-else ifeq (,$(SANE_MK_ROOT))
-$(error "Could not find template/sane.extra.mk in $(MAKE_SELF_PATH) or $(MAKE_SELF_PATH)/.. or $$SANE_MK_ROOT.")
+ifndef SANE_MK_ROOT
+SANE_MK_ROOT := $(shell dirname $(shell dirname $(abspath $(lastword $(MAKEFILE_LIST)))))
 endif
 
 SANE_MK_TPL ?= tf

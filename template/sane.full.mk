@@ -17,6 +17,12 @@ include $(SANE_MK_ROOT)/extra/misc.backlog.inc.mk
 include $(SANE_MK_ROOT)/extra/misc.gcp.inc.mk
 include $(SANE_MK_ROOT)/extra/misc.password.inc.mk
 include $(SANE_MK_ROOT)/extra/misc.transcrypt.inc.mk
+include $(SANE_MK_ROOT)/extra/misc.npm-version-publish.inc.mk
+include $(SANE_MK_ROOT)/extra/check.ai-slop-detector.inc.mk
+
+# NOTE ai-slop-detector runs in hard CI mode. Disabled; drop the noop/ prefix to enable
+SANE_CHECK_MISC += \
+	noop/check/ai-slop-detector \
 
 # only the top-most template loads misc.lazy, after all other modules
 ifeq (full,$(SANE_MK_TPL))

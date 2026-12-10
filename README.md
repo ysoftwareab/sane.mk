@@ -101,7 +101,7 @@ variables, `make help`) so switching back to the full
 `include sane.mk/dist/sane.std.mk` later is a one-line change.
 
 Dropped: the `exe.*`/`misc.*` helpers, `deps/files|folders|gitignore`,
-`deps/upgrade`, `debug`, `system`, and CI env plumbing — see
+`deps/upgrade`, and CI env plumbing — see
 `sane.std.mk`/`sane.extra.mk` for those.
 
 ## Support matrix
@@ -115,9 +115,11 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | Core targets:<br>• `all`<br>• `build`<br>• `check`<br>• `ci`<br>• `clean`<br>• `deps`<br>• `dist`<br>• `help`<br>• `test` | ● | ● | ● | ● |
 | `prehook/*` and `posthook/*` hooks | ● | ● | ● | ● |
 | `SANE_*` aggregator variables | ● | ● | ● | ● |
-| Other core targets:<br>• `debug`<br>• `deps/files`<br>• `deps/folders`<br>• `deps/gitignore`<br>• `deps/upgrade`<br>• `system` | – | ● | ● | ● |
+| `debug` and `system` (placeholders in light) | ● | ● | ● | ● |
+| Other core targets:<br>• `deps/files`<br>• `deps/folders`<br>• `deps/gitignore`<br>• `deps/upgrade` | – | ● | ● | ● |
 | `debug/env`, `debug/env/git\|gh\|node\|python` and their `SANE_DEBUG` entries | – | ● | ● | ● |
-| `debug/env/docker`, `debug/env/homebrew` | – | – | ● | ● |
+| `debug/env/homebrew` | – | – | ● | ● |
+| `debug/env/docker` | – | – | – | ● |
 | Tool resolution (`exe.*`: which, echo, GNU userland, misc) | – | ● | ● | ● |
 | Misc helpers:<br>• `misc.chars`<br>• `misc.git`<br>• `misc.github`<br>• `misc.os`<br>• `misc.source-const` | – | ● | ● | ● |
 | Lazy variables (`make-lazy`, `Makefile.lazy`) | – | ● | ● | ● |
@@ -130,8 +132,9 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | **Miscellaneous** | | | | |
 | Support: `misc.python` | – | – | ● | ● |
 | Metrics:<br>• `misc.gocan`<br>• `misc.scc` | – | – | ● | ● |
-| Tooling:<br>• `misc.backlog`<br>• `misc.password`<br>• `misc.transcrypt` | – | – | – | ● |
+| Tooling:<br>• `misc.backlog`<br>• `misc.npm-version-publish`<br>• `misc.password`<br>• `misc.transcrypt` | – | – | – | ● |
 | Docker: `misc.docker` | – | – | – | ● |
+| `check/ai-slop-detector` (opt-in, `noop/` prefixed) | – | – | – | ● |
 | GCP: `misc.gcp` | – | – | – | ● |
 
 `misc.lazy` loads once, last, from the top-most template that is included
@@ -160,8 +163,6 @@ same `deps`, `check`, and `test` aggregations used elsewhere in this repo.
 
 *   [extra/misc.backlog.inc.mk](./extra/misc.backlog.inc.mk) provides a `backlog` target
   to initialize [Backlog.md](https://github.com/MrLesk/Backlog.md).
-*   [extra/misc.taskwarrior.inc.mk](./extra/misc.taskwarrior.inc.mk) provides `task/*` targets
-  to manage tasks with [Taskwarrior](https://github.com/GothenburgBitFactory/taskwarrior).
 *   [extra/misc.gcp.inc.mk](./extra/misc.gcp.inc.mk) provides targets to interact with GCP projects via `gcloud`.
 
 ## Ref

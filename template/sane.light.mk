@@ -1,10 +1,10 @@
 # sane.light.mk — a one-page subset of sane.mk, for projects that cannot
 # vendor the whole sane.mk as a git submodule or package dependency, and
 # can only copy-paste. Same target interface as sane.mk's target.std.inc.mk
-# (all/deps/check/test/build/ci/clean/dist, prehook/posthook, SANE_* aggregator
+# (all/deps/check/test/build/ci/clean/dist/debug/system, prehook/posthook, SANE_* aggregator
 # variables, make help). Dropped: exe.*.inc.mk (tool resolution table),
 # misc.*.inc.mk helpers, deps/files|folders|gitignore, deps/upgrade,
-# debug/system targets, CI env plumbing, lazy variables.
+# CI env plumbing, lazy variables.
 #
 # Usage: save this file next to your Makefile and `include sane.light.mk`,
 # or paste everything below the include guard directly into your Makefile.
@@ -54,6 +54,8 @@ SANE_BUILD ?= noop
 SANE_CHECK ?= noop
 SANE_CLEAN ?= noop
 SANE_DIST ?= noop
+SANE_DEBUG ?= noop
+SANE_SYSTEM ?= noop
 SANE_DEPS ?= noop
 SANE_TEST ?= noop
 
@@ -123,6 +125,20 @@ clean: ## Run the targets listed in SANE_CLEAN.
 dist: prehook/dist
 dist: ## Run the targets listed in SANE_DIST.
 	$(MAKE_DASH_F) $(SANE_DIST)
+	$(MAKE_DASH_F) posthook/$@
+
+
+.PHONY: debug
+debug: prehook/debug
+debug: ## Debug environment and software versions.
+	$(MAKE_DASH_F) $(SANE_DEBUG)
+	$(MAKE_DASH_F) posthook/$@
+
+
+.PHONY: system
+system: prehook/system
+system: ## Install system dependencies.
+	$(MAKE_DASH_F) $(SANE_SYSTEM)
 	$(MAKE_DASH_F) posthook/$@
 
 
