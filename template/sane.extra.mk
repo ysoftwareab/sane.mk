@@ -12,7 +12,6 @@ include $(SANE_MK_ROOT)/template/sane.std.mk
 
 # BEGIN # extra
 
-include $(SANE_MK_ROOT)/extra/misc.python.inc.mk
 
 include $(SANE_MK_ROOT)/extra/debug.env.extra.inc.mk
 

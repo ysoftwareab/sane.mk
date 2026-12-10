@@ -122,7 +122,7 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | `debug/env/homebrew` | – | – | ● | ● |
 | `debug/env/docker` | – | – | – | ● |
 | Tool resolution (`exe.*`: which, echo, GNU userland, misc) | – | ● | ● | ● |
-| Misc helpers:<br>• `misc.chars`<br>• `misc.git`<br>• `misc.github`<br>• `misc.os`<br>• `misc.source-const` | – | ● | ● | ● |
+| Misc helpers:<br>• `misc.chars`<br>• `misc.git`<br>• `misc.github`<br>• `misc.os`<br>• `misc.python`<br>• `misc.source-const` | – | ● | ● | ● |
 | Lazy variables (`make-lazy`, `Makefile.lazy`) | – | ● | ● | ● |
 | `PATH` ordering (`misc.path`) | – | ● | ● | ● |
 | Versioning (`misc.version`, uses `PKG_NAME` and `PKG_VSN`) | – | ● | ● | ● |
@@ -131,7 +131,6 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | Lint and checks:<br>• `actionlint`<br>• `editorconfig-checker`<br>• `markdownlint`<br>• `ruff`<br>• `shellcheck`<br>• `shfmt`<br>• `trufflehog`<br>• `ty`<br>• `yamllint` | – | – | ● | ● |
 | Tests:<br>• `test/bats`<br>• `test/pytest` | – | – | ● | ● |
 | **Miscellaneous** | | | | |
-| Support: `misc.python` | – | – | ● | ● |
 | Metrics:<br>• `misc.gocan`<br>• `misc.scc` | – | – | ● | ● |
 | Tooling:<br>• `misc.backlog`<br>• `misc.npm-version-publish`<br>• `misc.password`<br>• `misc.transcrypt` | – | – | – | ● |
 | Docker: `misc.docker` | – | – | – | ● |
