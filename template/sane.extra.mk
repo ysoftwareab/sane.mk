@@ -104,8 +104,12 @@ SANE_CHECK_LINTERS += \
 	$(SANE_CHECK_LINTERS_PYTHON) \
 	$(SANE_CHECK_LINTERS_GO) \
 
+# opt-in by installing it: `make check/trufflehog` fails when run by hand without it
+ifneq (TRUFFLEHOG_NOT_FOUND,$(TRUFFLEHOG))
 SANE_CHECK_INFOSEC += \
 	check/trufflehog \
+
+endif
 
 SANE_CHECK += \
 	$(SANE_CHECK_LINTERS) \
