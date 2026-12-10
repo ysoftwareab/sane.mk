@@ -138,6 +138,11 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | `check/ai-slop-detector` (opt-in, `noop/` prefixed) | – | – | – | ● |
 | GCP: `misc.gcp` | – | – | – | ● |
 
+Git root only: in `extra` and above, `deps/git`, `deps/vscode`, `actionlint` and the
+generated files, folders and `.gitignore` entries (`SANE_DEPS_FILES`, `SANE_DEPS_FOLDERS`,
+`SANE_DEPS_GITIGNORE`) are wired into the aggregators only when the Makefile sits at the
+git root (`MAKE_PATH == GIT_ROOT`). In a sub-directory the targets exist but do not run by default.
+
 `misc.lazy` loads once, last, from the top-most template that is included
 (`std`, `extra`, `full`, or `tf`); nested templates leave it to that one.
 
