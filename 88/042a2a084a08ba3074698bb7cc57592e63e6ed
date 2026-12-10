@@ -5,7 +5,7 @@ extra/deps.corepack.inc.mk
 extra/deps.venv.inc.mk
   h_aad1b8d8fc64af 1-11
 extra/system.brewfile.inc.mk
-  h_aad1b8d8fc64af 25-46,48,50
+  h_aad1b8d8fc64af 25-44,46,48
 misc.path.inc.mk
   h_aad1b8d8fc64af 1-13
 template/sane.extra.mk
@@ -14,7 +14,7 @@ template/sane.extra.mk
 {
   "schema_version": "authorship/3.0.0",
   "git_ai_version": "1.7.5",
-  "base_commit_sha": "1888b1ec7e0fc681f2fe1a6c63ab290aa689e31e",
+  "base_commit_sha": "88042a2a084a08ba3074698bb7cc57592e63e6ed",
   "prompts": {},
   "humans": {
     "h_aad1b8d8fc64af": {
