@@ -17,6 +17,9 @@ SANE_BUILD += \
 SANE_DIST += \
 	dist/mk \
 
+SANE_VERSION_RELEASE += \
+	version/release/github \
+
 # ------------------------------------------------------------------------------
 
 .PHONY: .devcontainer/devcontainer.json

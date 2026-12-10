@@ -122,10 +122,10 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | **From std** | | | | |
 | `deps/upgrade` | – | ● | ● | ● |
 | Tool resolution (`exe.*`: which, echo, GNU userland, misc) | – | ● | ● | ● |
-| Misc helpers:<br>• `misc.chars`<br>• `misc.git`<br>• `misc.github`<br>• `misc.os`<br>• `misc.source-const` | – | ● | ● | ● |
+| Misc helpers:<br>• `misc.chars`<br>• `misc.git`<br>• `misc.github`<br>• `misc.gitlab`<br>• `misc.os`<br>• `misc.source-const` | – | ● | ● | ● |
 | Lazy variables (`make-lazy`, `Makefile.lazy`) | – | ● | ● | ● |
 | `PATH` ordering (`misc.path`) | – | ● | ● | ● |
-| Versioning (`misc.version`, uses `PKG_NAME` and `PKG_VSN`) | – | ● | ● | ● |
+| Versioning (`misc.version`, uses `PKG_NAME` and `PKG_VSN`; `make version` pushes git only, forge releases are opt-in with `SANE_VERSION_RELEASE += version/release/github` or `.../gitlab`) | – | ● | ● | ● |
 | `debug/env`, `debug/env/git\|gh\|node` and their `SANE_DEBUG` entries | – | ● | ● | ● |
 | **From extra** | | | | |
 | `debug/env/homebrew`, `debug/env/python` | – | – | ● | ● |

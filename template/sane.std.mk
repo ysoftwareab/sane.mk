@@ -18,6 +18,7 @@ include $(SANE_MK_ROOT)/exe.misc.inc.mk
 include $(SANE_MK_ROOT)/misc.chars.inc.mk
 include $(SANE_MK_ROOT)/misc.git.inc.mk
 include $(SANE_MK_ROOT)/misc.github.inc.mk
+include $(SANE_MK_ROOT)/misc.gitlab.inc.mk
 include $(SANE_MK_ROOT)/misc.os.inc.mk
 include $(SANE_MK_ROOT)/misc.source-const.inc.mk
 # only the top-most template loads misc.path here; extra loads it after its deps modules
