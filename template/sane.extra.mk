@@ -207,8 +207,6 @@ deps/folders/tmp: .gitignore
 
 # END # extra
 
-include $(SANE_MK_ROOT)/misc.lazy.inc.mk
-
 # END # includes
 
 SANE_MK_INCLUDED := 1

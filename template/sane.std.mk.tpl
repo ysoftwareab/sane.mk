@@ -22,7 +22,7 @@ while IFS= read -r LINE; do
         echo
         echo "# BEGIN # ${FILE}"
         if [[ "${FILE}" == template/*.mk ]]; then
-            "${SANE_MK_ROOT}/${FILE}.tpl"
+            SANE_MK_NESTED=1 "${SANE_MK_ROOT}/${FILE}.tpl"
         else
             cat "${SANE_MK_ROOT}/${FILE}"
         fi
@@ -32,6 +32,14 @@ while IFS= read -r LINE; do
     fi
 done < <(sed -n '/^# BEGIN # includes$/,/^# END # includes$/p' \
     "${SANE_MK_ROOT}/template/sane.std.mk" | sed '1d;$d')
+
+# misc.lazy loads last, and only in a top-level file; nested templates skip it
+if [[ -z "${SANE_MK_NESTED:-}" ]]; then
+    echo
+    echo "# BEGIN # misc.lazy.inc.mk"
+    cat "${SANE_MK_ROOT}/misc.lazy.inc.mk"
+    echo "# END # misc.lazy.inc.mk"
+fi
 
 # Footer
 sed -n '/^# END # includes$/,$p' "${SANE_MK_ROOT}/template/sane.std.mk"

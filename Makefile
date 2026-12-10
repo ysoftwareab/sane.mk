@@ -1,4 +1,5 @@
 include template/sane.full.mk
+include misc.lazy.inc.mk
 
 DEFAULT_FILES_FILTER_OUT += \
 	.devcontainer/devcontainer.json \

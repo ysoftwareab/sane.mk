@@ -31,8 +31,6 @@ include $(SANE_MK_ROOT)/target.verbose.inc.mk
 
 -include Makefile.lazy
 
-include $(SANE_MK_ROOT)/misc.lazy.inc.mk
-
 # END # includes
 
 SANE_MK_INCLUDED := 1
