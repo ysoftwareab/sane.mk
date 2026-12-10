@@ -3,7 +3,6 @@ SANE_DEBUG_ENV = \
 	debug/env/git \
 	debug/env/gh \
 	debug/env/node \
-	debug/env/python \
 
 # ------------------------------------------------------------------------------
 
@@ -70,14 +69,3 @@ debug/env/node:
 	set -x && $(N) --version || true
 	set -x && $(NODE) --version || true
 	$(ECHO)
-
-
-.PHONY: debug/env/python
-debug/env/python:
-	$(ECHO)
-	$(ECHO_DO) "Debug env (Python)..."
-	$(ECHO) "PYTHON=$(PYTHON)"
-	$(ECHO) "PYTHON3=$(PYTHON3)"
-	set -x && $(PYTHON) --version || true
-	set -x && $(PYTHON3) --version || true
-	$(ECHO_DONE)

@@ -121,13 +121,14 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | **From std** | | | | |
 | `deps/upgrade` | – | ● | ● | ● |
 | Tool resolution (`exe.*`: which, echo, GNU userland, misc) | – | ● | ● | ● |
-| Misc helpers:<br>• `misc.chars`<br>• `misc.git`<br>• `misc.github`<br>• `misc.os`<br>• `misc.python`<br>• `misc.source-const` | – | ● | ● | ● |
+| Misc helpers:<br>• `misc.chars`<br>• `misc.git`<br>• `misc.github`<br>• `misc.os`<br>• `misc.source-const` | – | ● | ● | ● |
 | Lazy variables (`make-lazy`, `Makefile.lazy`) | – | ● | ● | ● |
 | `PATH` ordering (`misc.path`) | – | ● | ● | ● |
 | Versioning (`misc.version`, uses `PKG_NAME` and `PKG_VSN`) | – | ● | ● | ● |
-| `debug/env`, `debug/env/git\|gh\|node\|python` and their `SANE_DEBUG` entries | – | ● | ● | ● |
+| `debug/env`, `debug/env/git\|gh\|node` and their `SANE_DEBUG` entries | – | ● | ● | ● |
 | **From extra** | | | | |
-| `debug/env/homebrew` | – | – | ● | ● |
+| `debug/env/homebrew`, `debug/env/python` | – | – | ● | ● |
+| `misc.python` | – | – | ● | ● |
 | Homebrew targets:<br>• `brew/list`<br>• `brew/upgrade` | – | – | ● | ● |
 | Language and system deps:<br>• `deps/aqua`<br>• `deps/corepack`<br>• `deps/git`<br>• `deps/uv`<br>• `deps/venv` (PATH only)<br>• `deps/vscode`<br>• `system/brewfile` | – | – | ● | ● |
 | Lint and checks:<br>• `actionlint`<br>• `editorconfig-checker`<br>• `markdownlint`<br>• `ruff`<br>• `shellcheck`<br>• `shfmt`<br>• `trufflehog`<br>• `ty`<br>• `yamllint` | – | – | ● | ● |

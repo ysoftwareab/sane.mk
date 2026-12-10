@@ -14,6 +14,7 @@ include $(SANE_MK_ROOT)/template/sane.std.mk
 
 
 include $(SANE_MK_ROOT)/tpl.extra/debug.env.extra.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/misc.python.inc.mk
 
 include $(SANE_MK_ROOT)/tpl.extra/target.brew.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/system.brewfile.inc.mk
