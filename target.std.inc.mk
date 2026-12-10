@@ -146,6 +146,11 @@ clean: ## Clean.
 	$(MAKE_DASH_F) posthook/$@
 
 
+# NOTE SANE_DEBUG maps deps/*, check/* and test/* to debug/*; not every one has a debug target.
+debug/%:
+	:
+
+
 .PHONY: debug
 debug: prehook/debug
 debug: ## Debug environment and software versions.
