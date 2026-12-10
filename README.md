@@ -106,6 +106,34 @@ Dropped: the `exe.*`/`misc.*` helpers, `deps/files|folders|gitignore`,
 `deps/upgrade`, `dist`, `debug`, `system`, and CI env plumbing — see
 `sane.std.mk`/`sane.extra.mk` for those.
 
+## Support matrix
+
+What each distributed entrypoint provides. `●` included, `–` not included.
+
+| Feature | light | std | extra | full |
+| --- | :---: | :---: | :---: | :---: |
+| Standalone, no `sane.mk` checkout needed | ● | – | – | – |
+| `DEFAULT_GOAL := all` | ● | ● | ● | ● |
+| Core targets: `all` `deps` `check` `build` `test` `ci` `clean` `help` | ● | ● | ● | ● |
+| `prehook/*` and `posthook/*` hooks | ● | ● | ● | ● |
+| `SANE_*` aggregator variables | ● | ● | ● | ● |
+| Extra core targets: `dist` `debug` `system` `deps/files` `deps/folders` `deps/gitignore` `deps/upgrade` | – | ● | ● | ● |
+| Tool resolution (`exe.*`: which, echo, GNU userland, misc) | – | ● | ● | ● |
+| Misc helpers (`misc.chars`, `misc.git`, `misc.os`, `misc.source-const`, `misc.github`) | – | ● | ● | ● |
+| Homebrew target (`brew/list`, `brew/upgrade`) | – | ● | ● | ● |
+| Lazy variables (`make-lazy`, `Makefile.lazy`) | – | ● | ● | ● |
+| `PATH` ordering (`misc.path`) | – | – | ● | ● |
+| Language and system deps: `deps/aqua` `deps/uv` `deps/venv` `deps/git` `deps/vscode` `deps/corepack` `system/brewfile` | – | – | ● | ● |
+| Debug and support: `debug/env`, `misc.transcrypt`, `misc.version`, `misc.password`, `misc.python`, `misc.backlog` | – | – | ● | ● |
+| Metrics: `misc.gocan`, `misc.scc` | – | – | ● | ● |
+| Lint and checks: shellcheck, shfmt, yamllint, markdownlint, ruff, ty, pyrefly, actionlint, editorconfig-checker, trufflehog | – | – | ● | ● |
+| Tests: `test/bats`, `test/pytest` | – | – | ● | ● |
+| Docker: `misc.docker` | – | – | – | ● |
+| GCP: `misc.gcp` | – | – | – | ● |
+
+`dist/sane.tf.mk` is built on `sane.extra.mk`, so it matches the extra column
+plus Terraform and Trivy targets.
+
 ## dist/sane.tf.mk
 
 `dist/sane.tf.mk` is a Terraform-oriented Makefile template built on top of `sane.extra.mk`.
