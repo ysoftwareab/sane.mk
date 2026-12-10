@@ -58,6 +58,7 @@ posthook/%:
 system: prehook/system
 system: ## Install system dependencies.
 	$(MAKE_DASH_F) $(SANE_SYSTEM)
+	$(MAKE_DASH_F) check/gnu
 	$(MAKE_DASH_F) posthook/$@
 
 

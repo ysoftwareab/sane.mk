@@ -183,3 +183,23 @@ $(foreach VAR,PATCH,$(call make-lazy,$(VAR))) # editorconfig-checker-disable-lin
 # watch
 WATCH = $(call which,WATCH,gwatch watch)
 $(foreach VAR,WATCH,$(call make-lazy,$(VAR))) # editorconfig-checker-disable-line
+
+# ------------------------------------------------------------------------------
+
+SANE_CHECK += check/gnu
+
+.PHONY: check/gnu
+check/gnu: ## Check GNU sed, awk and grep are in use; warn on old make and bash.
+	@FAIL=0; \
+	for TOOL in $(AWK) $(GREP) $(SED); do \
+		$${TOOL} --version 2>&1 | $(GREP) -qE '^GNU |\(GNU ' || { \
+			$(ECHO_ERR) "$${TOOL} is not GNU, see 'make system'" >&2; \
+			exit 1; \
+		}; \
+	done; \
+	case "$(MAKE_VERSION)" in \
+		3.*) $(ECHO_WARN) "make $(MAKE_VERSION) is older than 4, see 'make system'" >&2 ;; \
+	esac; \
+	$(BASH) -c '[[ $${BASH_VERSINFO[0]} -ge 4 ]]' || { \
+		$(ECHO_WARN) "bash ($(BASH)) is older than 4, see 'make system'" >&2; \
+	}
