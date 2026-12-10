@@ -22,12 +22,16 @@ debug/go/test:
 
 .PHONY: test/go
 test/go:
+ifneq (,$(wildcard go.mod))
 	$(GO) test $(GO_TEST_FLAGS) $(GO_PACKAGES)
+endif
 
 
 # Not in the default `test`: fuzzing is time-boxed, not a pass/fail unit test.
 .PHONY: test/go/fuzz
 test/go/fuzz:
+ifneq (,$(wildcard go.mod))
 	for TARGET in $(GO_FUZZ_TARGETS); do \
 		$(GO) test -run='^$$' -fuzz="^$${TARGET%%=*}$$" -fuzztime=$(GO_FUZZ_TIME) "$${TARGET#*=}"; \
 	done
+endif

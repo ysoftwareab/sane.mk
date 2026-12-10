@@ -1,5 +1,5 @@
 # Go: `go.mod` is the source of truth (module graph, `go` and `toolchain` lines).
-# The go.mod-gated aggregators live in template/sane.extra.mk.
+# Targets do nothing without a go.mod, like deps/uv without uv.lock.
 
 GO_PACKAGES ?= ./...
 
@@ -28,10 +28,14 @@ debug/go:
 
 .PHONY: deps/go
 deps/go:
+ifneq (,$(wildcard go.mod))
 	$(GO) mod download
+endif
 
 
 .PHONY: deps/upgrade/go
 deps/upgrade/go:
+ifneq (,$(wildcard go.mod))
 	$(GO) get -u $(GO_PACKAGES)
 	$(GO) mod tidy
+endif

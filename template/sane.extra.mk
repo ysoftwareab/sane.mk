@@ -65,7 +65,6 @@ SANE_DEPS_UPGRADE += \
 	deps/upgrade/corepack \
 	deps/upgrade/uv \
 
-ifneq (,$(wildcard go.mod))
 SANE_DEPS += \
 	deps/go \
 
@@ -86,8 +85,6 @@ SANE_TEST += \
 
 SANE_BUILD += \
 	build/go \
-
-endif
 
 SANE_CHECK_LINTERS_CORE += \
 	check/editorconfig-checker \

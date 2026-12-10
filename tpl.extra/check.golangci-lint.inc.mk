@@ -23,4 +23,6 @@ debug/golangci-lint:
 # Formatters (gofmt, goimports) run here too, when `formatters:` is set in .golangci.yml.
 .PHONY: check/golangci-lint
 check/golangci-lint:
+ifneq (,$(wildcard go.mod))
 	$(GOLANGCI_LINT) run $(GOLANGCI_LINT_FLAGS) $(GO_PACKAGES)
+endif

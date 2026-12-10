@@ -23,5 +23,7 @@ debug/go/build:
 
 .PHONY: build/go
 build/go:
+ifneq (,$(wildcard go.mod))
 	$(MKDIR) $(GO_BUILD_OUT)
 	CGO_ENABLED=$(GO_BUILD_CGO) $(GO) build $(GO_BUILD_FLAGS) -o $(GO_BUILD_OUT) $(GO_BUILD_PACKAGES)
+endif
