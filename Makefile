@@ -1,4 +1,4 @@
-include template/sane.extra.mk
+include template/sane.full.mk
 
 DEFAULT_FILES_FILTER_OUT += \
 	.devcontainer/devcontainer.json \
@@ -10,6 +10,7 @@ DEFAULT_FILES_FILTER_OUT += \
 
 JSCPD_FILES_FILTER_OUT += \
 	template/sane.extra.mk.tpl \
+	template/sane.full.mk.tpl \
 	template/sane.std.mk.tpl \
 
 SANE_BUILD += \
@@ -51,7 +52,8 @@ dist/mk:
 	$(CP) template/sane.light.mk dist/sane.light.mk
 	./template/sane.std.mk.tpl > dist/sane.std.mk
 	./template/sane.extra.mk.tpl > dist/sane.extra.mk
-	for FILE in dist/sane.mk dist/sane.tf.mk dist/sane.std.mk dist/sane.extra.mk dist/sane.light.mk; do \
+	./template/sane.full.mk.tpl > dist/sane.full.mk
+	for FILE in dist/sane.mk dist/sane.tf.mk dist/sane.std.mk dist/sane.extra.mk dist/sane.full.mk dist/sane.light.mk; do \
 		{ $(SED) 's/^/# /; s/ *$$//' NOTICE; echo "# version: $(PKG_VSN)"; echo; cat "$${FILE}"; } > "$${FILE}.tmp"; \
 		$(MV) "$${FILE}.tmp" "$${FILE}"; \
 	done

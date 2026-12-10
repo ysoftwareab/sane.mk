@@ -79,11 +79,19 @@ It includes the core targets from `sane.std.mk`, then layers in common extras fo
 
 *   executables and helper macros (`exe.*.inc.mk`, `misc.*.inc.mk`)
 *   standard targets (`target.*.inc.mk`)
-*   local/system dependency setup targets (for `brew`, `corepack`, `uv`, and VS Code)
+*   local/system dependency setup targets (for `uv`, `aqua`, git, and VS Code)
 *   lint and quality checks (for shell, YAML, Markdown, Python, secrets)
 *   test targets (`bats`, `pytest`)
 
+## sane.full.mk
+
+`sane.full.mk` is `sane.extra.mk` plus the heavier modules: Docker, GCP,
+GoCan, transcrypt, Homebrew (`system/brewfile`), `debug/env`, and `corepack`.
+Use it when a project needs one of those; otherwise `sane.extra.mk` is enough.
+
 ## dist/sane.light.mk
+
+
 
 `dist/sane.light.mk` is a one-page subset of `sane.mk`, for projects that
 cannot vendor the whole framework as a git submodule or package dependency,

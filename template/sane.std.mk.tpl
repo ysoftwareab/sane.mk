@@ -14,16 +14,24 @@ SANE_MK_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")"/.. && pwd)"
 # Header
 sed -n '1,/^# BEGIN # includes$/p' "${SANE_MK_ROOT}/template/sane.std.mk"
 
-# Inline each root *.mk include (sane.mk and *.inc.mk) with BEGIN/END markers
+# Inline each root *.mk include with BEGIN/END markers; copy other body lines as-is.
+# template/*.mk includes are generated from their own .tpl.
 while IFS= read -r LINE; do
     if [[ "${LINE}" =~ ^include[[:space:]]+\$\(SANE_MK_ROOT\)/([^[:space:]]+\.mk) ]]; then
         FILE="${BASH_REMATCH[1]}"
         echo
         echo "# BEGIN # ${FILE}"
-        cat "${SANE_MK_ROOT}/${FILE}"
+        if [[ "${FILE}" == template/*.mk ]]; then
+            "${SANE_MK_ROOT}/${FILE}.tpl"
+        else
+            cat "${SANE_MK_ROOT}/${FILE}"
+        fi
         echo "# END # ${FILE}"
+    else
+        echo "${LINE}"
     fi
-done <"${SANE_MK_ROOT}/template/sane.std.mk"
+done < <(sed -n '/^# BEGIN # includes$/,/^# END # includes$/p' \
+    "${SANE_MK_ROOT}/template/sane.std.mk" | sed '1d;$d')
 
 # Footer
 sed -n '/^# END # includes$/,$p' "${SANE_MK_ROOT}/template/sane.std.mk"

@@ -12,6 +12,7 @@ setup() {
     [ -f dist/sane.light.mk ]
     [ -f dist/sane.std.mk ]
     [ -f dist/sane.extra.mk ]
+    [ -f dist/sane.full.mk ]
     [ -f dist/sane.tf.mk ]
 }
 

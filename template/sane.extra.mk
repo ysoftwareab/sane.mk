@@ -34,18 +34,11 @@ include $(SANE_MK_ROOT)/target.verbose.inc.mk
 # BEGIN # extra
 
 include $(SANE_MK_ROOT)/extra/misc.backlog.inc.mk
-include $(SANE_MK_ROOT)/extra/misc.gcp.inc.mk
 include $(SANE_MK_ROOT)/extra/misc.password.inc.mk
 include $(SANE_MK_ROOT)/extra/misc.python.inc.mk
-include $(SANE_MK_ROOT)/extra/misc.transcrypt.inc.mk
 include $(SANE_MK_ROOT)/extra/misc.version.inc.mk
 
-include $(SANE_MK_ROOT)/extra/system.brewfile.inc.mk
-
-include $(SANE_MK_ROOT)/extra/debug.env.inc.mk
-
 include $(SANE_MK_ROOT)/extra/deps.aqua.inc.mk
-include $(SANE_MK_ROOT)/extra/deps.corepack.inc.mk
 include $(SANE_MK_ROOT)/extra/deps.git.inc.mk
 include $(SANE_MK_ROOT)/extra/deps.uv.inc.mk
 include $(SANE_MK_ROOT)/extra/deps.venv.inc.mk
@@ -68,21 +61,14 @@ include $(SANE_MK_ROOT)/extra/check.yamllint.inc.mk
 include $(SANE_MK_ROOT)/extra/test.bats.inc.mk
 include $(SANE_MK_ROOT)/extra/test.pytest.inc.mk
 
-include $(SANE_MK_ROOT)/extra/misc.docker.inc.mk
-include $(SANE_MK_ROOT)/extra/misc.gocan.inc.mk
 include $(SANE_MK_ROOT)/extra/misc.scc.inc.mk
-
-SANE_SYSTEM += \
-	system/brewfile \
 
 SANE_DEPS += \
 	deps/aqua \
-	deps/corepack \
 	deps/uv \
 
 SANE_DEPS_UPGRADE += \
 	deps/upgrade/aqua \
-	deps/upgrade/corepack \
 	deps/upgrade/uv \
 
 SANE_CHECK_LINTERS_CORE += \
@@ -127,7 +113,6 @@ SANE_DEBUG += \
 	$(patsubst deps/%,debug/%,$(SANE_DEPS)) \
 	$(patsubst check/%,debug/%,$(SANE_CHECK)) \
 	$(patsubst test/%,debug/%,$(SANE_TEST)) \
-	debug/gocan \
 	debug/scc \
 
 ifeq ($(MAKE_PATH),$(GIT_ROOT))
@@ -166,7 +151,6 @@ SANE_DEPS_FOLDERS += \
 	deps/folders/tmp \
 
 SANE_DEPS_GITIGNORE += \
-	deps/gitignore/corepack \
 	deps/gitignore/uv \
 	deps/gitignore/vscode \
 
