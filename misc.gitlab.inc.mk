@@ -11,11 +11,6 @@ endif
 
 
 # Opt-in: SANE_VERSION_RELEASE += version/release/gitlab
-.PHONY: version/preflight/gitlab
-version/preflight/gitlab:
-	$(GLAB) auth status
-
-
 .PHONY: version/release/gitlab
 version/release/gitlab:
 	$(GLAB) release create $(GIT_TAG) --notes "Release $(GIT_TAG)"

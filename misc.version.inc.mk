@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 
 # Opt-in, forge specific: SANE_VERSION_RELEASE += version/release/github (or .../gitlab).
-# Each entry may have a version/preflight/... twin, run before the version is bumped.
+# Not part of `make version`: run `make version/release` after the tag is pushed.
 SANE_VERSION_RELEASE ?= noop
 
 
@@ -22,15 +22,10 @@ version/push:
 	}
 
 
-# Safe to retry: `make version/release` for the tag at HEAD.
+# Separate flow, safe to retry: a release for the tag at HEAD.
 .PHONY: version/release
 version/release:
 	$(MAKE_DASH_F) $(SANE_VERSION_RELEASE)
-
-
-.PHONY: version/preflight
-version/preflight:
-	$(MAKE_DASH_F) $(patsubst version/release/%,version/preflight/%,$(SANE_VERSION_RELEASE))
 
 
 .PHONY: version/revert
@@ -46,14 +41,12 @@ version/revert:
 version/patch version/minor version/major:
 	$(eval VSN_LEVEL := $(@:version/%=%))
 	$(MAKE_DASH_F)
-	$(MAKE_DASH_F) version/preflight
 	$(NPM) version $(VSN_LEVEL) || { \
 		$(ECHO_ERR) "Failed to bump version. Reverting..."; \
 		V= $(MAKE_DASH_F) version/revert; \
 		exit 1; \
 	}
 	$(MAKE_DASH_F) version/push
-	$(MAKE_DASH_F) version/release
 
 
 .PHONY: version
