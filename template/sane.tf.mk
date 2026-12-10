@@ -96,7 +96,7 @@ GREP_TF_PLAN_TLDR = \
 	-e "^Plan:" \
 	-e "^No changes. Your infrastructure matches the configuration.$$" \
 
-TF_PROVIDERS_LOCK_FLAGS = \
+TF_PROVIDERS_LOCK_FLAGS ?= \
 	-enable-plugin-cache \
 	-platform=darwin_arm64 \
 	-platform=linux_amd64
