@@ -121,12 +121,12 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | Misc helpers:<br>• `misc.chars`<br>• `misc.git`<br>• `misc.github`<br>• `misc.os`<br>• `misc.source-const` | – | ● | ● | ● |
 | Lazy variables (`make-lazy`, `Makefile.lazy`) | – | ● | ● | ● |
 | `PATH` ordering (`misc.path`) | – | ● | ● | ● |
+| Versioning (`misc.version`, uses `PKG_NAME` and `PKG_VSN`) | – | ● | ● | ● |
 | Homebrew targets:<br>• `brew/list`<br>• `brew/upgrade` | – | – | ● | ● |
 | Language and system deps:<br>• `deps/aqua`<br>• `deps/corepack`<br>• `deps/git`<br>• `deps/uv`<br>• `deps/venv` (PATH only)<br>• `deps/vscode`<br>• `system/brewfile` | – | – | ● | ● |
 | Lint and checks:<br>• `actionlint`<br>• `editorconfig-checker`<br>• `markdownlint`<br>• `pyrefly`<br>• `ruff`<br>• `shellcheck`<br>• `shfmt`<br>• `trufflehog`<br>• `ty`<br>• `yamllint` | – | – | ● | ● |
 | Tests:<br>• `test/bats`<br>• `test/pytest` | – | – | ● | ● |
 | **Miscellaneous** | | | | |
-| Versioning (`misc.version`, uses `PKG_NAME` and `PKG_VSN`) | – | ● | ● | ● |
 | Support: `misc.python` | – | – | ● | ● |
 | Metrics:<br>• `misc.gocan`<br>• `misc.scc` | – | – | ● | ● |
 | Tooling:<br>• `misc.backlog`<br>• `misc.password`<br>• `misc.transcrypt` | – | – | – | ● |
