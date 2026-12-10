@@ -4,7 +4,7 @@
 TY ?= $(call which,TY,ty)
 ifeq (TY_NOT_FOUND,$(TY))
 export TY_VSN ?= >=0.0.35,<0.1.0
-TY = $(UVX) ty$(TY_VSN)
+TY = $(UVX) "ty$(TY_VSN)"
 else
 $(call make-lazy-once,TY)
 endif
