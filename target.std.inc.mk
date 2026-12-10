@@ -127,12 +127,12 @@ test: ## Test.
 	$(MAKE_DASH_F) $(SANE_TEST)
 	$(MAKE_DASH_F) posthook/$@
 
+
 .PHONY: dist
 dist: prehook/dist
 dist: ## Build distribution files.
 	$(MAKE_DASH_F) $(SANE_DIST)
 	$(MAKE_DASH_F) posthook/$@
-
 
 # ------------------------------------------------------------------------------
 
