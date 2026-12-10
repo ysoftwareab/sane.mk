@@ -112,21 +112,24 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | --- | :---: | :---: | :---: | :---: |
 | Standalone, no `sane.mk` checkout needed | ● | – | – | – |
 | Baseline: default goal `all` | ● | ● | ● | ● |
-| Core targets: `all` `deps` `check` `build` `test` `ci` `clean` `help` | ● | ● | ● | ● |
+| Core targets:<br>• `all`<br>• `build`<br>• `check`<br>• `ci`<br>• `clean`<br>• `deps`<br>• `dist`<br>• `help`<br>• `test` | ● | ● | ● | ● |
 | `prehook/*` and `posthook/*` hooks | ● | ● | ● | ● |
 | `SANE_*` aggregator variables | ● | ● | ● | ● |
-| Extra core targets: `dist` `debug` `system` `deps/files` `deps/folders` `deps/gitignore` `deps/upgrade` | – | ● | ● | ● |
+| Other core targets:<br>• `debug`<br>• `deps/files`<br>• `deps/folders`<br>• `deps/gitignore`<br>• `deps/upgrade`<br>• `system` | – | ● | ● | ● |
+| `debug/env` and its `SANE_DEBUG` entries | – | ● | ● | ● |
 | Tool resolution (`exe.*`: which, echo, GNU userland, misc) | – | ● | ● | ● |
-| Misc helpers (`misc.chars`, `misc.git`, `misc.os`, `misc.source-const`, `misc.github`) | – | ● | ● | ● |
+| Misc helpers:<br>• `misc.chars`<br>• `misc.git`<br>• `misc.github`<br>• `misc.os`<br>• `misc.source-const` | – | ● | ● | ● |
 | Lazy variables (`make-lazy`, `Makefile.lazy`) | – | ● | ● | ● |
 | `PATH` ordering (`misc.path`) | – | ● | ● | ● |
-| Homebrew targets (`brew/list`, `brew/upgrade`) | – | – | ● | ● |
-| Language and system deps: `deps/aqua` `deps/uv` `deps/git` `deps/vscode` `deps/corepack` `system/brewfile`, plus `deps/venv` (PATH only) | – | – | ● | ● |
-| Lint and checks: shellcheck, shfmt, yamllint, markdownlint, ruff, ty, pyrefly, actionlint, editorconfig-checker, trufflehog | – | – | ● | ● |
-| Tests: `test/bats`, `test/pytest` | – | – | ● | ● |
+| Homebrew targets:<br>• `brew/list`<br>• `brew/upgrade` | – | – | ● | ● |
+| Language and system deps:<br>• `deps/aqua`<br>• `deps/corepack`<br>• `deps/git`<br>• `deps/uv`<br>• `deps/venv` (PATH only)<br>• `deps/vscode`<br>• `system/brewfile` | – | – | ● | ● |
+| Lint and checks:<br>• `actionlint`<br>• `editorconfig-checker`<br>• `markdownlint`<br>• `pyrefly`<br>• `ruff`<br>• `shellcheck`<br>• `shfmt`<br>• `trufflehog`<br>• `ty`<br>• `yamllint` | – | – | ● | ● |
+| Tests:<br>• `test/bats`<br>• `test/pytest` | – | – | ● | ● |
 | **Miscellaneous** | | | | |
-| Debug and support: `debug/env`, `misc.transcrypt`, `misc.version`, `misc.password`, `misc.python`, `misc.backlog` | – | – | ● | ● |
-| Metrics: `misc.gocan`, `misc.scc` | – | – | ● | ● |
+| Versioning (`misc.version`, uses `PKG_NAME` and `PKG_VSN`) | – | ● | ● | ● |
+| Support: `misc.python` | – | – | ● | ● |
+| Metrics:<br>• `misc.gocan`<br>• `misc.scc` | – | – | ● | ● |
+| Tooling:<br>• `misc.backlog`<br>• `misc.password`<br>• `misc.transcrypt` | – | – | – | ● |
 | Docker: `misc.docker` | – | – | – | ● |
 | GCP: `misc.gcp` | – | – | – | ● |
 
