@@ -1,12 +1,17 @@
 PATH_AQUA ?=
-PATH_VENV ?=
+PATH_BREW ?=
 PATH_COREPACK ?=
 PATH_GO ?=
-PATH_BREW ?=
+PATH_MISE ?=
+PATH_VENV ?=
 
+# Priority, highest first: earlier entries win (path-dedupe keeps the first).
+# Project-pinned tools, then the project venv, then user-global toolchains,
+# then the inherited $PATH last.
 PATH_ORDER = \
 	$(PATH_COREPACK) \
 	$(PATH_AQUA) \
+	$(PATH_MISE) \
 	$(PATH_VENV) \
 	$(PATH_GO) \
 	$(PATH_BREW) \

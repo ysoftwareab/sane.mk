@@ -78,7 +78,7 @@ More often than not, you'll need `sane.extra.mk` though, which is the batteries-
 It includes everything from `sane.std.mk` (executables, helper macros, standard targets),
 then layers in common extras for local/CI development:
 
-*   local/system dependency setup targets (for `uv`, `aqua`, `corepack`, git, Homebrew, and VS Code)
+*   local/system dependency setup targets (for `uv`, `aqua`, `mise`, `corepack`, git, Homebrew, and VS Code)
 *   lint and quality checks (for shell, YAML, Markdown, Python, secrets)
 *   test targets (`bats`, `pytest`)
 
@@ -132,7 +132,7 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | `debug/env/homebrew`, `debug/env/python` | – | – | ● | ● |
 | `misc.python` | – | – | ● | ● |
 | Homebrew targets:<br>• `brew/list`<br>• `brew/upgrade` | – | – | ● | ● |
-| Language and system deps:<br>• `deps/aqua` (needs `aqua.yaml`)<br>• `deps/corepack` (needs `package.json`)<br>• `deps/git`<br>• `deps/go` (needs `go.mod`)<br>• `deps/uv` (needs `uv.lock`)<br>• `deps/venv` (PATH only)<br>• `deps/vscode`<br>• `system/brewfile` | – | – | ● | ● |
+| Language and system deps:<br>• `deps/aqua` (needs `aqua.yaml`)<br>• `deps/corepack` (needs `package.json`)<br>• `deps/git`<br>• `deps/go` (needs `go.mod`)<br>• `deps/mise` (needs `mise.toml`, `.mise.toml` or `.tool-versions`)<br>• `deps/uv` (needs `uv.lock`)<br>• `deps/venv` (PATH only)<br>• `deps/vscode`<br>• `system/brewfile` | – | – | ● | ● |
 | Lint and checks:<br>• `actionlint`<br>• `editorconfig-checker`<br>• `go/generate`, `go/tidy`, `go/vet`, `golangci-lint`, `govulncheck` (need `go.mod`)<br>• `markdownlint`<br>• `ruff`<br>• `shellcheck`<br>• `shfmt`<br>• `trufflehog`<br>• `ty`<br>• `yamllint` | – | – | ● | ● |
 | Tests:<br>• `test/bats`<br>• `test/go` (needs `go.mod`; `test/go/fuzz` is opt-in)<br>• `test/pytest` | – | – | ● | ● |
 | Build:<br>• `build/go` (needs `go.mod`) | – | – | ● | ● |

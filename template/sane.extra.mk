@@ -24,6 +24,7 @@ include $(SANE_MK_ROOT)/tpl.extra/deps.aqua.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.corepack.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.git.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.go.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/deps.mise.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.uv.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.venv.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.vscode.inc.mk
@@ -57,11 +58,13 @@ SANE_SYSTEM += \
 SANE_DEPS += \
 	deps/aqua \
 	deps/corepack \
+	deps/mise \
 	deps/uv \
 
 SANE_DEPS_UPGRADE += \
 	deps/upgrade/aqua \
 	deps/upgrade/corepack \
+	deps/upgrade/mise \
 	deps/upgrade/uv \
 
 SANE_DEPS += \
@@ -171,6 +174,7 @@ SANE_DEPS_FOLDERS += \
 
 SANE_DEPS_GITIGNORE += \
 	deps/gitignore/corepack \
+	deps/gitignore/mise \
 	deps/gitignore/uv \
 	deps/gitignore/vscode \
 
