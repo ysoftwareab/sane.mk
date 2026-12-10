@@ -6,11 +6,15 @@ endif
 
 # BEGIN # includes
 
+SANE_MK_TOP ?= extra
+
 include $(SANE_MK_ROOT)/template/sane.std.mk
 
 # BEGIN # extra
 
 include $(SANE_MK_ROOT)/extra/misc.python.inc.mk
+
+include $(SANE_MK_ROOT)/extra/debug.env.extra.inc.mk
 
 include $(SANE_MK_ROOT)/target.brew.inc.mk
 include $(SANE_MK_ROOT)/extra/system.brewfile.inc.mk
@@ -215,6 +219,10 @@ deps/folders/tmp: .gitignore
 
 # END # extra
 
+# only the top-most template loads misc.lazy, after all other modules
+ifeq (extra,$(SANE_MK_TOP))
+include $(SANE_MK_ROOT)/misc.lazy.inc.mk
+endif
 
 # END # includes
 

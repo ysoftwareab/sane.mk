@@ -1,9 +1,7 @@
 SANE_DEBUG_ENV = \
 	debug/env \
-	debug/env/docker \
 	debug/env/git \
 	debug/env/gh \
-	debug/env/homebrew \
 	debug/env/node \
 	debug/env/python \
 
@@ -37,20 +35,6 @@ debug/env:
 	$(ECHO_DONE)
 
 
-.PHONY: debug/env/docker
-debug/env/docker:
-	$(ECHO)
-	$(ECHO_DO) "Debug env (Docker)..."
-	$(ECHO) "DOCKER=$(DOCKER)"
-	set -x && $(DOCKER) --version || true
-	set -x && $(DOCKER) version || true
-	set -x && $(DOCKER) info || true
-	set -x && $(DOCKER) buildx version || true
-	set -x && $(DOCKER) buildx ls || true
-	set -x && $(DOCKER) buildx inspect --bootstrap || true
-	set -x && $(DOCKER) compose version || true
-	$(ECHO_DONE)
-
 
 .PHONY: debug/env/git
 debug/env/git:
@@ -76,16 +60,6 @@ debug/env/gh:
 	set -x && $(GH) api /user || true
 	$(ECHO_DONE)
 
-
-.PHONY: debug/env/homebrew
-debug/env/homebrew:
-	$(ECHO)
-	$(ECHO_DO) "Debug env (Homebrew)..."
-	$(ECHO) "BREW=$(BREW)"
-	$(ECHO) "HOMEBREW_PREFIX=$(HOMEBREW_PREFIX)"
-	set -x && $(BREW) --version || true
-	set -x && $(BREW) doctor || true
-	$(ECHO_DONE)
 
 
 .PHONY: debug/env/node

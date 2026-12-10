@@ -19,6 +19,10 @@ sed -n '1,/^# BEGIN # includes$/p' "${SANE_MK_ROOT}/template/sane.full.mk"
 while IFS= read -r LINE; do
     if [[ "${LINE}" =~ ^include[[:space:]]+\$\(SANE_MK_ROOT\)/([^[:space:]]+\.mk) ]]; then
         FILE="${BASH_REMATCH[1]}"
+        # nested templates leave misc.lazy to the top-most one
+        if [[ "${FILE}" == misc.lazy.inc.mk && -n "${SANE_MK_NESTED:-}" ]]; then
+            continue
+        fi
         echo
         echo "# BEGIN # ${FILE}"
         if [[ "${FILE}" == template/*.mk ]]; then
@@ -32,14 +36,6 @@ while IFS= read -r LINE; do
     fi
 done < <(sed -n '/^# BEGIN # includes$/,/^# END # includes$/p' \
     "${SANE_MK_ROOT}/template/sane.full.mk" | sed '1d;$d')
-
-# misc.lazy loads last, and only in a top-level file; nested templates skip it
-if [[ -z "${SANE_MK_NESTED:-}" ]]; then
-    echo
-    echo "# BEGIN # misc.lazy.inc.mk"
-    cat "${SANE_MK_ROOT}/misc.lazy.inc.mk"
-    echo "# END # misc.lazy.inc.mk"
-fi
 
 # Footer
 sed -n '/^# END # includes$/,$p' "${SANE_MK_ROOT}/template/sane.full.mk"

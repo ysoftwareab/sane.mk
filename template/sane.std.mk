@@ -6,6 +6,8 @@ endif
 
 # BEGIN # includes
 
+SANE_MK_TOP ?= std
+
 include $(SANE_MK_ROOT)/sane.mk
 
 include $(SANE_MK_ROOT)/exe.which.inc.mk # needed by the other exe.*.inc.mk files
@@ -37,6 +39,11 @@ SANE_DEBUG += \
 include $(SANE_MK_ROOT)/extra/misc.version.inc.mk
 
 -include Makefile.lazy
+
+# only the top-most template loads misc.lazy, after all other modules
+ifeq (std,$(SANE_MK_TOP))
+include $(SANE_MK_ROOT)/misc.lazy.inc.mk
+endif
 
 # END # includes
 
