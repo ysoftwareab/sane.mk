@@ -131,10 +131,10 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | `debug/env/homebrew`, `debug/env/python` | – | – | ● | ● |
 | `misc.python` | – | – | ● | ● |
 | Homebrew targets:<br>• `brew/list`<br>• `brew/upgrade` | – | – | ● | ● |
-| Language and system deps:<br>• `deps/aqua`<br>• `deps/corepack`<br>• `deps/git`<br>• `deps/go`<br>• `deps/uv`<br>• `deps/venv` (PATH only)<br>• `deps/vscode`<br>• `system/brewfile` | – | – | ● | ● |
-| Lint and checks:<br>• `actionlint`<br>• `editorconfig-checker`<br>• `go/generate`, `go/tidy`, `go/vet`, `golangci-lint`, `govulncheck`<br>• `markdownlint`<br>• `ruff`<br>• `shellcheck`<br>• `shfmt`<br>• `trufflehog`<br>• `ty`<br>• `yamllint` | – | – | ● | ● |
-| Tests:<br>• `test/bats`<br>• `test/go` (`test/go/fuzz` is opt-in)<br>• `test/pytest` | – | – | ● | ● |
-| Build:<br>• `build/go` | – | – | ● | ● |
+| Language and system deps:<br>• `deps/aqua` (needs `aqua.yaml`)<br>• `deps/corepack` (needs `package.json`)<br>• `deps/git`<br>• `deps/go` (needs `go.mod`)<br>• `deps/uv` (needs `uv.lock`)<br>• `deps/venv` (PATH only)<br>• `deps/vscode`<br>• `system/brewfile` | – | – | ● | ● |
+| Lint and checks:<br>• `actionlint`<br>• `editorconfig-checker`<br>• `go/generate`, `go/tidy`, `go/vet`, `golangci-lint`, `govulncheck` (need `go.mod`)<br>• `markdownlint`<br>• `ruff`<br>• `shellcheck`<br>• `shfmt`<br>• `trufflehog`<br>• `ty`<br>• `yamllint` | – | – | ● | ● |
+| Tests:<br>• `test/bats`<br>• `test/go` (needs `go.mod`; `test/go/fuzz` is opt-in)<br>• `test/pytest` | – | – | ● | ● |
+| Build:<br>• `build/go` (needs `go.mod`) | – | – | ● | ● |
 | Metrics:<br>• `misc.gocan`<br>• `misc.scc` | – | – | ● | ● |
 | **From full** | | | | |
 | `debug/env/docker` | – | – | – | ● |
@@ -142,6 +142,10 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | GCP: `misc.gcp` | – | – | – | ● |
 | Tooling:<br>• `misc.backlog`<br>• `misc.npm-version-publish`<br>• `misc.password`<br>• `misc.transcrypt` | – | – | – | ● |
 | `check/ai-slop-detector` (opt-in, `noop/` prefixed) | – | – | – | ● |
+
+Checks and tests only act on the files they match: `ruff` and `ty` on Python, `shellcheck` and `shfmt` on
+`*.sh`, `markdownlint` on `*.md`, `yamllint` on YAML, `bats` on `*.bats`, `pytest` on `test_*.py`.
+Where the row says "needs", the target does nothing without that file.
 
 Git root only: in `extra` and above, `deps/git`, `deps/vscode`, `actionlint` and the
 generated files, folders and `.gitignore` entries (`SANE_DEPS_FILES`, `SANE_DEPS_FOLDERS`,
