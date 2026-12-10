@@ -4,6 +4,8 @@
 GO_PACKAGES ?= ./...
 
 # NOTE same defaults as `go env GOBIN GOPATH`, computed without spawning a shell
+GOBIN ?=
+GOPATH ?=
 GO_BIN ?= $(or $(GOBIN),$(firstword $(subst :, ,$(or $(GOPATH),$(HOME)/go)))/bin)
 
 # Where `go install` puts tools (applied by misc.path.inc.mk)
