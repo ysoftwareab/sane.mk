@@ -44,6 +44,7 @@ include $(SANE_MK_ROOT)/tpl.extra/check.ty.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/check.yamllint.inc.mk
 
 include $(SANE_MK_ROOT)/tpl.extra/test.bats.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/test.go.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/test.pytest.inc.mk
 
 include $(SANE_MK_ROOT)/tpl.extra/misc.gocan.inc.mk
@@ -77,6 +78,9 @@ SANE_CHECK_LINTERS_GO += \
 
 SANE_CHECK_INFOSEC += \
 	check/govulncheck \
+
+SANE_TEST += \
+	test/go \
 
 endif
 

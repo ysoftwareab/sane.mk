@@ -133,7 +133,7 @@ What each distributed entrypoint provides. `●` included, `–` not included.
 | Homebrew targets:<br>• `brew/list`<br>• `brew/upgrade` | – | – | ● | ● |
 | Language and system deps:<br>• `deps/aqua`<br>• `deps/corepack`<br>• `deps/git`<br>• `deps/go` (Go: only with a `go.mod`)<br>• `deps/uv`<br>• `deps/venv` (PATH only)<br>• `deps/vscode`<br>• `system/brewfile` | – | – | ● | ● |
 | Lint and checks:<br>• `actionlint`<br>• `editorconfig-checker`<br>• `go/generate`, `go/tidy`, `go/vet`, `golangci-lint`, `govulncheck` (Go: only with a `go.mod`)<br>• `markdownlint`<br>• `ruff`<br>• `shellcheck`<br>• `shfmt`<br>• `trufflehog`<br>• `ty`<br>• `yamllint` | – | – | ● | ● |
-| Tests:<br>• `test/bats`<br>• `test/pytest` | – | – | ● | ● |
+| Tests:<br>• `test/bats`<br>• `test/go` (Go: only with a `go.mod`; `test/go/fuzz` is opt-in)<br>• `test/pytest` | – | – | ● | ● |
 | Metrics:<br>• `misc.gocan`<br>• `misc.scc` | – | – | ● | ● |
 | **From full** | | | | |
 | `debug/env/docker` | – | – | – | ● |
