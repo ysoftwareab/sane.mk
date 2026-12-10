@@ -1,6 +1,3 @@
-AQUA ?= $(call which,AQUA,aqua)
-$(call make-lazy,AQUA)
-
 # NOTE same default as `aqua root-dir`, computed without spawning a shell
 AQUA_ROOT_DIR ?= $(XDG_DATA_HOME)/aquaproj-aqua
 AQUA_BIN = $(AQUA_ROOT_DIR)/bin
