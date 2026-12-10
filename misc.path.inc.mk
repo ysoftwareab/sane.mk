@@ -1,12 +1,14 @@
 PATH_AQUA ?=
 PATH_VENV ?=
 PATH_COREPACK ?=
+PATH_GO ?=
 PATH_BREW ?=
 
 PATH_ORDER = \
 	$(PATH_COREPACK) \
 	$(PATH_AQUA) \
 	$(PATH_VENV) \
+	$(PATH_GO) \
 	$(PATH_BREW) \
 	$(subst :, ,$(PATH)) \
 

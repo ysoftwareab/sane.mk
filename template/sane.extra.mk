@@ -23,6 +23,7 @@ include $(SANE_MK_ROOT)/tpl.extra/system.brewfile.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.aqua.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.corepack.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.git.inc.mk
+include $(SANE_MK_ROOT)/tpl.extra/deps.go.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.uv.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.venv.inc.mk
 include $(SANE_MK_ROOT)/tpl.extra/deps.vscode.inc.mk
@@ -57,6 +58,15 @@ SANE_DEPS_UPGRADE += \
 	deps/upgrade/aqua \
 	deps/upgrade/corepack \
 	deps/upgrade/uv \
+
+ifneq (,$(wildcard go.mod))
+SANE_DEPS += \
+	deps/go \
+
+SANE_DEPS_UPGRADE += \
+	deps/upgrade/go \
+
+endif
 
 SANE_CHECK_LINTERS_CORE += \
 	check/editorconfig-checker \
