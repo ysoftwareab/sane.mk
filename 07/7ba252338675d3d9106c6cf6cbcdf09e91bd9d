@@ -1,0 +1,18 @@
+Makefile
+  h_aad1b8d8fc64af 6
+bin/bashword
+  h_aad1b8d8fc64af 1
+bin/bashword@0.3.1/bashword
+  h_aad1b8d8fc64af 1-730
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "077ba252338675d3d9106c6cf6cbcdf09e91bd9d",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
