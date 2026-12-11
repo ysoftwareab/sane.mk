@@ -12,7 +12,8 @@ export -f exe
 SANE_MK_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")"/.. && pwd)"
 
 # Header
-sed -n '1,/^# BEGIN # includes$/p' "${SANE_MK_ROOT}/template/sane.extra.mk"
+sed '/^# BEGIN # includes$/,$d' "${SANE_MK_ROOT}/template/sane.extra.mk" \
+    | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}'
 
 # Inline each root *.mk include with BEGIN/END markers; copy other body lines as-is.
 # template/*.mk includes are generated from their own .tpl.
@@ -42,7 +43,9 @@ while IFS= read -r LINE; do
         echo "${LINE}"
     fi
 done < <(sed -n '/^# BEGIN # includes$/,/^# END # includes$/p' \
-    "${SANE_MK_ROOT}/template/sane.extra.mk" | sed '1d;$d')
+    "${SANE_MK_ROOT}/template/sane.extra.mk" | sed '1d;$d' \
+    | sed -e '/./,$!d' -e :a -e '/^\n*$/{$d;N;ba' -e '}')
 
 # Footer
-sed -n '/^# END # includes$/,$p' "${SANE_MK_ROOT}/template/sane.extra.mk"
+sed -n '/^# END # includes$/,$p' "${SANE_MK_ROOT}/template/sane.extra.mk" \
+    | sed -e '1d' -e '/./,$!d'
