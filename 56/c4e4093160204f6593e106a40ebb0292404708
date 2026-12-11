@@ -1,0 +1,26 @@
+tpl.extra/build.go.inc.mk
+  h_aad1b8d8fc64af 26
+tpl.extra/check.go.inc.mk
+  h_aad1b8d8fc64af 11,18,27
+tpl.extra/check.golangci-lint.inc.mk
+  h_aad1b8d8fc64af 23
+tpl.extra/check.govulncheck.inc.mk
+  h_aad1b8d8fc64af 22
+tpl.extra/deps.corepack.inc.mk
+  h_aad1b8d8fc64af 3-4,69,86
+tpl.extra/deps.go.inc.mk
+  h_aad1b8d8fc64af 4,12,32,39
+tpl.extra/test.go.inc.mk
+  h_aad1b8d8fc64af 25,33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "56c4e4093160204f6593e106a40ebb0292404708",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
