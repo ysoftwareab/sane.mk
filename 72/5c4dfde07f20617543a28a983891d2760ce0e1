@@ -1,0 +1,20 @@
+README.md
+  h_aad1b8d8fc64af 113,121,128-130,136-137,140-141
+exe.gnu.inc.mk
+  h_aad1b8d8fc64af 183,187-206
+sane.mk
+  h_aad1b8d8fc64af 13-17
+target.std.inc.mk
+  h_aad1b8d8fc64af 61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "725c4dfde07f20617543a28a983891d2760ce0e1",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
