@@ -1,0 +1,14 @@
+extra/check.markdownlint.inc.mk
+  h_aad1b8d8fc64af 29-32,62,80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e4235c40127731d28249ba7f62d8c8cf351ac6dd",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
