@@ -1,0 +1,26 @@
+README.md
+  h_aad1b8d8fc64af 135
+dist/sane.extra.mk
+  h_aad1b8d8fc64af 2025-2116,2874-2882,2902
+dist/sane.full.mk
+  h_aad1b8d8fc64af 2037-2128,2886-2894,2914
+template/sane.extra.mk
+  h_aad1b8d8fc64af 35-37,72-80,100
+tpl.extra/check.go.inc.mk
+  h_aad1b8d8fc64af 1-31
+tpl.extra/check.golangci-lint.inc.mk
+  h_aad1b8d8fc64af 1-26
+tpl.extra/check.govulncheck.inc.mk
+  h_aad1b8d8fc64af 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9b28d59b92c91935ea5cfb0a2ce6026c18ca3f49",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
