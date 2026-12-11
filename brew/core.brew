@@ -14,7 +14,6 @@ brew "jd" # JSON diff and patch
 brew "jo" # JSON output from a shell
 brew "jq" # Lightweight and flexible command-line JSON processor
 brew "openssh" # OpenBSD freely-licensed SSH connectivity tools
-brew "tmate" # Instant terminal sharing
 brew "unzip" # Extraction utility for .zip compressed archives
 brew "util-linux" if OS.linux? # Collection of Linux utilities
 brew "yq" # Process YAML, JSON, XML, CSV and properties documents from the CLI
