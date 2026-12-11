@@ -1,7 +1,14 @@
+exe.which.inc.mk
+  h_aad1b8d8fc64af 21
 ---
 {
   "schema_version": "authorship/3.0.0",
   "git_ai_version": "1.7.5",
-  "base_commit_sha": "ee63f0af760228ba6406ba7055fbed8670388f70",
-  "prompts": {}
+  "base_commit_sha": "e8b0ec73bd5390f41645acd2c2d1788a6ec01633",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
 }
