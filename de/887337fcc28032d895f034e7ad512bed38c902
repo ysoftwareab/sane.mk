@@ -1,0 +1,20 @@
+template/sane.extra.mk.tpl
+  h_aad1b8d8fc64af 19-21,23-27,30
+template/sane.full.mk.tpl
+  h_aad1b8d8fc64af 19-21,23-27,30
+template/sane.std.mk
+  h_aad1b8d8fc64af 23-26
+template/sane.std.mk.tpl
+  h_aad1b8d8fc64af 19-21,23-27,30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "de887337fcc28032d895f034e7ad512bed38c902",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
