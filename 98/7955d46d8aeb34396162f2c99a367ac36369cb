@@ -1,0 +1,16 @@
+extra/deps.aqua.inc.mk
+  h_aad1b8d8fc64af 1-53
+template/sane.extra.mk
+  h_aad1b8d8fc64af 47,75,80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "987955d46d8aeb34396162f2c99a367ac36369cb",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
