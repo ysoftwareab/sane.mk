@@ -1,0 +1,16 @@
+extra/misc.gocan.inc.mk
+  h_aad1b8d8fc64af 1-103
+template/sane.extra.mk
+  h_aad1b8d8fc64af 72,130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "29ddc41c7298bddbbf5d0f37997c4926328adb9a",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
