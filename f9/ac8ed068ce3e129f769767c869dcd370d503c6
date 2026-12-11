@@ -1,0 +1,30 @@
+README.md
+  h_aad1b8d8fc64af 134-137
+dist/sane.extra.mk
+  h_aad1b8d8fc64af 1744,1773,1775,1780,1783,1952,1955,2075,2077,2082,2084,2091,2101,2130,2132,2161,2163,2740,2742,2748,2752
+dist/sane.full.mk
+  h_aad1b8d8fc64af 1756,1785,1787,1792,1795,1964,1967,2087,2089,2094,2096,2103,2113,2142,2144,2173,2175,2752,2754,2760,2764
+tpl.extra/build.go.inc.mk
+  h_aad1b8d8fc64af 26,29
+tpl.extra/check.go.inc.mk
+  h_aad1b8d8fc64af 11,13,18,20,27,37
+tpl.extra/check.golangci-lint.inc.mk
+  h_aad1b8d8fc64af 26,28
+tpl.extra/check.govulncheck.inc.mk
+  h_aad1b8d8fc64af 26,28
+tpl.extra/deps.go.inc.mk
+  h_aad1b8d8fc64af 2,31,33,38,41
+tpl.extra/test.go.inc.mk
+  h_aad1b8d8fc64af 25,27,33,37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f9ac8ed068ce3e129f769767c869dcd370d503c6",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
