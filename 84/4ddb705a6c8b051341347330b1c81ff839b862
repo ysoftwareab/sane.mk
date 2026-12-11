@@ -1,0 +1,34 @@
+README.md
+  h_aad1b8d8fc64af 104,118-119,121-122,135,137
+dist/sane.extra.mk
+  h_aad1b8d8fc64af 1184,1269,1275,1321
+dist/sane.full.mk
+  h_aad1b8d8fc64af 1196,1281,1287,1333,3249-3266,3518-3618
+dist/sane.light.mk
+  h_aad1b8d8fc64af 11,14,64-65,138-151
+dist/sane.std.mk
+  h_aad1b8d8fc64af 1193,1278,1284,1330
+dist/sane.tf.mk
+  h_aad1b8d8fc64af 8-9
+extra/misc.docker.inc.mk
+  h_aad1b8d8fc64af 254-271
+template/sane.full.mk
+  h_aad1b8d8fc64af 20-25
+template/sane.light.mk
+  h_aad1b8d8fc64af 4,7,57-58,131-144
+template/sane.std.mk
+  h_aad1b8d8fc64af 37,42
+template/sane.tf.mk
+  h_aad1b8d8fc64af 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "844ddb705a6c8b051341347330b1c81ff839b862",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
