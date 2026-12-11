@@ -13,5 +13,6 @@ jobs:
       - uses: Homebrew/actions/setup-homebrew@main
       - run: brew install node
       - uses: actions/checkout@v6
+      - run: git config --global --add safe.directory "${GITHUB_WORKSPACE}"
       - run: V=1 make system
       - run: V=1 make ci
