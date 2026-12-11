@@ -1,0 +1,14 @@
+config/dot.shellcheckrc
+  h_aad1b8d8fc64af 37-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "63214aa58bd5b3a12d5d2cac1bac56b3857844f3",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
