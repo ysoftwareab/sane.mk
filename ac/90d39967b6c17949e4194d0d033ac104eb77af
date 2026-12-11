@@ -1,0 +1,16 @@
+dist/sane.extra.mk
+  h_aad1b8d8fc64af 1957-1960,1990,2008
+extra/check.markdownlint.inc.mk
+  h_aad1b8d8fc64af 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ac90d39967b6c17949e4194d0d033ac104eb77af",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
