@@ -1,0 +1,14 @@
+target.std.inc.mk
+  h_aad1b8d8fc64af 130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c0e044c8b702fff9a76e7fcbdb411275dea3fd11",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
