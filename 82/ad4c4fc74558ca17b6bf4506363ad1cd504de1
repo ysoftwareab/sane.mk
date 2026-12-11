@@ -1,0 +1,14 @@
+target.help.inc.mk
+  h_aad1b8d8fc64af 13-14,32-33,64-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "82ad4c4fc74558ca17b6bf4506363ad1cd504de1",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
