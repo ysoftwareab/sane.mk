@@ -1,0 +1,20 @@
+misc.gitlab.inc.mk
+  h_aad1b8d8fc64af 10
+misc.git.inc.mk
+  h_aad1b8d8fc64af 8,63
+sane.mk
+  h_aad1b8d8fc64af 176
+misc.github.inc.mk
+  h_aad1b8d8fc64af 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "799df540f4c9255c22a10f9829d42ebe87947de0",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
