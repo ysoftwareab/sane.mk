@@ -57,6 +57,7 @@ posthook/%:
 .PHONY: system
 system: prehook/system
 system: ## Install system dependencies.
+	$(RM) Makefile.lazy
 	$(MAKE_DASH_F) $(SANE_SYSTEM)
 	$(MAKE_DASH_F) check/gnu-compat
 	$(MAKE_DASH_F) posthook/$@
