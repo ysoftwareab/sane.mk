@@ -1,0 +1,30 @@
+exe.misc.inc.mk
+  h_aad1b8d8fc64af 51
+exe.which.inc.mk
+  h_aad1b8d8fc64af 14,17,21
+tpl.extra/check.editorconfig-checker.inc.mk
+  h_aad1b8d8fc64af 2-5
+tpl.extra/check.golangci-lint.inc.mk
+  h_aad1b8d8fc64af 1-3
+tpl.extra/check.govulncheck.inc.mk
+  h_aad1b8d8fc64af 1-2
+tpl.extra/check.ruff.inc.mk
+  h_aad1b8d8fc64af 1-2
+tpl.extra/check.ty.inc.mk
+  h_aad1b8d8fc64af 4-5
+tpl.extra/test.pytest.inc.mk
+  h_aad1b8d8fc64af 1-2
+tpl.full/check.ai-slop-detector.inc.mk
+  h_aad1b8d8fc64af 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "675f9d52b31d2517ccdc5ede1d8efb63b585068c",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
