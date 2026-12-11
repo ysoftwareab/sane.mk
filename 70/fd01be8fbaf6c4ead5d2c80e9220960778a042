@@ -1,0 +1,14 @@
+.github/workflows/ci.yml
+  h_aad1b8d8fc64af 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "70fd01be8fbaf6c4ead5d2c80e9220960778a042",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
