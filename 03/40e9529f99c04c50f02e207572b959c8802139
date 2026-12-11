@@ -1,0 +1,24 @@
+Makefile
+  h_aad1b8d8fc64af 50
+README.md
+  h_aad1b8d8fc64af 86-100
+SKILL.md
+  h_aad1b8d8fc64af 23
+dist/sane.light.mk
+  h_aad1b8d8fc64af 1-136
+template/sane.light.mk
+  h_aad1b8d8fc64af 1-136
+test/dist.bats
+  h_aad1b8d8fc64af 12,17-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0340e9529f99c04c50f02e207572b959c8802139",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
