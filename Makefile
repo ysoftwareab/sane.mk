@@ -1,5 +1,8 @@
 include template/sane.full.mk
 
+## sane.mk
+## 🍀 Run "make" and you're all set: it installs the dependencies, then checks and builds.
+
 DEFAULT_FILES_FILTER_OUT += \
 SANE_BUILD += \
 	.devcontainer/devcontainer.json \
