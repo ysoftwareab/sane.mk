@@ -44,7 +44,8 @@ invocation bypasses that wiring and runs a strict subset of the checks.
 
 ## Repo rules
 
-*   `##` comments feed `make help`.
+*   `##` comments feed `make help`. A module with many `x/` targets declares a group
+    (`HELP_GROUPS += x`, `help/x`, see `target.help.inc.mk`): `make help` then lists only `help/x`.
 *   Target names use `/`; keep `.PHONY` on its own line.
 *   Make vars use `$(VAR)`; bash vars use `$${VAR}`.
 *   Resolve tools with `$(call which,NAME,gname name)` into ALL_CAPS variables.

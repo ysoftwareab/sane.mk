@@ -19,6 +19,15 @@ deps/gcp/config:
 		$(GCLOUD) config set account "$${CLOUDSDK_CORE_ACCOUNT}" --quiet >/dev/null; \
 	}
 
+HELP_GROUPS += gcp
+
+.PHONY: help/gcp
+help/gcp: HELP_GROUP = gcp
+help/gcp: help/group
+help/gcp: ## Show the gcp targets.
+	:
+
+
 .PHONY: gcp/auth
 gcp/auth: ## Authenticate with GCP.
 	$(GCLOUD) auth application-default login --no-launch-browser

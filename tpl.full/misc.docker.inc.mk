@@ -77,6 +77,15 @@ Dockerfile:
 	$(CP) --no-clobber $(SANE_MK_ROOT)/Dockerfile* $(MAKE_PATH)/
 
 
+HELP_GROUPS += docker
+
+.PHONY: help/docker
+help/docker: HELP_GROUP = docker
+help/docker: help/group
+help/docker: ## Show the docker targets.
+	:
+
+
 .PHONY: docker/running
 docker/running:
 	$(DOCKER) info --format '{{.ID}}' &> /dev/null || { \

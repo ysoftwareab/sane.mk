@@ -1,5 +1,14 @@
 # ------------------------------------------------------------------------------
 
+HELP_GROUPS += brew
+
+.PHONY: help/brew
+help/brew: HELP_GROUP = brew
+help/brew: help/group
+help/brew: ## Show the brew targets.
+	:
+
+
 .PHONY: brew/list
 brew/list: ## List Homebrew packages installed on request.
 	$(BREW) list --install-on-request

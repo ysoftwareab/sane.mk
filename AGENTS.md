@@ -4,6 +4,9 @@
 
 *   **`##` is load-bearing**: comments starting with `##` (not `#`)
   feed the auto-generated `help` target. Keep them concise.
+  `#` starts a comment in a variable assignment, use `$(hash)` there.
+*   **Help groups**: a module with many `x/` targets adds `HELP_GROUPS += x` and a
+  `help/x` target (see `target.help.inc.mk`), so `make help` lists only `help/x`.
 *   **Target names use `/` separators**: e.g. `deps/files`, `prehook/deps`, `posthook/all`.
 *   **Lazy-evaluation macros**: expensive `$(shell …)` variables are deferred
   with `$(call make-lazy,VAR)` or `$(call make-lazy-once,VAR)`

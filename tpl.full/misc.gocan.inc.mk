@@ -56,6 +56,15 @@ debug/gocan:
 	$(ECHO_DONE)
 
 
+HELP_GROUPS += gocan
+
+.PHONY: help/gocan
+help/gocan: HELP_GROUP = gocan
+help/gocan: help/group
+help/gocan: ## Show the gocan targets.
+	:
+
+
 .PHONY: gocan/db/start
 gocan/db/start: ## Start the embedded gocan database.
 	$(GOCAN) start-db
