@@ -1,0 +1,20 @@
+dist/sane.extra.mk
+  h_aad1b8d8fc64af 1165,1201-1317
+dist/sane.full.mk
+  h_aad1b8d8fc64af 1175,1211-1327
+dist/sane.std.mk
+  h_aad1b8d8fc64af 1155,1191-1307
+template/sane.std.mk
+  h_aad1b8d8fc64af 32-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ca02ef15703029cdf62871671e97dde4c499924f",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
