@@ -1,0 +1,18 @@
+dist/sane.extra.mk
+  h_aad1b8d8fc64af 2518,2521-2523,2532,2537-2539,2546
+dist/sane.full.mk
+  h_aad1b8d8fc64af 2530,2533-2535,2544,2549-2551,2558
+tpl.extra/check.trufflehog.inc.mk
+  h_aad1b8d8fc64af 29,32-34,43,48-50,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e779f862d49e34a449948bb07da421bc5accafde",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
