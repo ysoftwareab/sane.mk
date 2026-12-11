@@ -1,0 +1,14 @@
+config/dot.yamllint
+  h_aad1b8d8fc64af 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "496a60de4c774fe58e6001c04d07ba98c591dad6",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
