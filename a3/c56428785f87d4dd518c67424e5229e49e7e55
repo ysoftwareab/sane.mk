@@ -1,0 +1,18 @@
+README.md
+  h_aad1b8d8fc64af 138,143
+dist/sane.full.mk
+  h_aad1b8d8fc64af 3474-3579,3788-3790
+template/sane.full.mk
+  h_aad1b8d8fc64af 18,24-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a3c56428785f87d4dd518c67424e5229e49e7e55",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
