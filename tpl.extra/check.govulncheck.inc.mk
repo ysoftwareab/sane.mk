@@ -19,6 +19,6 @@ debug/govulncheck:
 # Known vulnerabilities in the code this module calls.
 .PHONY: check/govulncheck
 check/govulncheck:
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 	$(GOVULNCHECK) $(GOVULNCHECK_FLAGS) $(GO_PACKAGES)
 endif

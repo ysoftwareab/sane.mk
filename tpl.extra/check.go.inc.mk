@@ -8,14 +8,14 @@ GO_GENERATE_PATHS ?= .
 
 .PHONY: check/go/vet
 check/go/vet:
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 	$(GO) vet $(GO_PACKAGES)
 endif
 
 
 .PHONY: check/go/tidy
 check/go/tidy:
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 	$(GO) mod tidy -diff
 endif
 
@@ -24,7 +24,7 @@ endif
 # GO_GENERATE_PATHS. It compares before and after, so a dirty tree is fine.
 .PHONY: check/go/generate
 check/go/generate:
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 	$(GIT) grep -q "^//go:generate" -- "*.go" || exit 0; \
 	STATE() { $(GIT) status --porcelain=v2 -- $(GO_GENERATE_PATHS); $(GIT) diff -- $(GO_GENERATE_PATHS); }; \
 	BEFORE="$$(STATE)"; \

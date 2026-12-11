@@ -1,5 +1,7 @@
 export NPM_CONFIG_UPDATE_NOTIFIER = false
 
+COREPACK_ENABLED = $(wildcard package.json)
+
 PATH_COREPACK ?=
 ifneq (,$(wildcard $(MAKE_PATH)/node_modules/.bin))
 PATH_COREPACK += $(MAKE_PATH)/node_modules/.bin
@@ -64,7 +66,7 @@ endif
 
 .PHONY: deps/corepack
 deps/corepack:
-ifneq (,$(wildcard package.json))
+ifneq (,$(COREPACK_ENABLED))
 	if [[ -e package-lock.json ]]; then \
 		$(MAKE_DASH_F) deps/corepack/npm; \
 	elif [[ "$(PKG_PACKAGE_MANAGER)" = npm* ]]; then \
@@ -81,7 +83,7 @@ endif
 
 .PHONY: deps/upgrade/corepack
 deps/upgrade/corepack:
-ifneq (,$(wildcard package.json))
+ifneq (,$(COREPACK_ENABLED))
 	$(COREPACK) up
 	if [[ -e package-lock.json ]]; then \
 		$(COREPACK) npm update; \
