@@ -1,3 +1,4 @@
 Makefile.lazy:
 	@$(foreach V, $(sort $(.VARIABLES_LAZY)), \
-		$(ECHO) "$V:=$(subst ",\",$($V))" >> $@;)
+		$(if $(filter $(V)_NOT_FOUND,$($V)),, \
+			$(ECHO) "$V:=$(subst ",\",$($V))" >> $@;))
