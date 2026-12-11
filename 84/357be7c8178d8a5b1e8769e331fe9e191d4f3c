@@ -1,0 +1,16 @@
+misc.path.inc.mk
+  h_aad1b8d8fc64af 8-9,19-29
+tpl.extra/deps.mise.inc.mk
+  h_aad1b8d8fc64af 4-8,11,13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "84357be7c8178d8a5b1e8769e331fe9e191d4f3c",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
