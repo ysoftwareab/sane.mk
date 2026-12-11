@@ -1,0 +1,14 @@
+config/dot.editorconfig
+  h_aad1b8d8fc64af 22-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d153c384a9881720e45807a33a626fd83e975158",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
