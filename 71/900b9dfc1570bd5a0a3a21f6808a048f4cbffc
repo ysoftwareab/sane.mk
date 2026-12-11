@@ -1,0 +1,26 @@
+AGENTS.md
+  h_aad1b8d8fc64af 7-9
+SKILL.md
+  h_aad1b8d8fc64af 47-48
+target.help.inc.mk
+  h_aad1b8d8fc64af 3-20,45-57
+tpl.extra/target.brew.inc.mk
+  h_aad1b8d8fc64af 3-11
+tpl.full/misc.docker.inc.mk
+  h_aad1b8d8fc64af 80-88
+tpl.full/misc.gcp.inc.mk
+  h_aad1b8d8fc64af 22-30
+tpl.full/misc.gocan.inc.mk
+  h_aad1b8d8fc64af 59-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "71900b9dfc1570bd5a0a3a21f6808a048f4cbffc",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
