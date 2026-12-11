@@ -1,0 +1,16 @@
+exe.gnu.inc.mk
+  h_aad1b8d8fc64af 189,191-192,194-209,215-216
+target.std.inc.mk
+  h_aad1b8d8fc64af 61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4aa63f9e143ed734ed83b27afcc4354bc0055e98",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
