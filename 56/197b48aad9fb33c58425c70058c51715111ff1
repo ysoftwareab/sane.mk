@@ -1,0 +1,19 @@
+README.md
+  s_05467800665e91::t_6d3476f21d9eef 134-137,146-149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "56197b48aad9fb33c58425c70058c51715111ff1",
+  "prompts": {},
+  "sessions": {
+    "s_05467800665e91": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "618723e4-51d2-4764-91e4-2f5a48b58e69",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
