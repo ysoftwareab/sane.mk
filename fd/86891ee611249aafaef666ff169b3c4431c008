@@ -1,0 +1,22 @@
+README.md
+  h_aad1b8d8fc64af 124,128,130-131
+dist/sane.extra.mk
+  h_aad1b8d8fc64af 1363,1377-1386,1389-1403
+dist/sane.full.mk
+  h_aad1b8d8fc64af 1375,1389-1398,1401-1415
+template/sane.extra.mk
+  h_aad1b8d8fc64af 17
+tpl.extra/debug.env.extra.inc.mk
+  h_aad1b8d8fc64af 3,17-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fd86891ee611249aafaef666ff169b3c4431c008",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
