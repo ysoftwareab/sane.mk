@@ -27,6 +27,21 @@ setup() {
 }
 
 
+@test "make help/all lists targets, not the lazy variables" {
+    run make help/all
+    [ "$status" -eq 0 ]
+    [[ "$output" != *"  ACTIONLINT "* ]]
+}
+
+
+@test "make help/vars succeeds and shows variables" {
+    run make help/vars
+    [ "$status" -eq 0 ]
+    [[ "$output" =~ ACTIONLINT[[:space:]]+tpl\.extra/check\.actionlint\.inc\.mk ]]
+    [[ "$output" != *"Makefile.lazy"* ]]
+}
+
+
 @test "make help/all succeeds and shows all targets" {
     run make help/all
     [ "$status" -eq 0 ]

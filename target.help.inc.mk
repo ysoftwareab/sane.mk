@@ -73,7 +73,7 @@ help/all: ## Show this help message, including all targets and source Makefiles.
 #	print all targets
 	@$(ECHO)
 	@$(ECHO) "Available targets:"
-	@for Makefile in $(MAKEFILE_LIST); do \
+	@for Makefile in $(filter-out %Makefile.lazy,$(MAKEFILE_LIST)); do \
 		$(CAT) $${Makefile} | \
 		$(SED) "s|^\([^#.\$$\t][^=]\{1,\}\):[^#]\{0,\}\$$|$(RANDOM_MARKER)  \1##$${Makefile#$(MAKE_PATH)/}##|g" | \
 		$(SED) "s|^\([^#.\$$\t][^=]\{1,\}\):[^#]\{0,\}\([[:space:]]##[[:space:]]\{1,\}\(.\{1,\}\)\)\?\$$|$(RANDOM_MARKER)  \1##$${Makefile#$(MAKE_PATH)/}##\3|g"; \
@@ -83,5 +83,14 @@ help/all: ## Show this help message, including all targets and source Makefiles.
 		$(SORT) -u | \
 		$(COLUMN) -t -s "##"
 	@$(ECHO)
+
+.PHONY: help/vars
+help/vars: ## Show the variables defined in the Makefiles. Use printvars for values.
+	@for Makefile in $(filter-out %Makefile.lazy,$(MAKEFILE_LIST)); do \
+		$(CAT) $${Makefile} | \
+		$(SED) -n "s|^\([A-Za-z_][A-Za-z0-9_]*\)[[:space:]]*[?:+]*=.*\$$|\1##$${Makefile#$(MAKE_PATH)/}|p"; \
+	done | \
+		$(SORT) -u | \
+		$(COLUMN) -t -s "##"
 
 # editorconfig-checker-enable max-line-length
