@@ -27,3 +27,18 @@ export PATH := $(call path-prepend,$(PATH_BREW))
 export PATH := $(call path-prepend,$(PATH_AQUA))
 export PATH := $(call path-prepend,$(PATH_MISE))
 export PATH := $(call path-prepend,$(PATH_LOCAL))
+
+# Untrusted mise config: tool paths come out empty, so warn once.
+MISE_TRUST_CHECKED ?=
+ifdef MISE
+ifneq (MISE_NOT_FOUND,$(MISE))
+ifneq (,$(MISE_ENABLED))
+ifeq (,$(MISE_TRUST_CHECKED))
+export MISE_TRUST_CHECKED := 1 # make parses this file again in sub-makes
+ifeq (,$(shell $(MISE) trust --show 2>/dev/null | grep ': trusted$$'))
+$(warning mise config is not trusted: run `mise trust` once in this clone)
+endif
+endif
+endif
+endif
+endif

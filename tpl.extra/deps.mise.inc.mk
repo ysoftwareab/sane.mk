@@ -1,5 +1,6 @@
 MISE ?= $(call which,MISE,mise)
 $(call make-lazy,MISE)
+MISE_ENABLED = $(wildcard mise.toml .mise.toml .tool-versions)
 
 # Bin dirs of the installed tools (applied by misc.path.inc.mk).
 # Runs the mise binary, so it must only be expanded at its own step in
@@ -7,7 +8,7 @@ $(call make-lazy,MISE)
 # `ifneq ... $(MISE)` here: that would look mise up before PATH is built.
 # Expanded once per make call, `mise bin-paths` is not free (~35ms).
 PATH_MISE ?=
-ifneq (,$(wildcard mise.toml .mise.toml .tool-versions))
+ifneq (,$(MISE_ENABLED))
 PATH_MISE += $(if $(filter-out MISE_NOT_FOUND,$(MISE)),$(shell $(MISE) bin-paths 2>/dev/null))
 endif
 $(call make-lazy-once,PATH_MISE)
@@ -31,7 +32,7 @@ deps/gitignore/mise:
 
 .PHONY: deps/mise
 deps/mise:
-ifneq (,$(wildcard mise.toml .mise.toml .tool-versions))
+ifneq (,$(MISE_ENABLED))
 	$(MISE) install
 else
 	:
@@ -40,7 +41,7 @@ endif
 
 .PHONY: deps/upgrade/mise
 deps/upgrade/mise:
-ifneq (,$(wildcard mise.toml .mise.toml .tool-versions))
+ifneq (,$(MISE_ENABLED))
 	$(MISE) upgrade
 else
 	:
