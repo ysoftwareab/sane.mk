@@ -1,0 +1,14 @@
+README.md
+  h_aad1b8d8fc64af 123-124,127-128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cbdd42ad568e54171998db2acf77a43dcaa6b3c1",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
