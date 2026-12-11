@@ -1,0 +1,14 @@
+config/dot.golangci.yml
+  h_aad1b8d8fc64af 3,111-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "99aec1fe3ffc210095d4c3cfe0077119a32de05a",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
