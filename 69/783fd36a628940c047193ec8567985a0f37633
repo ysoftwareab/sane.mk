@@ -1,0 +1,14 @@
+misc.os.inc.mk
+  h_aad1b8d8fc64af 26-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "69783fd36a628940c047193ec8567985a0f37633",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
