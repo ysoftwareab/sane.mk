@@ -1,0 +1,18 @@
+dist/sane.extra.mk
+  h_aad1b8d8fc64af 2053-2057,2059
+dist/sane.full.mk
+  h_aad1b8d8fc64af 2065-2069,2071
+tpl.extra/check.editorconfig-checker.inc.mk
+  h_aad1b8d8fc64af 2-6,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "519ab780c208f7e53fd8ce1c0c2c611a8481b423",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
