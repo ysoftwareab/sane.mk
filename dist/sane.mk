@@ -3,6 +3,7 @@
 # https://github.com/ysoftwareab/sane.mk
 #
 # Licensed under the MIT License. See LICENSE.
+# version: 0.1.3
 
 ifndef SANE_MK_INCLUDED
 
@@ -16,6 +17,11 @@ SHELL_BAK := $(shell echo $${SHELL:-$${BASH:-env bash}})
 SHELL := env MAKEFLAGS= MFLAGS= bash
 # .SHELLFLAGS := -euo pipefail -o errtrace -o functrace -O globstar -c # BASH v4
 .SHELLFLAGS := -euo pipefail -o errtrace -o functrace -c
+# NOTE make 3.81 (macOS default) predates .SHELLFLAGS (added in 3.82) and
+# ignores it, so pass the same flags through SHELL instead
+ifeq (3.81,$(MAKE_VERSION))
+SHELL := $(SHELL) $(filter-out -c,$(.SHELLFLAGS))
+endif
 .DEFAULT_GOAL := all
 .DELETE_ON_ERROR:
 .SECONDARY:
@@ -174,6 +180,7 @@ PKG_NAME =
 PKG_VSN =
 PKG_PACKAGE_MANAGER =
 endif
+$(call make-lazy-once,PKG_PACKAGE_MANAGER)
 
 # ------------------------------------------------------------------------------
 

@@ -3,19 +3,18 @@
 # https://github.com/ysoftwareab/sane.mk
 #
 # Licensed under the MIT License. See LICENSE.
+# version: 0.1.3
 
-MAKE_SELF_PATH := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
-SANE_MK_ROOT ?=
-ifneq (,$(MAKE_SELF_PATH)/../template/sane.extra.mk)
-SANE_MK_ROOT := $(MAKE_SELF_PATH)/..
-else ifneq (,$(MAKE_SELF_PATH)/template/sane.extra.mk)
-SANE_MK_ROOT := $(MAKE_SELF_PATH)
-else ifeq (,$(SANE_MK_ROOT))
-$(error "Could not find template/sane.extra.mk in $(MAKE_SELF_PATH) or $(MAKE_SELF_PATH)/.. or $$SANE_MK_ROOT.")
+ifndef SANE_MK_ROOT
+SANE_MK_ROOT := $(shell dirname $(shell dirname $(abspath $(lastword $(MAKEFILE_LIST)))))
 endif
 
+SANE_MK_TPL ?= tf
+
 include $(SANE_MK_ROOT)/template/sane.extra.mk
-include $(SANE_MK_ROOT)/extra/check.trivy.inc.mk
+include $(SANE_MK_ROOT)/tpl.tf/check.trivy.inc.mk
+
+include $(SANE_MK_ROOT)/misc.lazy.inc.mk
 
 # ------------------------------------------------------------------------------
 
@@ -104,7 +103,7 @@ GREP_TF_PLAN_TLDR = \
 	-e "^Plan:" \
 	-e "^No changes. Your infrastructure matches the configuration.$$" \
 
-TF_PROVIDERS_LOCK_FLAGS = \
+TF_PROVIDERS_LOCK_FLAGS ?= \
 	-enable-plugin-cache \
 	-platform=darwin_arm64 \
 	-platform=linux_amd64

@@ -3,6 +3,7 @@
 # https://github.com/ysoftwareab/sane.mk
 #
 # Licensed under the MIT License. See LICENSE.
+# version: 0.1.3
 
 ifndef SANE_MK_INCLUDED
 
@@ -11,6 +12,208 @@ SANE_MK_ROOT := $(shell dirname $(shell dirname $(abspath $(lastword $(MAKEFILE_
 endif
 
 # BEGIN # includes
+
+SANE_MK_TPL ?= std
+
+
+# BEGIN # sane.mk
+ifndef SANE_MK_INCLUDED
+
+ifndef SANE_MK_ROOT
+SANE_MK_ROOT = $(shell dirname $(abspath $(lastword $(MAKEFILE_LIST))))
+endif
+
+# NOTE GNU Make sets $SHELL to /bin/sh rather than the env ${SHELL}
+# SHELL_BAK := $(SHELL)
+SHELL_BAK := $(shell echo $${SHELL:-$${BASH:-env bash}})
+SHELL := env MAKEFLAGS= MFLAGS= bash
+# .SHELLFLAGS := -euo pipefail -o errtrace -o functrace -O globstar -c # BASH v4
+.SHELLFLAGS := -euo pipefail -o errtrace -o functrace -c
+# NOTE make 3.81 (macOS default) predates .SHELLFLAGS (added in 3.82) and
+# ignores it, so pass the same flags through SHELL instead
+ifeq (3.81,$(MAKE_VERSION))
+SHELL := $(SHELL) $(filter-out -c,$(.SHELLFLAGS))
+endif
+.DEFAULT_GOAL := all
+.DELETE_ON_ERROR:
+.SECONDARY:
+.SUFFIXES:
+.NOTPARALLEL:
+
+MAKEFLAGS += --warn-undefined-variables
+MAKEFLAGS += --no-builtin-rules
+
+CI ?=
+
+ifeq (1,$(CI))
+CI := true
+endif
+
+VERBOSE ?=
+V ?= $(VERBOSE)
+VERBOSE := $(V)
+
+ifeq (1,$(VERBOSE))
+VERBOSE := true
+endif
+
+# $(\n)
+define \n
+
+
+endef
+
+ifeq (2,$(VERBOSE))
+VERBOSE := true
+# see https://www.runscripts.com/support/guides/scripting/bash/debugging-bash/verbose-tracing
+# NOTE can't use $(DATE)
+export PS4:=+ $$(date +"%Y-%m-%d %H:%M:%S") +$${SECONDS}s $${BASH_SOURCE[0]:-}:$${LINENO} +$(\n)
+endif
+
+# NOTE can't use $(ECHO)
+CI_TF := $(shell [[ "$(CI)" = "true" ]] && echo true || echo false)
+VERBOSE_TF := $(shell [[ "$(VERBOSE)" = "true" ]] && echo true || echo false)
+
+MAKEFLAG_MAYBE_PRINT_DIRECTORY := --print-directory
+ifneq (,$(findstring --no-print-directory,$(MAKEFLAGS)))
+	MAKEFLAG_MAYBE_PRINT_DIRECTORY :=
+endif
+
+MAKEFLAG_MAYBE_NO_PRINT_DIRECTORY := --no-print-directory
+ifneq (,$(findstring -w,$(MAKEFLAGS))$(findstring --print-directory,$(MAKEFLAGS)))
+	MAKEFLAG_MAYBE_NO_PRINT_DIRECTORY :=
+endif
+
+ifeq (false-true,$(VERBOSE_TF)-$(CI_TF))
+MAKEFLAGS += -s $(MAKEFLAG_MAYBE_NO_PRINT_DIRECTORY)
+else ifeq (false-false,$(VERBOSE_TF)-$(CI_TF))
+MAKEFLAGS += -s $(MAKEFLAG_MAYBE_PRINT_DIRECTORY)
+else ifeq (true,$(VERBOSE_TF))
+.SHELLFLAGS := -x $(.SHELLFLAGS)
+MAKEFLAGS += $(MAKEFLAG_MAYBE_PRINT_DIRECTORY)
+endif
+
+ifeq (--print-directory,$(MAKEFLAG_MAYBE_PRINT_DIRECTORY))
+$(info make: Running goals      '$(MAKECMDGOALS)')
+endif
+
+ifneq (,$(filter undefine,$(.FEATURES)))
+undefine CI_TF
+undefine MAKEFLAGS_HAS_NO_PRINT_DIRECTORY_TF
+undefine VERBOSE_TF
+endif
+
+# ------------------------------------------------------------------------------
+
+.VARIABLES_LAZY += \
+
+# Turn variable into a lazy variable, evaluated only once per Makefile or on-demand per make call
+# ref http://blog.jgc.org/2016/07/lazy-gnu-make-variables.html
+# NOTE: requires make >3.81 (default on macos) due to https://savannah.gnu.org/patch/?7534 and similar
+# NOTE: 3.81 might throw an "*** unterminated variable reference.  Stop." error
+# * 'make-lazy' will bulk evaluate once and forever by generating a 'Makefile.lazy' file,
+#   and skip evaluation until Makefile.lazy is removed
+# * 'make-lazy-once' will evaluate once per make session
+make-lazy-major-version-problematic := 3.81 3.82
+make-lazy-major-version-problematic := $(filter $(MAKE_VERSION),$(make-lazy-major-version-problematic))
+ifeq (,$(make-lazy-major-version-problematic))
+make-lazy = $(eval $1 = $$(eval $1 := $(value $(1)))$$($1))$(eval .VARIABLES_LAZY += $1)
+PRINTVARS_VARIABLES_IGNORE += make-lazy
+make-lazy-once = $(eval $1 = $$(eval $1 := $(value $(1)))$$($1))
+PRINTVARS_VARIABLES_IGNORE += make-lazy-once
+else
+$(warning The 'make-lazy' function cannot run on GNU Make $(MAKE_VERSION). Disabling.)
+make-lazy =
+$(warning The 'make-lazy-once' function cannot run on GNU Make $(MAKE_VERSION). Disabling.)
+make-lazy-once =
+endif
+
+# Complex ifdef
+# From http://stackoverflow.com/questions/5584872/complex-conditions-check-in-makefile
+ifndef_any_of = $(filter undefined,$(foreach v,$(1),$(origin $(v))))
+PRINTVARS_VARIABLES_IGNORE += ifndef_any_of
+ifdef_any_of = $(filter-out undefined,$(foreach v,$(1),$(origin $(v))))
+PRINTVARS_VARIABLES_IGNORE += ifdef_any_of
+# ifdef VAR1 || VAR2 -> ifneq ($(call ifdef_any_of,VAR1 VAR2),)
+# ifdef VAR1 && VAR2 -> ifeq ($(call ifndef_any_of,VAR1 VAR2),)
+
+# Export if defined
+define exportifdef
+ifdef $(1)
+export $(1)
+endif
+endef
+PRINTVARS_VARIABLES_IGNORE += exportifdef
+
+# ------------------------------------------------------------------------------
+
+# use MAKEFLAGS_SHORT for finding short flags: $(findstring "s",$(MAKEFLAGS_SHORT))
+MAKEFLAGS_SHORT = $(firstword -$(MAKEFLAGS))
+
+# NOTE can't use $(DATE)
+MAKE_DATE := $(shell date +'%y%m%d')
+MAKE_TIME := $(shell date +'%H%M%S')
+
+MAKE_FILENAME = $(notdir $(firstword $(MAKEFILE_LIST)))
+MAKE_PATH = $(patsubst %/,%,$(dir $(abspath $(firstword $(MAKEFILE_LIST)))))
+MAKE_PATH_BASENAME = $(shell basename "$(MAKE_PATH)")
+MAKE_REALPATH = $(patsubst %/,%,$(dir $(realpath "$(MAKE_PATH)/$(MAKE_FILENAME)")))
+MAKE_DASH_F = $(MAKE) -f $(firstword $(MAKEFILE_LIST))
+
+MAKE_SELF_FILENAME = $(notdir $(lastword $(MAKEFILE_LIST)))
+MAKE_SELF_PATH = $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
+MAKE_SELF_PATH_BASENAME = $(shell basename "$(MAKE_SELF_PATH)")
+MAKE_SELF_REALPATH = $(patsubst %/,%,$(dir $(realpath "$(MAKE_SELF_PATH)/$(MAKE_SELF_FILENAME)")))
+
+# NOTE can't use $(PYTHON)
+SANE_MK_ROOT_REL = $(shell \
+	python3 -c "import os.path; print('%s' % os.path.relpath('$(SANE_MK_ROOT)', '$(MAKE_PATH)'))")
+
+# NOTE can't use $(GIT) and $(ECHO)
+TOP ?= $(shell git rev-parse --show-toplevel 2>/dev/null || echo $(MAKE_PATH))
+TOP_BASENAME = $(shell basename "$(TOP)")
+# NOTE can't use $(PYTHON)
+TOP_REL = $(shell python3 -c "import os.path; print('%s' % os.path.relpath('$(TOP)', '$(MAKE_PATH)'))")
+$(foreach VAR,TOP TOP_REL,$(call make-lazy-once,$(VAR)))
+
+# ------------------------------------------------------------------------------
+
+# NOTE can't use $(CAT), $(JQ) and $(YQ)
+ifneq (,$(wildcard package.json))
+PKG_NAME = $(shell cat package.json | jq -r ".name")
+PKG_VSN = $(shell cat package.json | jq -r ".version")
+PKG_PACKAGE_MANAGER = $(shell cat package.json | jq -r ".packageManager // empty")
+else ifneq (,$(wildcard pyproject.toml))
+PKG_NAME = $(shell cat pyproject.toml | yq -p toml -r ".project.name")
+PKG_VSN = $(shell cat pyproject.toml | yq -p toml -r ".project.version")
+PKG_PACKAGE_MANAGER = uv
+else
+PKG_NAME =
+PKG_VSN =
+PKG_PACKAGE_MANAGER =
+endif
+$(call make-lazy-once,PKG_PACKAGE_MANAGER)
+
+# ------------------------------------------------------------------------------
+
+IS_DECRYPTED ?= false
+export TMPDIR ?= /tmp
+export USER ?= $(shell id -un)
+
+# disable telemetry
+export DO_NOT_TRACK ?= 1
+export DISABLE_TELEMETRY ?=1
+export HOMEBREW_NO_ANALYTICS ?= 1
+
+# disable updates
+export CLOUDSDK_COMPONENT_MANAGER_DISABLE_UPDATE_CHECK ?= 1
+export GH_NO_UPDATE_NOTIFIER ?= 1
+export HOMEBREW_NO_AUTO_UPDATE ?= 1
+export HOMEBREW_NO_INSTALL_UPGRADE ?= 1
+
+endif
+# END # sane.mk
+
 
 # BEGIN # exe.which.inc.mk
 # WHICH_Q is kept for backward compatibility
@@ -26,13 +229,14 @@ $(shell \
 endef
 PRINTVARS_VARIABLES_IGNORE += global-which
 
+# $(3) is an optional fallback, instead of $(1)_NOT_FOUND
 # NOTE can't use $(ECHO)
 define which
-$(shell \
+$(or $(filter-out $(1)_NOT_FOUND,$(shell \
 	export PATH="$(PATH)"; \
 	hash -r; \
 	export RESULT="$$(for CMD in $(2); do $(COMMAND_Q) $${CMD} && break || continue; done)"; \
-	echo "$${RESULT:-$(1)_NOT_FOUND}")
+	echo "$${RESULT:-$(1)_NOT_FOUND}")),$(strip $(value 3)),$(1)_NOT_FOUND)
 endef
 PRINTVARS_VARIABLES_IGNORE += which
 # END # exe.which.inc.mk
@@ -240,6 +444,37 @@ $(foreach VAR,PATCH,$(call make-lazy,$(VAR))) # editorconfig-checker-disable-lin
 # watch
 WATCH = $(call which,WATCH,gwatch watch)
 $(foreach VAR,WATCH,$(call make-lazy,$(VAR))) # editorconfig-checker-disable-line
+
+# ------------------------------------------------------------------------------
+
+SANE_CHECK += check/gnu-compat
+
+.PHONY: check/gnu-compat
+check/gnu-compat: # Check sed, grep and awk behave as sane.mk expects; warn on old make and bash.
+	@FAIL=0; \
+	FILE="$$($(MKTEMP))"; \
+	fail() { $(ECHO_ERR) "$${1}, see 'make system'" >&2; FAIL=1; }; \
+	[[ "$$(echo aab | $(SED) 's/a\+x\?b/X/' 2>/dev/null)" == "X" ]] \
+		|| fail "$(SED) does not support \+ and \? in basic regexes"; \
+	[[ "$$(echo x | $(SED) 's/x/echo hi/e' 2>/dev/null)" == "hi" ]] \
+		|| fail "$(SED) does not support the s///e flag"; \
+	echo a > "$${FILE}"; \
+	$(SED) -i 's/a/b/' "$${FILE}" 2>/dev/null || true; \
+	[[ "$$($(CAT) "$${FILE}")" == "b" ]] \
+		|| fail "$(SED) -i requires a backup suffix"; \
+	$(RM) "$${FILE}" >/dev/null; \
+	[[ "$$(echo abc | $(GREP) --only-matching b 2>/dev/null)" == "b" ]] \
+		|| fail "$(GREP) does not support --only-matching"; \
+	[[ "$$(printf 'a\tb\n' | $(AWK) -F '\t' '{print $$2}' 2>/dev/null)" == "b" ]] \
+		&& [[ "$$($(AWK) 'BEGIN { print index("abc", "c") }' 2>/dev/null)" == "3" ]] \
+		|| fail "$(AWK) cannot run a basic POSIX awk program"; \
+	case "$(MAKE_VERSION)" in \
+		3.*) $(ECHO_WARN) "make $(MAKE_VERSION) is older than 4, see 'make system'" >&2 ;; \
+	esac; \
+	$(BASH) -c '[[ $${BASH_VERSINFO[0]} -ge 4 ]]' || { \
+		$(ECHO_WARN) "bash ($(BASH)) is older than 4, see 'make system'" >&2; \
+	}; \
+	[[ $${FAIL} -eq 0 ]] || exit 1
 # END # exe.gnu.inc.mk
 
 # BEGIN # exe.misc.inc.mk
@@ -277,6 +512,13 @@ GIT_LS_NEW = $(GIT_LS) --others --directory --no-empty-directory
 GIT_LS_SUB = $(CAT) .gitmodules | $(GREP) "path =" | $(SED) "s/.\{0,\}path = //"
 $(foreach VAR,GIT GIT_LS GIT_LS_NEW GIT_LS_SUB,$(call make-lazy,$(VAR)))
 
+# golang
+export GOTELEMETRY ?= off
+GOBIN ?=
+GOPATH ?=
+GO = $(call which,GO,go)
+$(call make-lazy,GO)
+
 # node
 export N_PREFIX = $(TMPDIR)
 N = $(call which,N,n)
@@ -286,12 +528,8 @@ NPX = $(call which,NPX,npx)
 $(foreach VAR,N NODE NPM NPX,$(call make-lazy,$(VAR)))
 
 # node corepack
-COREPACK ?= $(call which,COREPACK,corepack)
-ifeq (COREPACK_NOT_FOUND,$(COREPACK))
-COREPACK = $(NPX) --yes corepack
-else
+COREPACK ?= $(call which,COREPACK,corepack,$(NPX) --yes corepack)
 $(call make-lazy,COREPACK)
-endif
 ifneq (,$(PKG_PACKAGE_MANAGER))
 ifneq ($(PKG_PACKAGE_MANAGER),$(patsubst npm@%,%,$(PKG_PACKAGE_MANAGER)))
 NPM = $(COREPACK) npm
@@ -316,14 +554,18 @@ ZIPINFO = $(call which,ZIPINFO,zipinfo)
 $(foreach VAR,UNZIP UNZIP_Z1 ZIP_NOSYM ZIP ZIPINFO,$(call make-lazy,$(VAR)))
 
 # zz
+AQUA = $(call which,AQUA,aqua)
+AWS = $(call which,AWS,aws)
 BREW = $(call which,BREW,brew)
 GCLOUD = $(call which,GCLOUD,gcloud)
 GH = $(call which,GH,gh)
+GLAB = $(call which,GLAB,glab)
 OPENSSL3 = $(shell $(BREW) --prefix openssl@3)/bin/openssl
 STRIP_ANSI = $(SED) "s/$(shell $(PRINTF) '\033')\[[0-9;?]*[a-zA-Z]//g"
 STRIP_JSON_COMMENTS = $(NPX) --yes strip-json-comments-cli@v3.0.0
-$(foreach VAR,BREW GCLOUD GH OPENSSL3,$(call make-lazy,$(VAR)))
+$(foreach VAR,AQUA AWS BREW GCLOUD GH GLAB,$(call make-lazy,$(VAR)))
 # END # exe.misc.inc.mk
+
 
 # BEGIN # misc.chars.inc.mk
 # see https://blog.jgc.org/2007/06/escaping-comma-and-space-in-gnu-make.html
@@ -377,6 +619,7 @@ GIT_DIR_REL = $(shell $(GIT) rev-parse --path-format=relative --git-dir 2>/dev/n
 
 GIT_COMMON_DIR = $(shell $(GIT) rev-parse --path-format=absolute --git-common-dir 2>/dev/null)
 GIT_COMMON_DIR_REL = $(shell $(GIT) rev-parse --path-format=relative --git-common-dir 2>/dev/null)
+$(foreach VAR,GIT_COMMON_DIR GIT_COMMON_DIR_REL,$(call make-lazy-once,$(VAR)))
 
 GIT_BRANCH = $(shell $(GIT) rev-parse --abbrev-ref HEAD 2>/dev/null)
 GIT_BRANCH_SHORT = $(notdir $(GIT_BRANCH))
@@ -412,6 +655,7 @@ GIT_REMOTE_SLUG = $(shell test -n $(GIT_REMOTE_URL); GIT_REMOTE_URL=$(GIT_REMOTE
 
 GIT_REMOTE_ORIGIN_URL ?= $(shell $(GIT) config remote.$(GIT_REMOTE_ORIGIN).url 2>/dev/null)
 GIT_REMOTE_ORIGIN_SLUG ?= $(shell test -n $(GIT_REMOTE_ORIGIN_URL); GIT_REMOTE_ORIGIN_URL=$(GIT_REMOTE_ORIGIN_URL); basename $$(dirname "$${GIT_REMOTE_ORIGIN_URL//://}"))/$(shell basename "$(GIT_REMOTE_ORIGIN_URL)" .git)
+$(foreach VAR,GIT_REMOTE_ORIGIN_URL GIT_REMOTE_ORIGIN_SLUG,$(call make-lazy-once,$(VAR)))
 
 GIT_REMOTE_OR_ORIGIN_URL = $(shell $(GIT) config remote.$(GIT_REMOTE_OR_ORIGIN).url 2>/dev/null)
 GIT_REMOTE_OR_ORIGIN_SLUG = $(shell test -n $(GIT_REMOTE_OR_ORIGIN_URL); GIT_REMOTE_OR_ORIGIN_URL=$(GIT_REMOTE_OR_ORIGIN_URL); basename $$(dirname "$${GIT_REMOTE_OR_ORIGIN_URL//://}"))/$(shell basename "$(GIT_REMOTE_OR_ORIGIN_URL)" .git)
@@ -430,6 +674,7 @@ GIT_REPO_HAS_CONFLICTS = $(shell $(GIT) status --porcelain | $(GREP) -q -e "^\(D
 
 GIT_CHECK_IGNORE = $(shell $(GIT) check-ignore $(MAKE_PATH) >/dev/null 2>&1 && $(ECHO) true || $(ECHO) false)
 GIT_INSIDE_WORK_TREE = $(shell $(GIT) rev-parse --is-inside-work-tree >/dev/null 2>&1 && $(ECHO) true || $(ECHO) false)
+$(foreach VAR,GIT_CHECK_IGNORE GIT_INSIDE_WORK_TREE,$(call make-lazy-once,$(VAR)))
 GIT_TRACKED := false
 ifeq (truefalse,$(GIT_INSIDE_WORK_TREE)$(GIT_CHECK_IGNORE))
 GIT_TRACKED := true
@@ -461,11 +706,40 @@ GITHUB_ACTIONS ?=
 GITHUB_EVENT_NAME ?=
 GITHUB_SERVER_URL ?= https://github.com
 ifneq (,$(GITHUB_ACTIONS))
-GITHUB_USERNAME = $( \
-	shell $(GH) auth status 2>&1 | $(GREP) -o "Logged in to $(GH_HOST) \(as\|account\) [^ ]\+" | $(GREP) -o "[^ ]\+$$")
+GITHUB_USERNAME = $(shell \
+	$(GH) auth status 2>&1 | $(GREP) -o "Logged in to $(GH_HOST) \(as\|account\) [^ ]\+" | $(GREP) -o "[^ ]\+$$")
 endif
 export GH_HOST ?= $(shell basename "$(GITHUB_SERVER_URL)")
+$(call make-lazy-once,GH_HOST)
+
+# ------------------------------------------------------------------------------
+
+# Opt-in: SANE_RELEASE += release/github
+.PHONY: release/github
+release/github:
+	$(GH) release create --verify-tag --generate-notes $(GIT_TAG)
 # END # misc.github.inc.mk
+
+# BEGIN # misc.gitlab.inc.mk
+GITLAB_CI ?=
+CI_SERVER_URL ?= https://gitlab.com
+ifneq (,$(GITLAB_CI))
+GITLAB_USERNAME = $(shell \
+	$(GLAB) auth status 2>&1 | $(GREP) -o "Logged in to $(notdir $(GITLAB_HOST)) as [^ ]\+" | $(GREP) -o "[^ ]\+$$")
+endif
+# Only in CI: elsewhere glab keeps using its own default host.
+ifneq (,$(GITLAB_CI))
+export GITLAB_HOST ?= $(shell basename "$(CI_SERVER_URL)")
+$(call make-lazy-once,GITLAB_HOST)
+endif
+
+# ------------------------------------------------------------------------------
+
+# Opt-in: SANE_RELEASE += release/gitlab
+.PHONY: release/gitlab
+release/gitlab:
+	$(GLAB) release create $(GIT_TAG) --notes "Release $(GIT_TAG)"
+# END # misc.gitlab.inc.mk
 
 # BEGIN # misc.os.inc.mk
 ARCH = $(shell $(UNAME) -m)
@@ -492,6 +766,10 @@ $(foreach VAR,OS OS_SHORT,$(call make-lazy,$(VAR)))
 
 HOST ?= $(shell hostname)
 HOST_SHORT = $(shell hostname -s)
+
+# XDG base directories: XDG spec defaults when unset or empty
+XDG_CONFIG_HOME ?= $(HOME)/.config
+XDG_DATA_HOME ?= $(HOME)/.local/share
 
 SANE_DEBUG_OS = \
 	debug/os \
@@ -583,31 +861,42 @@ endif
 
 endif
 # END # misc.source-const.inc.mk
+# only the top-most template loads misc.path here; extra loads it after its deps modules
+ifeq (std,$(SANE_MK_TPL))
 
-# BEGIN # target.brew.inc.mk
-# ------------------------------------------------------------------------------
+# BEGIN # misc.path.inc.mk
+PATH_AQUA ?=
+PATH_BREW ?=
+PATH_COREPACK ?=
+PATH_GO ?=
+PATH_MISE ?=
+PATH_VENV ?=
 
-.PHONY: brew/list
-brew/list: ## List Homebrew packages installed on request.
-	$(BREW) list --install-on-request
+# Highest priority first
+PATH_LOCAL = \
+	$(PATH_COREPACK) \
+	$(PATH_VENV) \
+	$(PATH_GO) \
 
+# Keep the first occurrence of each word, in order
+define path-dedupe
+$(if $(1),$(firstword $(1)) $(call path-dedupe,$(filter-out $(firstword $(1)),$(1))))
+endef
 
-.PHONY: brew/list/all
-brew/list/all: ## List all Homebrew packages, including dependencies.
-	$(BREW) list
+# Move the words of $(1) to the front of PATH
+path-prepend = $(subst $(space),:,$(strip $(call path-dedupe,$(1)) $(filter-out $(1),$(subst :, ,$(PATH)))))
 
+# Built in steps, lowest priority first, exporting after each one: a step can
+# run what the earlier ones provide (brew may install aqua, aqua may install
+# mise, mise may install the language tools).
+export PATH := $(subst $(space),:,$(strip $(call path-dedupe,$(subst :, ,$(PATH)))))
+export PATH := $(call path-prepend,$(PATH_BREW))
+export PATH := $(call path-prepend,$(PATH_AQUA))
+export PATH := $(call path-prepend,$(PATH_MISE))
+export PATH := $(call path-prepend,$(PATH_LOCAL))
+# END # misc.path.inc.mk
+endif
 
-.PHONY: brew/list/pinned
-brew/list/pinned: ## List pinned Homebrew packages.
-	$(BREW) list --pinned
-
-
-.PHONY: brew/upgrade
-brew/upgrade: ## Upgrade all Homebrew packages.
-	$(BREW) update
-	$(BREW) upgrade
-	$(BREW) cleanup --prune=all
-# END # target.brew.inc.mk
 
 # BEGIN # target.env.inc.mk
 .PHONY: guard-env-%
@@ -629,6 +918,22 @@ guard-env-has-%: # Guard on environment executable.
 # BEGIN # target.help.inc.mk
 # editorconfig-checker-disable max-line-length
 
+# Target groups, e.g. docker for docker/*: `make help` shows only help/docker,
+# `make help/docker` shows the docker targets. A module declares its group with
+#   HELP_GROUPS += docker
+#   help/docker: HELP_GROUP = docker
+#   help/docker: help/group
+#   help/docker: ## Show the docker targets.
+HELP_GROUPS ?=
+
+# Lines like "  target##text" for every `target: ## text`. Needs RANDOM_MARKER.
+HELP_TARGETS = \
+	$(CAT) $(MAKEFILE_LIST) | \
+		$(SED) "s|^\([^$(hash).\$$\t][^=]\{1,\}\):[^=]\{0,\}[[:space:]]$(hash)$(hash)[[:space:]]\{1,\}\(.\{1,\}\)\$$|$(RANDOM_MARKER)  \1$(hash)$(hash)\2|g" | \
+		{ $(GREP) "^$(RANDOM_MARKER)" || true; } | \
+		$(SED) "s|^$(RANDOM_MARKER)||g" | \
+		$(SORT) -u
+
 .PHONY: help
 help: help/main
 help: ## Show this help message.
@@ -642,24 +947,27 @@ help/main:
 	@$(ECHO) "usage: $(MAKE:$(firstword $(MAKE))=$$(basename $(firstword $(MAKE)))) [targets]"
 #	print any manual instructions
 	@$(ECHO)
-	@for Makefile in $(MAKEFILE_LIST); do \
-		$(CAT) $${Makefile} | \
-		$(SED) "s|^##[[:space:]]\{1,\}\(.\{1,\}\)\$$|$(RANDOM_MARKER)  \1|g" | \
-		$(SED) "s|^##\$$|$(RANDOM_MARKER)|g"; \
-	done | \
+	@$(CAT) $(MAKEFILE_LIST) | \
+		$(SED) -e "s|^##[[:space:]]\{1,\}\(.\{1,\}\)\$$|$(RANDOM_MARKER)  \1|g" -e "s|^##\$$|$(RANDOM_MARKER)|g" | \
 		{ $(GREP) "^$(RANDOM_MARKER)" || true; } | \
 		$(SED) "s|^$(RANDOM_MARKER)||g" | \
 		$(COLUMN) -t -s "##"
 #	print main targets
 	@$(ECHO)
 	@$(ECHO) "Main targets:"
-	@for Makefile in $(MAKEFILE_LIST); do \
-		$(CAT) $${Makefile} | \
-		$(SED) "s|^\([^#.\$$\t][^=]\{1,\}\):[^=]\{0,\}[[:space:]]##[[:space:]]\{1,\}\(.\{1,\}\)\$$|$(RANDOM_MARKER)  \1##\2|g"; \
-	done | \
-		{ $(GREP) "^$(RANDOM_MARKER)" || true; } | \
-		$(SED) "s|^$(RANDOM_MARKER)||g" | \
-		$(SORT) -u | \
+	@$(HELP_TARGETS) | \
+		$(GREP) -v -e "^$$" $(foreach GROUP,$(HELP_GROUPS),-e "^  $(GROUP)/") | \
+		$(COLUMN) -t -s "##"
+	@$(ECHO)
+
+
+.PHONY: help/group
+help/group:
+	$(eval RANDOM_MARKER := $(shell $(HEXDUMP) -n 16 -e '4/4 "%08X" 1 "\n"' /dev/random))
+	@$(ECHO)
+	@$(ECHO) "$(HELP_GROUP) targets:"
+	@$(HELP_TARGETS) | \
+		{ $(GREP) -e "^  $(HELP_GROUP)/" -e "^  $(HELP_GROUP)##" || true; } | \
 		$(COLUMN) -t -s "##"
 	@$(ECHO)
 
@@ -671,11 +979,8 @@ help/all: ## Show this help message, including all targets and source Makefiles.
 	@$(ECHO) "usage: $(MAKE:$(firstword $(MAKE))=$$(basename $(firstword $(MAKE)))) [targets]"
 #	print any manual instructions
 	@$(ECHO)
-	@for Makefile in $(MAKEFILE_LIST); do \
-		$(CAT) $${Makefile} | \
-		$(SED) "s|^##[[:space:]]\{1,\}\(.\{1,\}\)\$$|$(RANDOM_MARKER)  \1|g" | \
-		$(SED) "s|^##\$$|$(RANDOM_MARKER)|g"; \
-	done | \
+	@$(CAT) $(MAKEFILE_LIST) | \
+		$(SED) -e "s|^##[[:space:]]\{1,\}\(.\{1,\}\)\$$|$(RANDOM_MARKER)  \1|g" -e "s|^##\$$|$(RANDOM_MARKER)|g" | \
 		{ $(GREP) "^$(RANDOM_MARKER)" || true; } | \
 		$(SED) "s|^$(RANDOM_MARKER)||g" | \
 		$(COLUMN) -t -s "##"
@@ -886,6 +1191,7 @@ posthook/%:
 system: prehook/system
 system: ## Install system dependencies.
 	$(MAKE_DASH_F) $(SANE_SYSTEM)
+	$(MAKE_DASH_F) check/gnu-compat
 	$(MAKE_DASH_F) posthook/$@
 
 
@@ -951,12 +1257,12 @@ test: ## Test.
 	$(MAKE_DASH_F) $(SANE_TEST)
 	$(MAKE_DASH_F) posthook/$@
 
+
 .PHONY: dist
 dist: prehook/dist
 dist: ## Build distribution files.
 	$(MAKE_DASH_F) $(SANE_DIST)
 	$(MAKE_DASH_F) posthook/$@
-
 
 # ------------------------------------------------------------------------------
 
@@ -974,6 +1280,11 @@ clean: ## Clean.
 	$(MAKE_DASH_F) posthook/$@
 
 
+# NOTE SANE_DEBUG maps deps/*, check/* and test/* to debug/*; not every one has a debug target.
+debug/%:
+	:
+
+
 .PHONY: debug
 debug: prehook/debug
 debug: ## Debug environment and software versions.
@@ -986,6 +1297,150 @@ debug: ## Debug environment and software versions.
 verbose/%: ## Run a target with verbosity on (VERBOSE=1 or V=1).
 	@$(MAKE_DASH_F) V=1 $*
 # END # target.verbose.inc.mk
+
+
+# BEGIN # debug.env.inc.mk
+SANE_DEBUG_ENV = \
+	debug/env \
+	debug/env/git \
+	debug/env/gh \
+	debug/env/node \
+
+# ------------------------------------------------------------------------------
+
+.PHONY: debug/env
+debug/env:
+	$(ECHO)
+	$(ECHO_DO) "Debug env..."
+	$(ECHO) "BASH=$(BASH)"
+	$(ECHO) "CI=$(CI)"
+	$(ECHO) "HOST=$(HOST)"
+	$(ECHO) "LANG=$(LANG)"
+	$(ECHO) "LC_ALL=$(LC_ALL)"
+	$(ECHO) "MAKE=$(MAKE)"
+	$(ECHO) "SHELL=$(SHELL)"
+	$(ECHO) "TZ=$(TZ)"
+	$(ECHO) "USER=$(USER)"
+	$(ECHO) "V=$(V)"
+	$(ECHO) "VERBOSE=$(VERBOSE)"
+	$(ECHO_DONE)
+	$(ECHO)
+	$(ECHO_DO) "Debug env (paths)..."
+	$(ECHO) "GIT_ROOT=$(GIT_ROOT)"
+	$(ECHO) "HOME=$(HOME)"
+	$(ECHO) "MAKE_PATH=$(MAKE_PATH)"
+	$(ECHO) "PATH=$(PATH)"
+	$(ECHO) "PWD=$(PWD)"
+	$(ECHO) "SANE_MK_ROOT=$(SANE_MK_ROOT)"
+	$(ECHO_DONE)
+
+
+
+.PHONY: debug/env/git
+debug/env/git:
+	$(ECHO)
+	$(ECHO_DO) "Debug env (Git)..."
+	$(ECHO) "GIT=$(GIT)"
+	$(ECHO) "GIT_BRANCH=$(GIT_BRANCH)"
+	$(ECHO) "GIT_DESCRIBE=$(GIT_DESCRIBE)"
+	$(ECHO) "GIT_HASH=$(GIT_HASH)"
+	$(ECHO) "GIT_REMOTE_OR_ORIGIN_URL=$(GIT_REMOTE_OR_ORIGIN_URL)"
+	set -x && $(GIT) --version || true
+	$(ECHO_DONE)
+
+
+.PHONY: debug/env/gh
+debug/env/gh:
+	$(ECHO)
+	$(ECHO_DO) "Debug env (GitHub)..."
+	$(ECHO) "GH=$(GH)"
+	$(ECHO) "GH_HOST=$(GH_HOST)"
+	set -x && $(GH) --version || true
+	set -x && $(GH) auth status || true
+	set -x && $(GH) api /user || true
+	$(ECHO_DONE)
+
+
+
+.PHONY: debug/env/node
+debug/env/node:
+	$(ECHO)
+	$(ECHO_DO) "Debug env (NodeJS)..."
+	$(ECHO) "N=$(N)"
+	$(ECHO) "NODE=$(NODE)"
+	set -x && $(N) --version || true
+	set -x && $(NODE) --version || true
+	$(ECHO)
+# END # debug.env.inc.mk
+
+SANE_DEBUG += \
+	$(SANE_DEBUG_ENV) \
+
+
+# BEGIN # misc.release.inc.mk
+# Releases on a forge. Independent of misc.version: it works on the tag at HEAD, however it got there.
+# Opt-in: SANE_RELEASE += release/github (or release/gitlab)
+SANE_RELEASE ?= noop
+
+
+# ------------------------------------------------------------------------------
+
+.PHONY: release
+release: ## Create a forge release for the tag at HEAD. Opt-in with SANE_RELEASE.
+	$(MAKE_DASH_F) $(SANE_RELEASE)
+# END # misc.release.inc.mk
+
+# BEGIN # misc.version.inc.mk
+# ------------------------------------------------------------------------------
+
+# Git only: the branch, the tag and the moving branches (latest, vX, vX.Y) in one atomic push.
+.PHONY: version/push
+version/push:
+	{ \
+		$(GIT) push --atomic --no-follow-tags $(GIT_REMOTE_OR_ORIGIN) \
+			HEAD:refs/heads/$(GIT_BRANCH) \
+			refs/tags/$(GIT_TAG):refs/tags/$(GIT_TAG) \
+			HEAD:refs/heads/latest \
+			HEAD:refs/heads/$$($(ECHO) $(GIT_TAG) | $(CUT) -d. -f1-2) \
+			HEAD:refs/heads/$$($(ECHO) $(GIT_TAG) | $(CUT) -d. -f1); \
+	} || { \
+		$(ECHO_ERR) "Failed to push. Reverting..."; \
+		V= $(MAKE_DASH_F) version/revert; \
+		exit 1; \
+	}
+
+
+.PHONY: version/revert
+version/revert:
+	$(GIT) status
+	[[ -z "$(GIT_TAG)" ]] || { \
+		$(GIT) tag --delete $(GIT_TAG); \
+		$(GIT) reset --hard HEAD~1; \
+	}
+
+
+.PHONY: version/patch version/minor version/major
+version/patch version/minor version/major:
+	$(eval VSN_LEVEL := $(@:version/%=%))
+	$(MAKE_DASH_F)
+	$(NPM) version $(VSN_LEVEL) || { \
+		$(ECHO_ERR) "Failed to bump version. Reverting..."; \
+		V= $(MAKE_DASH_F) version/revert; \
+		exit 1; \
+	}
+	$(MAKE_DASH_F) version/push
+
+
+.PHONY: version
+version: version/patch
+version: ## Publish bugfixes. Use 'make version/minor' for features, 'make version/major' for breaking changes.
+	:
+# END # misc.version.inc.mk
+
+-include Makefile.lazy
+
+# only the top-most template loads misc.lazy, after all other modules
+ifeq (std,$(SANE_MK_TPL))
 
 # BEGIN # misc.lazy.inc.mk
 MAKEFILE_LAZY ?= true
@@ -1001,6 +1456,8 @@ include Makefile.lazy
 endif
 endif
 # END # misc.lazy.inc.mk
+endif
+
 # END # includes
 
 SANE_MK_INCLUDED := 1
