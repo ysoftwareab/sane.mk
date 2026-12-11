@@ -1,0 +1,21 @@
+dist/sane.extra.mk
+  s_05467800665e91::t_e5e8c207b25284 3028-3033,3092-3095
+dist/sane.full.mk
+  s_05467800665e91::t_9fa52fad037753 3040-3045,3104-3107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d102199af5ca0ae86c725525f5283b1b3438f103",
+  "prompts": {},
+  "sessions": {
+    "s_05467800665e91": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "618723e4-51d2-4764-91e4-2f5a48b58e69",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
