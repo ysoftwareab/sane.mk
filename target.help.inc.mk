@@ -10,10 +10,8 @@ HELP_GROUPS ?=
 
 # Lines like "  target##text" for every `target: ## text`. Needs RANDOM_MARKER.
 HELP_TARGETS = \
-	for Makefile in $(MAKEFILE_LIST); do \
-		$(CAT) $${Makefile} | \
-		$(SED) "s|^\([^$(hash).\$$\t][^=]\{1,\}\):[^=]\{0,\}[[:space:]]$(hash)$(hash)[[:space:]]\{1,\}\(.\{1,\}\)\$$|$(RANDOM_MARKER)  \1$(hash)$(hash)\2|g"; \
-	done | \
+	$(CAT) $(MAKEFILE_LIST) | \
+		$(SED) "s|^\([^$(hash).\$$\t][^=]\{1,\}\):[^=]\{0,\}[[:space:]]$(hash)$(hash)[[:space:]]\{1,\}\(.\{1,\}\)\$$|$(RANDOM_MARKER)  \1$(hash)$(hash)\2|g" | \
 		{ $(GREP) "^$(RANDOM_MARKER)" || true; } | \
 		$(SED) "s|^$(RANDOM_MARKER)||g" | \
 		$(SORT) -u
@@ -31,11 +29,8 @@ help/main:
 	@$(ECHO) "usage: $(MAKE:$(firstword $(MAKE))=$$(basename $(firstword $(MAKE)))) [targets]"
 #	print any manual instructions
 	@$(ECHO)
-	@for Makefile in $(MAKEFILE_LIST); do \
-		$(CAT) $${Makefile} | \
-		$(SED) "s|^##[[:space:]]\{1,\}\(.\{1,\}\)\$$|$(RANDOM_MARKER)  \1|g" | \
-		$(SED) "s|^##\$$|$(RANDOM_MARKER)|g"; \
-	done | \
+	@$(CAT) $(MAKEFILE_LIST) | \
+		$(SED) -e "s|^##[[:space:]]\{1,\}\(.\{1,\}\)\$$|$(RANDOM_MARKER)  \1|g" -e "s|^##\$$|$(RANDOM_MARKER)|g" | \
 		{ $(GREP) "^$(RANDOM_MARKER)" || true; } | \
 		$(SED) "s|^$(RANDOM_MARKER)||g" | \
 		$(COLUMN) -t -s "##"
@@ -66,11 +61,8 @@ help/all: ## Show this help message, including all targets and source Makefiles.
 	@$(ECHO) "usage: $(MAKE:$(firstword $(MAKE))=$$(basename $(firstword $(MAKE)))) [targets]"
 #	print any manual instructions
 	@$(ECHO)
-	@for Makefile in $(MAKEFILE_LIST); do \
-		$(CAT) $${Makefile} | \
-		$(SED) "s|^##[[:space:]]\{1,\}\(.\{1,\}\)\$$|$(RANDOM_MARKER)  \1|g" | \
-		$(SED) "s|^##\$$|$(RANDOM_MARKER)|g"; \
-	done | \
+	@$(CAT) $(MAKEFILE_LIST) | \
+		$(SED) -e "s|^##[[:space:]]\{1,\}\(.\{1,\}\)\$$|$(RANDOM_MARKER)  \1|g" -e "s|^##\$$|$(RANDOM_MARKER)|g" | \
 		{ $(GREP) "^$(RANDOM_MARKER)" || true; } | \
 		$(SED) "s|^$(RANDOM_MARKER)||g" | \
 		$(COLUMN) -t -s "##"
