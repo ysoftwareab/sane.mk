@@ -1,0 +1,14 @@
+extra/deps.corepack.inc.mk
+  h_aad1b8d8fc64af 2-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "eeeffad93eb8a0d6cdf272b43174211562e4d53f",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
