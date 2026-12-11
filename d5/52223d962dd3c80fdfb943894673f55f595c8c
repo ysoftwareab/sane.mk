@@ -1,0 +1,16 @@
+misc.git.inc.mk
+  h_aad1b8d8fc64af 43
+tpl.full/misc.docker.inc.mk
+  h_aad1b8d8fc64af 38,43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d552223d962dd3c80fdfb943894673f55f595c8c",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
