@@ -173,6 +173,7 @@ PKG_NAME =
 PKG_VSN =
 PKG_PACKAGE_MANAGER =
 endif
+$(call make-lazy-once,PKG_PACKAGE_MANAGER)
 
 # ------------------------------------------------------------------------------
 

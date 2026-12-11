@@ -5,6 +5,7 @@ GIT_DIR_REL = $(shell $(GIT) rev-parse --path-format=relative --git-dir 2>/dev/n
 
 GIT_COMMON_DIR = $(shell $(GIT) rev-parse --path-format=absolute --git-common-dir 2>/dev/null)
 GIT_COMMON_DIR_REL = $(shell $(GIT) rev-parse --path-format=relative --git-common-dir 2>/dev/null)
+$(foreach VAR,GIT_COMMON_DIR GIT_COMMON_DIR_REL,$(call make-lazy-once,$(VAR)))
 
 GIT_BRANCH = $(shell $(GIT) rev-parse --abbrev-ref HEAD 2>/dev/null)
 GIT_BRANCH_SHORT = $(notdir $(GIT_BRANCH))
@@ -59,6 +60,7 @@ GIT_REPO_HAS_CONFLICTS = $(shell $(GIT) status --porcelain | $(GREP) -q -e "^\(D
 
 GIT_CHECK_IGNORE = $(shell $(GIT) check-ignore $(MAKE_PATH) >/dev/null 2>&1 && $(ECHO) true || $(ECHO) false)
 GIT_INSIDE_WORK_TREE = $(shell $(GIT) rev-parse --is-inside-work-tree >/dev/null 2>&1 && $(ECHO) true || $(ECHO) false)
+$(foreach VAR,GIT_CHECK_IGNORE GIT_INSIDE_WORK_TREE,$(call make-lazy-once,$(VAR)))
 GIT_TRACKED := false
 ifeq (truefalse,$(GIT_INSIDE_WORK_TREE)$(GIT_CHECK_IGNORE))
 GIT_TRACKED := true

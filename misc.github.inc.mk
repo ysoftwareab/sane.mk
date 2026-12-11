@@ -6,6 +6,7 @@ GITHUB_USERNAME = $(shell \
 	$(GH) auth status 2>&1 | $(GREP) -o "Logged in to $(GH_HOST) \(as\|account\) [^ ]\+" | $(GREP) -o "[^ ]\+$$")
 endif
 export GH_HOST ?= $(shell basename "$(GITHUB_SERVER_URL)")
+$(call make-lazy-once,GH_HOST)
 
 # ------------------------------------------------------------------------------
 

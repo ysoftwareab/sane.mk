@@ -7,6 +7,7 @@ endif
 # Only in CI: elsewhere glab keeps using its own default host.
 ifneq (,$(GITLAB_CI))
 export GITLAB_HOST ?= $(shell basename "$(CI_SERVER_URL)")
+$(call make-lazy-once,GITLAB_HOST)
 endif
 
 # ------------------------------------------------------------------------------
