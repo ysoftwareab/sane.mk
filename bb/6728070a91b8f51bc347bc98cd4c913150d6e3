@@ -1,0 +1,16 @@
+misc.github.inc.mk
+  h_aad1b8d8fc64af 10
+misc.gitlab.inc.mk
+  h_aad1b8d8fc64af 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bb6728070a91b8f51bc347bc98cd4c913150d6e3",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
