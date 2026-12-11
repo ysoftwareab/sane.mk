@@ -1,0 +1,22 @@
+README.md
+  h_aad1b8d8fc64af 137
+dist/sane.extra.mk
+  h_aad1b8d8fc64af 1920-1950,2953-2955
+dist/sane.full.mk
+  h_aad1b8d8fc64af 1932-1962,2965-2967
+template/sane.extra.mk
+  h_aad1b8d8fc64af 33-34,87-89
+tpl.extra/build.go.inc.mk
+  h_aad1b8d8fc64af 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "837f44026a9ee5df990bcf83c49524ec0a73e76a",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
