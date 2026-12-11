@@ -186,20 +186,31 @@ $(foreach VAR,WATCH,$(call make-lazy,$(VAR))) # editorconfig-checker-disable-lin
 
 # ------------------------------------------------------------------------------
 
-SANE_CHECK += check/gnu
+SANE_CHECK += check/gnu-compat
 
-.PHONY: check/gnu
-check/gnu: # Check GNU sed, awk and grep are in use; warn on old make and bash.
+.PHONY: check/gnu-compat
+check/gnu-compat: # Check sed, grep and awk behave as sane.mk expects; warn on old make and bash.
 	@FAIL=0; \
-	for TOOL in $(AWK) $(GREP) $(SED); do \
-		$${TOOL} --version 2>&1 | $(GREP) -qE '^GNU |\(GNU ' || { \
-			$(ECHO_ERR) "$${TOOL} is not GNU, see 'make system'" >&2; \
-			exit 1; \
-		}; \
-	done; \
+	FILE="$$($(MKTEMP))"; \
+	fail() { $(ECHO_ERR) "$${1}, see 'make system'" >&2; FAIL=1; }; \
+	[[ "$$(echo aab | $(SED) 's/a\+x\?b/X/' 2>/dev/null)" == "X" ]] \
+		|| fail "$(SED) does not support \+ and \? in basic regexes"; \
+	[[ "$$(echo x | $(SED) 's/x/echo hi/e' 2>/dev/null)" == "hi" ]] \
+		|| fail "$(SED) does not support the s///e flag"; \
+	echo a > "$${FILE}"; \
+	$(SED) -i 's/a/b/' "$${FILE}" 2>/dev/null || true; \
+	[[ "$$($(CAT) "$${FILE}")" == "b" ]] \
+		|| fail "$(SED) -i requires a backup suffix"; \
+	$(RM) "$${FILE}" >/dev/null; \
+	[[ "$$(echo abc | $(GREP) --only-matching b 2>/dev/null)" == "b" ]] \
+		|| fail "$(GREP) does not support --only-matching"; \
+	[[ "$$(printf 'a\tb\n' | $(AWK) -F '\t' '{print $$2}' 2>/dev/null)" == "b" ]] \
+		&& [[ "$$($(AWK) 'BEGIN { print index("abc", "c") }' 2>/dev/null)" == "3" ]] \
+		|| fail "$(AWK) cannot run a basic POSIX awk program"; \
 	case "$(MAKE_VERSION)" in \
 		3.*) $(ECHO_WARN) "make $(MAKE_VERSION) is older than 4, see 'make system'" >&2 ;; \
 	esac; \
 	$(BASH) -c '[[ $${BASH_VERSINFO[0]} -ge 4 ]]' || { \
 		$(ECHO_WARN) "bash ($(BASH)) is older than 4, see 'make system'" >&2; \
-	}
+	}; \
+	[[ $${FAIL} -eq 0 ]] || exit 1
