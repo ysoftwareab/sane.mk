@@ -1,0 +1,14 @@
+template/sane.extra.mk
+  h_aad1b8d8fc64af 16,19-22,24,47,50-52,55,60,105,144,224
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ed5296fed94f49603d01108a96ddfb48790f1b2c",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
