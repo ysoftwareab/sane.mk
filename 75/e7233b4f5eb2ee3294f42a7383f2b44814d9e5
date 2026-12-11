@@ -1,0 +1,16 @@
+config/dot.aqua.yaml
+  h_aad1b8d8fc64af 1-11
+template/sane.extra.mk
+  h_aad1b8d8fc64af 178-181
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "75e7233b4f5eb2ee3294f42a7383f2b44814d9e5",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
