@@ -1,0 +1,18 @@
+bin/ai-slop-detector/python
+  h_aad1b8d8fc64af 1-23
+bin/sqlfluff/python
+  h_aad1b8d8fc64af 1-22
+bin/ty/ty
+  h_aad1b8d8fc64af 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "58da893ab1ba5486c48cfe6131a9258e95950b4b",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
