@@ -1,0 +1,20 @@
+AGENTS.md
+  h_aad1b8d8fc64af 10-11
+SKILL.md
+  h_aad1b8d8fc64af 49
+target.help.inc.mk
+  h_aad1b8d8fc64af 11-14,45
+test/help.bats
+  h_aad1b8d8fc64af 15-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d1194d72b90d86bd73f7d2243ee0449948370ec2",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
