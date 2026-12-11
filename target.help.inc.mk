@@ -8,6 +8,10 @@
 #   help/docker: ## Show the docker targets.
 HELP_GROUPS ?=
 
+# Hidden targets, e.g. version in HELP_HIDE += version: `make help` skips them,
+# `make help/all` still lists them. Works for targets without a group.
+HELP_HIDE ?=
+
 # Lines like "  target##text" for every `target: ## text`. Needs RANDOM_MARKER.
 HELP_TARGETS = \
 	$(CAT) $(MAKEFILE_LIST) | \
@@ -38,7 +42,7 @@ help/main:
 	@$(ECHO)
 	@$(ECHO) "Main targets:"
 	@$(HELP_TARGETS) | \
-		$(GREP) -v -e "^$$" $(foreach GROUP,$(HELP_GROUPS),-e "^  $(GROUP)/") | \
+		$(GREP) -v -e "^$$" $(foreach GROUP,$(HELP_GROUPS),-e "^  $(GROUP)/") $(foreach TARGET,$(HELP_HIDE),-e "^  $(TARGET)##") | \
 		$(COLUMN) -t -s "##"
 	@$(ECHO)
 

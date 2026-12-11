@@ -7,6 +7,8 @@
   `#` starts a comment in a variable assignment, use `$(hash)` there.
 *   **Help groups**: a module with many `x/` targets adds `HELP_GROUPS += x` and a
   `help/x` target (see `target.help.inc.mk`), so `make help` lists only `help/x`.
+*   **Hidden targets**: `HELP_HIDE += name` drops a single target (no group needed)
+  from `make help`; `make help/all` still lists it.
 *   **Target names use `/` separators**: e.g. `deps/files`, `prehook/deps`, `posthook/all`.
 *   **Lazy-evaluation macros**: expensive `$(shell …)` variables are deferred
   with `$(call make-lazy,VAR)` or `$(call make-lazy-once,VAR)`
