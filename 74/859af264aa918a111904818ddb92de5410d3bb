@@ -1,0 +1,25 @@
+gitconfig/dot.gitattributes_global
+  s_44763cba727dd8::t_0ef65c998e5d34 10-15
+.gitattributes
+  s_44763cba727dd8::t_c9c7b44a9f5156 4-7
+config/dot.gitattributes
+  s_44763cba727dd8::t_81175d02016123 4-7
+gitconfig/dot.gitattributes_global.base
+  s_44763cba727dd8::t_81b3b00a68b88d 6-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "74859af264aa918a111904818ddb92de5410d3bb",
+  "prompts": {},
+  "sessions": {
+    "s_44763cba727dd8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1fcff603-19e2-4d32-943d-c5bfdd82a288",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
