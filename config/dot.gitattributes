@@ -1,3 +1,7 @@
 # linguist (GitHub) ============================================================
 /docs/** linguist-documentation
 /dist/** linguist-generated
+*.lock linguist-vendored
+package-lock.json linguist-vendored
+pnpm-lock.yaml linguist-vendored
+.terraform.lock.hcl linguist-vendored

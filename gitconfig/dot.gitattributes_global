@@ -7,6 +7,12 @@
 * text=auto eol=lf
 /dist/** export-ignore
 
+# lock files ===================================================================
+*.lock linguist-vendored
+package-lock.json linguist-vendored
+pnpm-lock.yaml linguist-vendored
+.terraform.lock.hcl linguist-vendored
+
 # ipynb ========================================================================
 *.ipynb filter=nbstripout diff=ipynb
 
