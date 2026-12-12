@@ -13,6 +13,9 @@ PATH_MISE += $(if $(filter-out MISE_NOT_FOUND,$(MISE)),$(shell $(MISE) bin-paths
 endif
 $(call make-lazy-once,PATH_MISE)
 
+DEFAULT_FILES_FILTER_OUT += \
+	$(shell $(GIT_LS) | $(GREP) -e "mise.lock$$") \
+
 # ------------------------------------------------------------------------------
 
 .PHONY: debug/mise
