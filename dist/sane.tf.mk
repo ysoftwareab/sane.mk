@@ -3,7 +3,7 @@
 # https://github.com/ysoftwareab/sane.mk
 #
 # Licensed under the MIT License. See LICENSE.
-# version: 0.1.3
+# version: 0.1.4
 
 ifndef SANE_MK_ROOT
 SANE_MK_ROOT := $(shell dirname $(shell dirname $(abspath $(lastword $(MAKEFILE_LIST)))))

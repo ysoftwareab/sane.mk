@@ -3,16 +3,13 @@
 # https://github.com/ysoftwareab/sane.mk
 #
 # Licensed under the MIT License. See LICENSE.
-# version: 0.1.3
+# version: 0.1.4
 
 ifndef SANE_MK_INCLUDED
 
 ifndef SANE_MK_ROOT
 SANE_MK_ROOT := $(shell dirname $(shell dirname $(abspath $(lastword $(MAKEFILE_LIST)))))
 endif
-
-# BEGIN # includes
-
 SANE_MK_TPL ?= std
 
 
@@ -894,6 +891,21 @@ export PATH := $(call path-prepend,$(PATH_BREW))
 export PATH := $(call path-prepend,$(PATH_AQUA))
 export PATH := $(call path-prepend,$(PATH_MISE))
 export PATH := $(call path-prepend,$(PATH_LOCAL))
+
+# Untrusted mise config: tool paths come out empty, so warn once.
+MISE_TRUST_CHECKED ?=
+ifdef MISE
+ifneq (MISE_NOT_FOUND,$(MISE))
+ifneq (,$(MISE_ENABLED))
+ifeq (,$(MISE_TRUST_CHECKED))
+export MISE_TRUST_CHECKED := 1 # make parses this file again in sub-makes
+ifeq (,$(shell $(MISE) trust --show 2>/dev/null | grep ': trusted$$'))
+$(warning mise config is not trusted: run `mise trust` once in this clone)
+endif
+endif
+endif
+endif
+endif
 # END # misc.path.inc.mk
 endif
 
@@ -926,6 +938,10 @@ guard-env-has-%: # Guard on environment executable.
 #   help/docker: ## Show the docker targets.
 HELP_GROUPS ?=
 
+# Hidden targets, e.g. version in HELP_HIDE += version: `make help` skips them,
+# `make help/all` still lists them. Works for targets without a group.
+HELP_HIDE ?=
+
 # Lines like "  target##text" for every `target: ## text`. Needs RANDOM_MARKER.
 HELP_TARGETS = \
 	$(CAT) $(MAKEFILE_LIST) | \
@@ -956,7 +972,7 @@ help/main:
 	@$(ECHO)
 	@$(ECHO) "Main targets:"
 	@$(HELP_TARGETS) | \
-		$(GREP) -v -e "^$$" $(foreach GROUP,$(HELP_GROUPS),-e "^  $(GROUP)/") | \
+		$(GREP) -v -e "^$$" $(foreach GROUP,$(HELP_GROUPS),-e "^  $(GROUP)/") $(foreach TARGET,$(HELP_HIDE),-e "^  $(TARGET)##") | \
 		$(COLUMN) -t -s "##"
 	@$(ECHO)
 
@@ -987,7 +1003,7 @@ help/all: ## Show this help message, including all targets and source Makefiles.
 #	print all targets
 	@$(ECHO)
 	@$(ECHO) "Available targets:"
-	@for Makefile in $(MAKEFILE_LIST); do \
+	@for Makefile in $(filter-out %Makefile.lazy,$(MAKEFILE_LIST)); do \
 		$(CAT) $${Makefile} | \
 		$(SED) "s|^\([^#.\$$\t][^=]\{1,\}\):[^#]\{0,\}\$$|$(RANDOM_MARKER)  \1##$${Makefile#$(MAKE_PATH)/}##|g" | \
 		$(SED) "s|^\([^#.\$$\t][^=]\{1,\}\):[^#]\{0,\}\([[:space:]]##[[:space:]]\{1,\}\(.\{1,\}\)\)\?\$$|$(RANDOM_MARKER)  \1##$${Makefile#$(MAKE_PATH)/}##\3|g"; \
@@ -998,13 +1014,23 @@ help/all: ## Show this help message, including all targets and source Makefiles.
 		$(COLUMN) -t -s "##"
 	@$(ECHO)
 
+.PHONY: help/vars
+help/vars: ## Show the variables defined in the Makefiles. Use printvars for values.
+	@for Makefile in $(filter-out %Makefile.lazy,$(MAKEFILE_LIST)); do \
+		$(CAT) $${Makefile} | \
+		$(SED) -n "s|^\([A-Za-z_][A-Za-z0-9_]*\)[[:space:]]*[?:+]*=.*\$$|\1##$${Makefile#$(MAKE_PATH)/}|p"; \
+	done | \
+		$(SORT) -u | \
+		$(COLUMN) -t -s "##"
+
 # editorconfig-checker-enable max-line-length
 # END # target.help.inc.mk
 
 # BEGIN # target.lazy.inc.mk
 Makefile.lazy:
 	@$(foreach V, $(sort $(.VARIABLES_LAZY)), \
-		$(ECHO) "$V:=$(subst ",\",$($V))" >> $@;)
+		$(if $(filter $(V)_NOT_FOUND,$($V)),, \
+			$(ECHO) "$V:=$(subst ",\",$($V))" >> $@;))
 # END # target.lazy.inc.mk
 
 # BEGIN # target.noop.inc.mk
@@ -1190,6 +1216,7 @@ posthook/%:
 .PHONY: system
 system: prehook/system
 system: ## Install system dependencies.
+	$(RM) Makefile.lazy
 	$(MAKE_DASH_F) $(SANE_SYSTEM)
 	$(MAKE_DASH_F) check/gnu-compat
 	$(MAKE_DASH_F) posthook/$@
@@ -1457,9 +1484,6 @@ endif
 endif
 # END # misc.lazy.inc.mk
 endif
-
-# END # includes
-
 SANE_MK_INCLUDED := 1
 
 endif

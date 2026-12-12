@@ -3,16 +3,13 @@
 # https://github.com/ysoftwareab/sane.mk
 #
 # Licensed under the MIT License. See LICENSE.
-# version: 0.1.3
+# version: 0.1.4
 
 ifndef SANE_MK_INCLUDED
 
 ifndef SANE_MK_ROOT
 SANE_MK_ROOT := $(shell dirname $(shell dirname $(abspath $(lastword $(MAKEFILE_LIST)))))
 endif
-
-# BEGIN # includes
-
 SANE_MK_TPL ?= extra
 
 
@@ -22,9 +19,6 @@ ifndef SANE_MK_INCLUDED
 ifndef SANE_MK_ROOT
 SANE_MK_ROOT := $(shell dirname $(shell dirname $(abspath $(lastword $(MAKEFILE_LIST)))))
 endif
-
-# BEGIN # includes
-
 SANE_MK_TPL ?= std
 
 
@@ -906,6 +900,10 @@ guard-env-has-%: # Guard on environment executable.
 #   help/docker: ## Show the docker targets.
 HELP_GROUPS ?=
 
+# Hidden targets, e.g. version in HELP_HIDE += version: `make help` skips them,
+# `make help/all` still lists them. Works for targets without a group.
+HELP_HIDE ?=
+
 # Lines like "  target##text" for every `target: ## text`. Needs RANDOM_MARKER.
 HELP_TARGETS = \
 	$(CAT) $(MAKEFILE_LIST) | \
@@ -936,7 +934,7 @@ help/main:
 	@$(ECHO)
 	@$(ECHO) "Main targets:"
 	@$(HELP_TARGETS) | \
-		$(GREP) -v -e "^$$" $(foreach GROUP,$(HELP_GROUPS),-e "^  $(GROUP)/") | \
+		$(GREP) -v -e "^$$" $(foreach GROUP,$(HELP_GROUPS),-e "^  $(GROUP)/") $(foreach TARGET,$(HELP_HIDE),-e "^  $(TARGET)##") | \
 		$(COLUMN) -t -s "##"
 	@$(ECHO)
 
@@ -967,7 +965,7 @@ help/all: ## Show this help message, including all targets and source Makefiles.
 #	print all targets
 	@$(ECHO)
 	@$(ECHO) "Available targets:"
-	@for Makefile in $(MAKEFILE_LIST); do \
+	@for Makefile in $(filter-out %Makefile.lazy,$(MAKEFILE_LIST)); do \
 		$(CAT) $${Makefile} | \
 		$(SED) "s|^\([^#.\$$\t][^=]\{1,\}\):[^#]\{0,\}\$$|$(RANDOM_MARKER)  \1##$${Makefile#$(MAKE_PATH)/}##|g" | \
 		$(SED) "s|^\([^#.\$$\t][^=]\{1,\}\):[^#]\{0,\}\([[:space:]]##[[:space:]]\{1,\}\(.\{1,\}\)\)\?\$$|$(RANDOM_MARKER)  \1##$${Makefile#$(MAKE_PATH)/}##\3|g"; \
@@ -978,13 +976,23 @@ help/all: ## Show this help message, including all targets and source Makefiles.
 		$(COLUMN) -t -s "##"
 	@$(ECHO)
 
+.PHONY: help/vars
+help/vars: ## Show the variables defined in the Makefiles. Use printvars for values.
+	@for Makefile in $(filter-out %Makefile.lazy,$(MAKEFILE_LIST)); do \
+		$(CAT) $${Makefile} | \
+		$(SED) -n "s|^\([A-Za-z_][A-Za-z0-9_]*\)[[:space:]]*[?:+]*=.*\$$|\1##$${Makefile#$(MAKE_PATH)/}|p"; \
+	done | \
+		$(SORT) -u | \
+		$(COLUMN) -t -s "##"
+
 # editorconfig-checker-enable max-line-length
 # END # target.help.inc.mk
 
 # BEGIN # target.lazy.inc.mk
 Makefile.lazy:
 	@$(foreach V, $(sort $(.VARIABLES_LAZY)), \
-		$(ECHO) "$V:=$(subst ",\",$($V))" >> $@;)
+		$(if $(filter $(V)_NOT_FOUND,$($V)),, \
+			$(ECHO) "$V:=$(subst ",\",$($V))" >> $@;))
 # END # target.lazy.inc.mk
 
 # BEGIN # target.noop.inc.mk
@@ -1170,6 +1178,7 @@ posthook/%:
 .PHONY: system
 system: prehook/system
 system: ## Install system dependencies.
+	$(RM) Makefile.lazy
 	$(MAKE_DASH_F) $(SANE_SYSTEM)
 	$(MAKE_DASH_F) check/gnu-compat
 	$(MAKE_DASH_F) posthook/$@
@@ -1422,9 +1431,6 @@ version: ## Publish bugfixes. Use 'make version/minor' for features, 'make versi
 # only the top-most template loads misc.lazy, after all other modules
 ifeq (std,$(SANE_MK_TPL))
 endif
-
-# END # includes
-
 SANE_MK_INCLUDED := 1
 
 endif
@@ -1688,6 +1694,8 @@ endif
 # BEGIN # tpl.extra/deps.corepack.inc.mk
 export NPM_CONFIG_UPDATE_NOTIFIER = false
 
+COREPACK_ENABLED = $(wildcard package.json)
+
 PATH_COREPACK ?=
 ifneq (,$(wildcard $(MAKE_PATH)/node_modules/.bin))
 PATH_COREPACK += $(MAKE_PATH)/node_modules/.bin
@@ -1752,7 +1760,7 @@ endif
 
 .PHONY: deps/corepack
 deps/corepack:
-ifneq (,$(wildcard package.json))
+ifneq (,$(COREPACK_ENABLED))
 	if [[ -e package-lock.json ]]; then \
 		$(MAKE_DASH_F) deps/corepack/npm; \
 	elif [[ "$(PKG_PACKAGE_MANAGER)" = npm* ]]; then \
@@ -1769,7 +1777,7 @@ endif
 
 .PHONY: deps/upgrade/corepack
 deps/upgrade/corepack:
-ifneq (,$(wildcard package.json))
+ifneq (,$(COREPACK_ENABLED))
 	$(COREPACK) up
 	if [[ -e package-lock.json ]]; then \
 		$(COREPACK) npm update; \
@@ -1784,16 +1792,20 @@ endif
 # BEGIN # tpl.extra/deps.git.inc.mk
 export NBSTRIPOUT_VSN ?= >=0.9.0,<0.10
 
+# Recursive, so a SANE_MK_ROOT set after this file still applies.
+GIT_ATTRIBUTES_GLOBAL_FILE ?= $(SANE_MK_ROOT)/gitconfig/dot.gitattributes_global
+GIT_IGNORE_GLOBAL_FILE ?= $(SANE_MK_ROOT)/gitconfig/dot.gitignore_global
+
 # ------------------------------------------------------------------------------
 
-$(GIT_COMMON_DIR)/info/attributes: $(SANE_MK_ROOT)/gitconfig/dot.gitattributes_global
+$(GIT_COMMON_DIR)/info/attributes:
 	$(MKDIR) $(dir $@)
-	$(LN) -s $< $@
+	$(LN) -s $(GIT_ATTRIBUTES_GLOBAL_FILE) $@
 
 
-$(GIT_COMMON_DIR)/info/exclude: $(SANE_MK_ROOT)/gitconfig/dot.gitignore_global
+$(GIT_COMMON_DIR)/info/exclude:
 	$(MKDIR) $(dir $@)
-	$(LN) -s $< $@
+	$(LN) -s $(GIT_IGNORE_GLOBAL_FILE) $@
 
 
 .PHONY: deps/git
@@ -1812,6 +1824,7 @@ deps/git:
 # Go: `go.mod` is the source of truth (module graph, `go` and `toolchain` lines).
 # Targets do nothing without a go.mod, like deps/uv without uv.lock.
 
+GO_ENABLED = $(wildcard go.mod)
 GO_PACKAGES ?= ./...
 
 # NOTE same defaults as `go env GOBIN GOPATH`, computed without spawning a shell
@@ -1819,7 +1832,7 @@ GO_BIN ?= $(or $(GOBIN),$(firstword $(subst :, ,$(or $(GOPATH),$(HOME)/go)))/bin
 
 # Where `go install` puts tools (applied by misc.path.inc.mk)
 PATH_GO ?=
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 PATH_GO += $(GO_BIN)
 endif
 
@@ -1839,14 +1852,14 @@ debug/go:
 
 .PHONY: deps/go
 deps/go:
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 	$(GO) mod download
 endif
 
 
 .PHONY: deps/upgrade/go
 deps/upgrade/go:
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 	$(GO) get -u $(GO_PACKAGES)
 	$(GO) mod tidy
 endif
@@ -1855,6 +1868,7 @@ endif
 # BEGIN # tpl.extra/deps.mise.inc.mk
 MISE ?= $(call which,MISE,mise)
 $(call make-lazy,MISE)
+MISE_ENABLED = $(wildcard mise.toml .mise.toml .tool-versions)
 
 # Bin dirs of the installed tools (applied by misc.path.inc.mk).
 # Runs the mise binary, so it must only be expanded at its own step in
@@ -1862,7 +1876,7 @@ $(call make-lazy,MISE)
 # `ifneq ... $(MISE)` here: that would look mise up before PATH is built.
 # Expanded once per make call, `mise bin-paths` is not free (~35ms).
 PATH_MISE ?=
-ifneq (,$(wildcard mise.toml .mise.toml .tool-versions))
+ifneq (,$(MISE_ENABLED))
 PATH_MISE += $(if $(filter-out MISE_NOT_FOUND,$(MISE)),$(shell $(MISE) bin-paths 2>/dev/null))
 endif
 $(call make-lazy-once,PATH_MISE)
@@ -1886,7 +1900,7 @@ deps/gitignore/mise:
 
 .PHONY: deps/mise
 deps/mise:
-ifneq (,$(wildcard mise.toml .mise.toml .tool-versions))
+ifneq (,$(MISE_ENABLED))
 	$(MISE) install
 else
 	:
@@ -1895,7 +1909,7 @@ endif
 
 .PHONY: deps/upgrade/mise
 deps/upgrade/mise:
-ifneq (,$(wildcard mise.toml .mise.toml .tool-versions))
+ifneq (,$(MISE_ENABLED))
 	$(MISE) upgrade
 else
 	:
@@ -1990,6 +2004,21 @@ export PATH := $(call path-prepend,$(PATH_BREW))
 export PATH := $(call path-prepend,$(PATH_AQUA))
 export PATH := $(call path-prepend,$(PATH_MISE))
 export PATH := $(call path-prepend,$(PATH_LOCAL))
+
+# Untrusted mise config: tool paths come out empty, so warn once.
+MISE_TRUST_CHECKED ?=
+ifdef MISE
+ifneq (MISE_NOT_FOUND,$(MISE))
+ifneq (,$(MISE_ENABLED))
+ifeq (,$(MISE_TRUST_CHECKED))
+export MISE_TRUST_CHECKED := 1 # make parses this file again in sub-makes
+ifeq (,$(shell $(MISE) trust --show 2>/dev/null | grep ': trusted$$'))
+$(warning mise config is not trusted: run `mise trust` once in this clone)
+endif
+endif
+endif
+endif
+endif
 # END # misc.path.inc.mk
 
 
@@ -2078,7 +2107,7 @@ debug/go/build:
 
 .PHONY: build/go
 build/go:
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 	$(MKDIR) $(GO_BUILD_OUT)
 	CGO_ENABLED=$(GO_BUILD_CGO) $(GO) build $(GO_BUILD_FLAGS) -o $(GO_BUILD_OUT) $(GO_BUILD_PACKAGES)
 endif
@@ -2204,14 +2233,14 @@ GO_GENERATE_PATHS ?= .
 
 .PHONY: check/go/vet
 check/go/vet:
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 	$(GO) vet $(GO_PACKAGES)
 endif
 
 
 .PHONY: check/go/tidy
 check/go/tidy:
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 	$(GO) mod tidy -diff
 endif
 
@@ -2220,7 +2249,7 @@ endif
 # GO_GENERATE_PATHS. It compares before and after, so a dirty tree is fine.
 .PHONY: check/go/generate
 check/go/generate:
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 	$(GIT) grep -q "^//go:generate" -- "*.go" || exit 0; \
 	STATE() { $(GIT) status --porcelain=v2 -- $(GO_GENERATE_PATHS); $(GIT) diff -- $(GO_GENERATE_PATHS); }; \
 	BEFORE="$$(STATE)"; \
@@ -2256,7 +2285,7 @@ debug/golangci-lint:
 # Formatters (gofmt, goimports) run here too, when `formatters:` is set in .golangci.yml.
 .PHONY: check/golangci-lint
 check/golangci-lint:
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 	$(GOLANGCI_LINT) run $(GOLANGCI_LINT_FLAGS) $(GO_PACKAGES)
 endif
 # END # tpl.extra/check.golangci-lint.inc.mk
@@ -2283,7 +2312,7 @@ debug/govulncheck:
 # Known vulnerabilities in the code this module calls.
 .PHONY: check/govulncheck
 check/govulncheck:
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 	$(GOVULNCHECK) $(GOVULNCHECK_FLAGS) $(GO_PACKAGES)
 endif
 # END # tpl.extra/check.govulncheck.inc.mk
@@ -2854,7 +2883,7 @@ debug/go/test:
 
 .PHONY: test/go
 test/go:
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 	$(GO) test $(GO_TEST_FLAGS) $(GO_PACKAGES)
 endif
 
@@ -2862,7 +2891,7 @@ endif
 # Not in the default `test`: fuzzing is time-boxed, not a pass/fail unit test.
 .PHONY: test/go/fuzz
 test/go/fuzz:
-ifneq (,$(wildcard go.mod))
+ifneq (,$(GO_ENABLED))
 	for TARGET in $(GO_FUZZ_TARGETS); do \
 		$(GO) test -run='^$$' -fuzz="^$${TARGET%%=*}$$" -fuzztime=$(GO_FUZZ_TIME) "$${TARGET#*=}"; \
 	done
@@ -3171,9 +3200,6 @@ endif
 endif
 # END # misc.lazy.inc.mk
 endif
-
-# END # includes
-
 SANE_MK_INCLUDED := 1
 
 endif

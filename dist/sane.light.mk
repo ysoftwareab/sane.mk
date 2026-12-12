@@ -3,7 +3,7 @@
 # https://github.com/ysoftwareab/sane.mk
 #
 # Licensed under the MIT License. See LICENSE.
-# version: 0.1.3
+# version: 0.1.4
 
 # sane.light.mk — a one-page subset of sane.mk, for projects that cannot
 # vendor the whole sane.mk as a git submodule or package dependency, and
