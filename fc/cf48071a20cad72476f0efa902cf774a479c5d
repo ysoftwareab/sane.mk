@@ -1,0 +1,26 @@
+dist/sane.extra.mk
+  h_aad1b8d8fc64af 6,903-906,937,968,979-987,994-995,1181,1697-1698,1763,1780,1795-1798,1801,1803,1806,1808,1827,1835,1855,1862,1871,1879,1903,1912,2007-2021,2110,2236,2243,2252,2288,2315,2886,2894
+dist/sane.full.mk
+  h_aad1b8d8fc64af 6,912-915,946,977,988-996,1003-1004,1190,1706-1707,1772,1789,1804-1807,1810,1812,1815,1817,1836,1844,1864,1871,1880,1888,1912,1921,2016-2030,2119,2245,2252,2261,2297,2324,2895,2903
+dist/sane.light.mk
+  h_aad1b8d8fc64af 6
+dist/sane.mk
+  h_aad1b8d8fc64af 6
+dist/sane.std.mk
+  h_aad1b8d8fc64af 6,894-908,941-944,975,1006,1017-1025,1032-1033,1219
+dist/sane.tf.mk
+  h_aad1b8d8fc64af 6
+package.json
+  h_aad1b8d8fc64af 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fccf48071a20cad72476f0efa902cf774a479c5d",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
