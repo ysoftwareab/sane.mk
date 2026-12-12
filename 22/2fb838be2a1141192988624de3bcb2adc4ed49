@@ -1,0 +1,14 @@
+tpl.extra/deps.mise.inc.mk
+  h_aad1b8d8fc64af 16-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "222fb838be2a1141192988624de3bcb2adc4ed49",
+  "prompts": {},
+  "humans": {
+    "h_aad1b8d8fc64af": {
+      "author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
