@@ -1,0 +1,21 @@
+exe.gnu.inc.mk
+  s_bcce6e7b6ca2ab::t_4fc8792886756b 201,203,207,210,213
+  s_bcce6e7b6ca2ab::t_dc8341056f12bd 219
+  s_bcce6e7b6ca2ab::t_9f5700cfa04a72 198-199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "19df5da8431c4087032d9dfecf5650f0bf2f4523",
+  "prompts": {},
+  "sessions": {
+    "s_bcce6e7b6ca2ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a0f38d4b-5768-49b0-a17c-6149ebb18639",
+        "model": "unknown"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
