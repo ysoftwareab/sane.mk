@@ -172,6 +172,11 @@ $(foreach VAR,EGREP FGREP GREP,$(call make-lazy,$(VAR))) # editorconfig-checker-
 SED = $(call which,SED,gsed sed)
 $(foreach VAR,SED,$(call make-lazy,$(VAR))) # editorconfig-checker-disable-line
 
+# In-place edit: GNU sed takes `-i`, BSD sed needs a suffix, so `-i ''`.
+SED_GNU = $(shell $(SED) --version 2>/dev/null | $(GREP) -q GNU && echo 1)
+$(call make-lazy-once,SED_GNU)
+SED_I = $(SED) -i $(if $(SED_GNU),,'')
+
 # gnu-tar
 TAR = $(call which,TAR,gtar tar)
 $(foreach VAR,TAR,$(call make-lazy,$(VAR))) # editorconfig-checker-disable-line
