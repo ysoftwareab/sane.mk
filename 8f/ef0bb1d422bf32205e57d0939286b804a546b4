@@ -1,0 +1,33 @@
+target.std.inc.mk
+  s_bcce6e7b6ca2ab::t_b11f0e949be2e7 73
+  s_bcce6e7b6ca2ab::t_e9cb34e3254d3a 94
+  s_bcce6e7b6ca2ab::t_cae2e9d2d2d5fe 101
+  s_bcce6e7b6ca2ab::t_931482f5d5eac4 115
+  s_bcce6e7b6ca2ab::t_6276e8f938547a 65
+  s_bcce6e7b6ca2ab::t_6c89b97b7122f8 136
+  s_bcce6e7b6ca2ab::t_9bb51ef2002776 144
+  s_bcce6e7b6ca2ab::t_b1ac5821f7781b 122
+  s_bcce6e7b6ca2ab::t_1650cc8da9199d 25-28
+  s_bcce6e7b6ca2ab::t_9bc8f51bbb897a 163
+  s_bcce6e7b6ca2ab::t_19ce9f18af188d 80
+  s_bcce6e7b6ca2ab::t_894a1f7a292f3a 87
+  s_bcce6e7b6ca2ab::t_8b48196808b80f 129
+  s_bcce6e7b6ca2ab::t_7b39fad739996c 151
+  s_bcce6e7b6ca2ab::t_df091a156d7683 108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8fef0bb1d422bf32205e57d0939286b804a546b4",
+  "prompts": {},
+  "sessions": {
+    "s_bcce6e7b6ca2ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a0f38d4b-5768-49b0-a17c-6149ebb18639",
+        "model": "unknown"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
