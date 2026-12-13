@@ -1,0 +1,29 @@
+tpl.extra/check.shellcheck.inc.mk
+  s_dc6650313813b8::t_cb993ad54fa9d8 12
+  s_dc6650313813b8::t_f84fb306fd02bd 13
+tpl.extra/check.markdownlint.inc.mk
+  s_dc6650313813b8::t_38ff36523a2cb1 16
+  s_dc6650313813b8::t_7527b6a8071488 15
+tpl.extra/check.yamllint.inc.mk
+  s_dc6650313813b8::t_77eddbdc4856a5 14
+  s_dc6650313813b8::t_4473504d8f4fb3 13
+tpl.extra/check.ruff.inc.mk
+  s_dc6650313813b8::t_69a8c69fe4205b 18
+  s_dc6650313813b8::t_6a11ee10b826e1 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2c268e24f79fce9fb1a72e50ff88c06a29f196f9",
+  "prompts": {},
+  "sessions": {
+    "s_dc6650313813b8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f96bd2c-e0fe-4ed8-bc43-63c54fd73fd3",
+        "model": "unknown"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
