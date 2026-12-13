@@ -26,6 +26,35 @@ SANE_DEPS ?= noop $(SANE_DEPS_DEFAULT)
 # e.g. SANE_CHECK_FILTER_OUT=check/yamllint make check
 sane-filter-out = $(filter-out $(value $(1)_FILTER_OUT),$($(1)))
 
+HELP_SANE_MEMBERS = $(filter-out noop \
+	system all deps deps/files deps/folders deps/gitignore deps/upgrade \
+	check build test dist ci clean debug, \
+	$(SANE_SYSTEM) $(SANE_ALL) $(SANE_DEPS) $(SANE_DEPS_FILES) \
+	$(SANE_DEPS_FOLDERS) $(SANE_DEPS_GITIGNORE) $(SANE_DEPS_UPGRADE) \
+	$(SANE_CHECK) $(SANE_BUILD) $(SANE_TEST) $(SANE_DIST) $(SANE_CI) \
+	$(SANE_CLEAN) $(SANE_DEBUG))
+
+define help-sane-group
+.PHONY: help/$(1)
+help/$(1):
+	$$(eval RANDOM_MARKER := $$(shell $$(HEXDUMP) -n 16 -e '4/4 "%08X" 1 "\n"' /dev/random))
+	@$$(ECHO)
+	@$$(ECHO) "$(1) targets:"
+	@{ $$(foreach TARGET,$$(filter-out noop,$$($(2))),$$(ECHO) "  $$(TARGET)##";) \
+		$$(HELP_TARGETS) | $$(GREP) -e "^  $(1)##" -e "^  $(1)/" || true; } | \
+		$$(SED) "s|^  ||" | $$(SORT) -s -u -t'#' -k1,1 | $$(COLUMN) -t -s "##"
+	@$$(ECHO)
+
+
+endef
+$(eval $(call help-sane-group,system,SANE_SYSTEM))
+$(eval $(call help-sane-group,deps,SANE_DEPS))
+$(eval $(call help-sane-group,check,SANE_CHECK))
+$(eval $(call help-sane-group,build,SANE_BUILD))
+$(eval $(call help-sane-group,test,SANE_TEST))
+$(eval $(call help-sane-group,dist,SANE_DIST))
+$(eval $(call help-sane-group,clean,SANE_CLEAN))
+
 # NOTE use *.generated.* to mark generated files
 GENERATED_FILES_FILTER_OUT = \
 	$(wildcard *.generated.*) \

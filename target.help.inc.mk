@@ -42,7 +42,7 @@ help/main:
 	@$(ECHO)
 	@$(ECHO) "Main targets:"
 	@$(HELP_TARGETS) | \
-		$(GREP) -v -e "^$$" $(foreach GROUP,$(HELP_GROUPS),-e "^  $(GROUP)/") $(foreach TARGET,$(HELP_HIDE),-e "^  $(TARGET)##") | \
+		$(GREP) -v -e "^$$" $(foreach GROUP,$(HELP_GROUPS),-e "^  $(GROUP)/") $(foreach TARGET,$(HELP_HIDE) $(HELP_SANE_MEMBERS),-e "^  $(TARGET)##") | \
 		$(COLUMN) -t -s "##"
 	@$(ECHO)
 
