@@ -1,5 +1,16 @@
 exe.gnu.inc.mk
   s_bcce6e7b6ca2ab::t_a6917038883e6c 175-179
+tpl.extra/check.yamllint.inc.mk
+  s_bcce6e7b6ca2ab::t_8772505bcf9e78 29-35
+  s_bcce6e7b6ca2ab::t_9cb36b2de70716 36
+tpl.extra/check.ruff.inc.mk
+  s_bcce6e7b6ca2ab::t_ae13d9463c2b07 24-26
+tpl.extra/check.markdownlint.inc.mk
+  s_bcce6e7b6ca2ab::t_1176b002640c36 31-37
+  s_bcce6e7b6ca2ab::t_a92ad3668ee440 38
+tpl.extra/check.shellcheck.inc.mk
+  s_bcce6e7b6ca2ab::t_249d0fc161af95 29-35
+  s_bcce6e7b6ca2ab::t_64531f5c203a72 36
 ---
 {
   "schema_version": "authorship/3.0.0",

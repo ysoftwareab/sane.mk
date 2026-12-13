@@ -1,6 +1,10 @@
 tpl.extra/deps.mise.inc.mk
   s_bcce6e7b6ca2ab::t_13c3542614fe77 2-6
   s_bcce6e7b6ca2ab::t_6d74c6b18ba77e 1
+tpl.extra/check.ruff.inc.mk
+  s_dc6650313813b8::t_4f9c2a17b8fea3 27-34
+tpl.extra/check.golangci-lint.inc.mk
+  s_dc6650313813b8::t_52f69231383a7e 8-15
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -13,6 +17,14 @@ tpl.extra/deps.mise.inc.mk
         "tool": "claude",
         "id": "a0f38d4b-5768-49b0-a17c-6149ebb18639",
         "model": "claude-haiku-5-5"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    },
+    "s_dc6650313813b8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f96bd2c-e0fe-4ed8-bc43-63c54fd73fd3",
+        "model": "unknown"
       },
       "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
     }
