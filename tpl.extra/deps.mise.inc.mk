@@ -1,3 +1,9 @@
+# No trust prompt, no interactive questions, tools must match the lock.
+# Set before any mise call below, so every mise run from make inherits them.
+export MISE_TRUSTED_CONFIG_PATHS := $(CURDIR)
+export MISE_YES := 1
+export MISE_LOCKED := 1
+
 MISE ?= $(call which,MISE,mise)
 $(call make-lazy,MISE)
 MISE_ENABLED = $(wildcard mise.toml .mise.toml .tool-versions)
