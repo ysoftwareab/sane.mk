@@ -1,0 +1,27 @@
+tpl.extra/check.yamllint.inc.mk
+  s_dc6650313813b8::t_b7080912dd9b83 15-22
+tpl.extra/check.ruff.inc.mk
+  s_dc6650313813b8::t_4f9c2a17b8fea3 20-27
+tpl.extra/check.shellcheck.inc.mk
+  s_dc6650313813b8::t_669dcb40b53824 14-21
+tpl.extra/check.golangci-lint.inc.mk
+  s_dc6650313813b8::t_52f69231383a7e 8-15
+tpl.extra/check.markdownlint.inc.mk
+  s_dc6650313813b8::t_bdc82fce8c5715 17-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "af27b88fa9ac9be70df53bfe0c3cc718344b47ae",
+  "prompts": {},
+  "sessions": {
+    "s_dc6650313813b8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f96bd2c-e0fe-4ed8-bc43-63c54fd73fd3",
+        "model": "unknown"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
