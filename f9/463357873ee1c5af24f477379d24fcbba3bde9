@@ -1,0 +1,19 @@
+exe.gnu.inc.mk
+  s_bcce6e7b6ca2ab::t_a6917038883e6c 175-179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d6190fc6605fb50db0578291bbb69786abbae076",
+  "prompts": {},
+  "sessions": {
+    "s_bcce6e7b6ca2ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a0f38d4b-5768-49b0-a17c-6149ebb18639",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}

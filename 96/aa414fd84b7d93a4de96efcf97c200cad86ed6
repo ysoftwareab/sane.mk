@@ -25,3 +25,41 @@ tpl.extra/check.markdownlint.inc.mk
     }
   }
 }
+
+tpl.extra/check.yamllint.inc.mk
+  s_bcce6e7b6ca2ab::t_8772505bcf9e78 29-36
+  s_bcce6e7b6ca2ab::t_9cb36b2de70716 37
+tpl.extra/check.ruff.inc.mk
+  s_bcce6e7b6ca2ab::t_69e77598771086 27
+  s_bcce6e7b6ca2ab::t_ae13d9463c2b07 24-26
+tpl.extra/check.markdownlint.inc.mk
+  s_bcce6e7b6ca2ab::t_1176b002640c36 31-38
+  s_bcce6e7b6ca2ab::t_a92ad3668ee440 39
+tpl.extra/check.shellcheck.inc.mk
+  s_bcce6e7b6ca2ab::t_249d0fc161af95 29-36
+  s_bcce6e7b6ca2ab::t_64531f5c203a72 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fb17ec320d54dc567d7c44804b3b0d56e39cd4df",
+  "prompts": {},
+  "sessions": {
+    "s_bcce6e7b6ca2ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a0f38d4b-5768-49b0-a17c-6149ebb18639",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
+
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ebbbc420af82c7e1f4579441b78a71383e3e9fb8",
+  "prompts": {}
+}
