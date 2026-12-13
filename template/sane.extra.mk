@@ -145,28 +145,6 @@ SANE_DEPS_FILES += \
 	.gitattributes \
 	.mailmap \
 
-ifneq (,$(wildcard go.mod))
-ifeq (,$(wildcard .golangci.yml .golangci.yaml .golangci.toml .golangci.json))
-SANE_DEPS_FILES += .golangci.yml
-endif
-endif
-
-ifeq (,$(wildcard .markdownlint.json .markdownlint.jsonc .markdownlint.yaml .markdownlint.yml .markdownlintrc))
-SANE_DEPS_FILES += .markdownlint.jsonc
-endif
-
-ifeq (,$(wildcard .ruff.toml ruff.toml))
-SANE_DEPS_FILES += .ruff.toml
-endif
-
-ifeq (,$(wildcard .shellcheckrc shellcheckrc))
-SANE_DEPS_FILES += .shellcheckrc
-endif
-
-ifeq (,$(wildcard .yamllint .yamllint.yaml .yamllint.yml))
-SANE_DEPS_FILES += .yamllint
-endif
-
 SANE_DEPS_FOLDERS += \
 	deps/folders/bin \
 	deps/folders/config \

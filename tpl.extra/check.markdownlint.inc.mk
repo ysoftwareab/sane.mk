@@ -28,6 +28,14 @@ MARKDOWNLINT_FILES_SHEBANG = \
 MARKDOWNLINT_FILES_FILTER_OUT += \
 	$(DEFAULT_FILES_FILTER_OUT) \
 
+ifeq ($(MAKE_PATH),$(GIT_ROOT))
+ifneq (,$(MARKDOWNLINT_ENABLED))
+ifeq (,$(wildcard .markdownlint.json .markdownlint.jsonc .markdownlint.yaml .markdownlint.yml .markdownlintrc))
+SANE_DEPS_FILES += .markdownlint.jsonc
+endif
+endif
+endif
+
 MARKDOWNLINT_WARN_HINT = \
 	$(ECHO_INFO) "markdownlint: warning-level violations do not fail this check."; \
 	$(ECHO_INDENT) "Fix easy warnings when you can; ignore complicated ones (no markdownlint-disable)."

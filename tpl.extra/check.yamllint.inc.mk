@@ -26,6 +26,14 @@ YAMLLINT_FILES_SHEBANG = \
 YAMLLINT_FILES_FILTER_OUT += \
 	$(DEFAULT_FILES_FILTER_OUT) \
 
+ifeq ($(MAKE_PATH),$(GIT_ROOT))
+ifneq (,$(YAMLLINT_ENABLED))
+ifeq (,$(wildcard .yamllint .yamllint.yaml .yamllint.yml))
+SANE_DEPS_FILES += .yamllint
+endif
+endif
+endif
+
 # ------------------------------------------------------------------------------
 
 .PHONY: debug/yamllint

@@ -5,6 +5,14 @@ $(call make-lazy-once,GOLANGCI_LINT)
 
 GOLANGCI_LINT_FLAGS += \
 
+ifeq ($(MAKE_PATH),$(GIT_ROOT))
+ifneq (,$(GO_ENABLED))
+ifeq (,$(wildcard .golangci.yml .golangci.yaml .golangci.toml .golangci.json))
+SANE_DEPS_FILES += .golangci.yml
+endif
+endif
+endif
+
 # ------------------------------------------------------------------------------
 
 .PHONY: debug/golangci-lint

@@ -24,6 +24,14 @@ RUFF_FILES_SHEBANG = $(PYTHON_FILES_SHEBANG)
 RUFF_FILES_FILTER_OUT += \
 	$(DEFAULT_FILES_FILTER_OUT) \
 
+ifeq ($(MAKE_PATH),$(GIT_ROOT))
+ifneq (,$(RUFF_ENABLED))
+ifeq (,$(wildcard .ruff.toml ruff.toml))
+SANE_DEPS_FILES += .ruff.toml
+endif
+endif
+endif
+
 # ------------------------------------------------------------------------------
 
 .PHONY: debug/ruff

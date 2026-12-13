@@ -26,6 +26,14 @@ SHELLCHECK_FILES_SHEBANG = \
 SHELLCHECK_FILES_FILTER_OUT += \
 	$(DEFAULT_FILES_FILTER_OUT) \
 
+ifeq ($(MAKE_PATH),$(GIT_ROOT))
+ifneq (,$(SHELLCHECK_ENABLED))
+ifeq (,$(wildcard .shellcheckrc shellcheckrc))
+SANE_DEPS_FILES += .shellcheckrc
+endif
+endif
+endif
+
 # ------------------------------------------------------------------------------
 
 .PHONY: debug/shellcheck
