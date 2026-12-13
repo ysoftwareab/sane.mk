@@ -1,0 +1,20 @@
+tpl.extra/deps.mise.inc.mk
+  s_bcce6e7b6ca2ab::t_13c3542614fe77 2-6
+  s_bcce6e7b6ca2ab::t_6d74c6b18ba77e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1e59a562636de1dc79449ba25c4ad613b2c09703",
+  "prompts": {},
+  "sessions": {
+    "s_bcce6e7b6ca2ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a0f38d4b-5768-49b0-a17c-6149ebb18639",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
