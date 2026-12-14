@@ -31,6 +31,9 @@ GIT_LS = $(GIT) ls-files
 GIT_LS_NEW = $(GIT_LS) --others --directory --no-empty-directory
 GIT_LS_SUB = $(CAT) .gitmodules | $(GREP) "path =" | $(SED) "s/.\{0,\}path = //"
 $(foreach VAR,GIT GIT_LS GIT_LS_NEW GIT_LS_SUB,$(call make-lazy,$(VAR)))
+# tracked files minus symlinks, one git call per make run (mode 120000 is a symlink)
+GIT_LS_ONCE = $(shell $(GIT) ls-files -s | $(AWK) '$$1 != 120000 { sub(/^[^\t]*\t/, ""); print }')
+$(call make-lazy-once,GIT_LS_ONCE)
 
 # golang
 export GOTELEMETRY ?= off

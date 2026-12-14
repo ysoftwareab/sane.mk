@@ -1,7 +1,6 @@
-PYTHON_FILES_SHEBANG_PATH = .
-PYTHON_FILES_EXT = $(shell $(GIT_LS) | $(GREP) -e "\.py$$" | $(NOSYM))
+PYTHON_FILES_EXT = $(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "\.py$$")
 PYTHON_FILES_SHEBANG = \
-	$(shell $(GIT_LS) $(PYTHON_FILES_SHEBANG_PATH) | \
+	$(shell printf '%s\n' $(GIT_LS_ONCE) | \
 		while read -r FILE; do \
 		[[ ! -L "$${FILE}" ]] || continue; \
 		[[ -f "$${FILE}" ]] || continue; \

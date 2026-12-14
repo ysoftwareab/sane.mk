@@ -7,14 +7,13 @@ SHELLCHECK_FILES += \
 	$(SHELLCHECK_FILES_EXT) \
 	$(SHELLCHECK_FILES_SHEBANG) \
 
-SHELLCHECK_FILES_EXT = $(shell $(GIT_LS) | $(GREP) -e "\.sh$$" | $(NOSYM))
+SHELLCHECK_FILES_EXT = $(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "\.sh$$")
 
 SHELLCHECK_ENABLED = $(filter-out $(SHELLCHECK_FILES_FILTER_OUT), $(SHELLCHECK_FILES))
 
-SHELLCHECK_FILES_SHEBANG_PATH = .
 
 SHELLCHECK_FILES_SHEBANG = \
-	$(shell $(GIT_LS) $(SHELLCHECK_FILES_SHEBANG_PATH) | \
+	$(shell printf '%s\n' $(GIT_LS_ONCE) | \
 		while read -r FILE; do \
 		[[ ! -L "$${FILE}" ]] || continue; \
 		[[ -f "$${FILE}" ]] || continue; \

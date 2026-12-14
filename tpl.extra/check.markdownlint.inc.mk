@@ -10,14 +10,13 @@ MARKDOWNLINT_FILES += \
 	$(MARKDOWNLINT_FILES_EXT) \
 	$(MARKDOWNLINT_FILES_SHEBANG) \
 
-MARKDOWNLINT_FILES_EXT = $(shell $(GIT_LS) | $(GREP) -e "\.md$$" | $(NOSYM))
+MARKDOWNLINT_FILES_EXT = $(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "\.md$$")
 
 MARKDOWNLINT_ENABLED = $(filter-out $(MARKDOWNLINT_FILES_FILTER_OUT), $(MARKDOWNLINT_FILES))
 
-MARKDOWNLINT_FILES_SHEBANG_PATH = .
 
 MARKDOWNLINT_FILES_SHEBANG = \
-	$(shell $(GIT_LS) $(MARKDOWNLINT_FILES_SHEBANG_PATH) | \
+	$(shell printf '%s\n' $(GIT_LS_ONCE) | \
 		while read -r FILE; do \
 		[[ ! -L "$${FILE}" ]] || continue; \
 		[[ -f "$${FILE}" ]] || continue; \

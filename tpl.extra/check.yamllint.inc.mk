@@ -8,14 +8,13 @@ YAMLLINT_FILES += \
 	$(YAMLLINT_FILES_EXT) \
 	$(YAMLLINT_FILES_SHEBANG) \
 
-YAMLLINT_FILES_EXT = $(shell $(GIT_LS) | $(GREP) -e "\.\(yaml\|yml\)$$" | $(NOSYM))
+YAMLLINT_FILES_EXT = $(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "\.\(yaml\|yml\)$$")
 
 YAMLLINT_ENABLED = $(filter-out $(YAMLLINT_FILES_FILTER_OUT), $(YAMLLINT_FILES))
 
-YAMLLINT_FILES_SHEBANG_PATH = .
 
 YAMLLINT_FILES_SHEBANG = \
-	$(shell $(GIT_LS) $(YAMLLINT_FILES_SHEBANG_PATH) | \
+	$(shell printf '%s\n' $(GIT_LS_ONCE) | \
 		while read -r FILE; do \
 		[[ ! -L "$${FILE}" ]] || continue; \
 		[[ -f "$${FILE}" ]] || continue; \

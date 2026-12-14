@@ -7,7 +7,7 @@ PYTEST_FLAGS += \
 PYTEST_FILES += \
 	$(PYTEST_FILES_EXT) \
 
-PYTEST_FILES_EXT = $(shell $(GIT_LS) | $(GREP) -e "test_.*\.py$$" -e "_test\.py$$" | $(NOSYM))
+PYTEST_FILES_EXT = $(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "test_.*\.py$$" -e "_test\.py$$")
 
 PYTEST_FILES_FILTER_OUT += \
 	$(DEFAULT_FILES_FILTER_OUT) \

@@ -8,7 +8,7 @@ SCC_FLAGS += \
 SCC_FILES += \
 	$(SCC_FILES_EXT) \
 
-SCC_FILES_EXT = $(shell $(GIT_LS) | $(NOSYM))
+SCC_FILES_EXT = $(shell printf '%s\n' $(GIT_LS_ONCE))
 
 SCC_FILES_FILTER_OUT += \
 	$(DEFAULT_FILES_FILTER_OUT) \

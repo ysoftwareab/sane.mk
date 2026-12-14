@@ -8,12 +8,11 @@ AI_SLOP_DETECTOR_FILES += \
 	$(AI_SLOP_DETECTOR_FILES_EXT) \
 	$(AI_SLOP_DETECTOR_FILES_SHEBANG) \
 
-AI_SLOP_DETECTOR_FILES_EXT = $(shell $(GIT_LS) | $(GREP) -e "\.jsx?$$" -e "\.py$$" -e "\.tsx?$$" | $(NOSYM))
+AI_SLOP_DETECTOR_FILES_EXT = $(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "\.jsx?$$" -e "\.py$$" -e "\.tsx?$$")
 
-AI_SLOP_DETECTOR_FILES_SHEBANG_PATH = .
 
 AI_SLOP_DETECTOR_FILES_SHEBANG = \
-	$(shell $(GIT_LS) $(AI_SLOP_DETECTOR_FILES_SHEBANG_PATH) | \
+	$(shell printf '%s\n' $(GIT_LS_ONCE) | \
 		while read -r FILE; do \
 		[[ ! -L "$${FILE}" ]] || continue; \
 		[[ -f "$${FILE}" ]] || continue; \
