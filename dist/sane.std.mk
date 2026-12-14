@@ -3,7 +3,7 @@
 # https://github.com/ysoftwareab/sane.mk
 #
 # Licensed under the MIT License. See LICENSE.
-# version: 0.1.4
+# version: 0.1.5
 
 ifndef SANE_MK_INCLUDED
 
@@ -430,6 +430,11 @@ $(foreach VAR,EGREP FGREP GREP,$(call make-lazy,$(VAR))) # editorconfig-checker-
 SED = $(call which,SED,gsed sed)
 $(foreach VAR,SED,$(call make-lazy,$(VAR))) # editorconfig-checker-disable-line
 
+# In-place edit: GNU sed takes `-i`, BSD sed needs a suffix, so `-i ''`.
+SED_GNU = $(shell $(SED) --version 2>/dev/null | $(GREP) -q GNU && echo 1)
+$(call make-lazy-once,SED_GNU)
+SED_I = $(SED) -i $(if $(SED_GNU),,'')
+
 # gnu-tar
 TAR = $(call which,TAR,gtar tar)
 $(foreach VAR,TAR,$(call make-lazy,$(VAR))) # editorconfig-checker-disable-line
@@ -448,30 +453,28 @@ SANE_CHECK += check/gnu-compat
 
 .PHONY: check/gnu-compat
 check/gnu-compat: # Check sed, grep and awk behave as sane.mk expects; warn on old make and bash.
-	@FAIL=0; \
-	FILE="$$($(MKTEMP))"; \
-	fail() { $(ECHO_ERR) "$${1}, see 'make system'" >&2; FAIL=1; }; \
+	@FILE="$$($(MKTEMP))"; \
+	warn() { $(ECHO_WARN) "$${1}, see 'make system'" >&2; }; \
 	[[ "$$(echo aab | $(SED) 's/a\+x\?b/X/' 2>/dev/null)" == "X" ]] \
-		|| fail "$(SED) does not support \+ and \? in basic regexes"; \
+		|| warn "$(SED) does not support \+ and \? in basic regexes"; \
 	[[ "$$(echo x | $(SED) 's/x/echo hi/e' 2>/dev/null)" == "hi" ]] \
-		|| fail "$(SED) does not support the s///e flag"; \
+		|| warn "$(SED) does not support the s///e flag"; \
 	echo a > "$${FILE}"; \
 	$(SED) -i 's/a/b/' "$${FILE}" 2>/dev/null || true; \
 	[[ "$$($(CAT) "$${FILE}")" == "b" ]] \
-		|| fail "$(SED) -i requires a backup suffix"; \
+		|| warn "$(SED) -i requires a backup suffix"; \
 	$(RM) "$${FILE}" >/dev/null; \
 	[[ "$$(echo abc | $(GREP) --only-matching b 2>/dev/null)" == "b" ]] \
-		|| fail "$(GREP) does not support --only-matching"; \
+		|| warn "$(GREP) does not support --only-matching"; \
 	[[ "$$(printf 'a\tb\n' | $(AWK) -F '\t' '{print $$2}' 2>/dev/null)" == "b" ]] \
 		&& [[ "$$($(AWK) 'BEGIN { print index("abc", "c") }' 2>/dev/null)" == "3" ]] \
-		|| fail "$(AWK) cannot run a basic POSIX awk program"; \
+		|| warn "$(AWK) cannot run a basic POSIX awk program"; \
 	case "$(MAKE_VERSION)" in \
 		3.*) $(ECHO_WARN) "make $(MAKE_VERSION) is older than 4, see 'make system'" >&2 ;; \
 	esac; \
 	$(BASH) -c '[[ $${BASH_VERSINFO[0]} -ge 4 ]]' || { \
 		$(ECHO_WARN) "bash ($(BASH)) is older than 4, see 'make system'" >&2; \
-	}; \
-	[[ $${FAIL} -eq 0 ]] || exit 1
+	}
 # END # exe.gnu.inc.mk
 
 # BEGIN # exe.misc.inc.mk
@@ -508,6 +511,9 @@ GIT_LS = $(GIT) ls-files
 GIT_LS_NEW = $(GIT_LS) --others --directory --no-empty-directory
 GIT_LS_SUB = $(CAT) .gitmodules | $(GREP) "path =" | $(SED) "s/.\{0,\}path = //"
 $(foreach VAR,GIT GIT_LS GIT_LS_NEW GIT_LS_SUB,$(call make-lazy,$(VAR)))
+# tracked files minus symlinks, one git call per make run (mode 120000 is a symlink)
+GIT_LS_ONCE = $(shell $(GIT) ls-files -s | $(AWK) '$$1 != 120000 { sub(/^[^\t]*\t/, ""); print }')
+$(call make-lazy-once,GIT_LS_ONCE)
 
 # golang
 export GOTELEMETRY ?= off
@@ -972,7 +978,7 @@ help/main:
 	@$(ECHO)
 	@$(ECHO) "Main targets:"
 	@$(HELP_TARGETS) | \
-		$(GREP) -v -e "^$$" $(foreach GROUP,$(HELP_GROUPS),-e "^  $(GROUP)/") $(foreach TARGET,$(HELP_HIDE),-e "^  $(TARGET)##") | \
+		$(GREP) -v -e "^$$" $(foreach GROUP,$(HELP_GROUPS),-e "^  $(GROUP)/") $(foreach TARGET,$(HELP_HIDE) $(HELP_SANE_MEMBERS),-e "^  $(TARGET)##") | \
 		$(COLUMN) -t -s "##"
 	@$(ECHO)
 
@@ -1181,6 +1187,39 @@ SANE_DEPS_DEFAULT += deps/gitignore
 endif
 SANE_DEPS ?= noop $(SANE_DEPS_DEFAULT)
 
+# NOTE SANE_<NAME>_FILTER_OUT drops targets from SANE_<NAME> when running it,
+# e.g. SANE_CHECK_FILTER_OUT=check/yamllint make check
+sane-filter-out = $(filter-out $(value $(1)_FILTER_OUT),$($(1)))
+
+HELP_SANE_MEMBERS = $(filter-out noop \
+	system all deps deps/files deps/folders deps/gitignore deps/upgrade \
+	check build test dist ci clean debug, \
+	$(SANE_SYSTEM) $(SANE_ALL) $(SANE_DEPS) $(SANE_DEPS_FILES) \
+	$(SANE_DEPS_FOLDERS) $(SANE_DEPS_GITIGNORE) $(SANE_DEPS_UPGRADE) \
+	$(SANE_CHECK) $(SANE_BUILD) $(SANE_TEST) $(SANE_DIST) $(SANE_CI) \
+	$(SANE_CLEAN) $(SANE_DEBUG))
+
+define help-sane-group
+.PHONY: help/$(1)
+help/$(1):
+	$$(eval RANDOM_MARKER := $$(shell $$(HEXDUMP) -n 16 -e '4/4 "%08X" 1 "\n"' /dev/random))
+	@$$(ECHO)
+	@$$(ECHO) "$(1) targets:"
+	@{ $$(foreach TARGET,$$(filter-out noop,$$($(2))),$$(ECHO) "  $$(TARGET)##";) \
+		$$(HELP_TARGETS) | $$(GREP) -e "^  $(1)##" -e "^  $(1)/" || true; } | \
+		$$(SED) "s|^  ||" | $$(SORT) -s -u -t'#' -k1,1 | $$(COLUMN) -t -s "##"
+	@$$(ECHO)
+
+
+endef
+$(eval $(call help-sane-group,system,SANE_SYSTEM))
+$(eval $(call help-sane-group,deps,SANE_DEPS))
+$(eval $(call help-sane-group,check,SANE_CHECK))
+$(eval $(call help-sane-group,build,SANE_BUILD))
+$(eval $(call help-sane-group,test,SANE_TEST))
+$(eval $(call help-sane-group,dist,SANE_DIST))
+$(eval $(call help-sane-group,clean,SANE_CLEAN))
+
 # NOTE use *.generated.* to mark generated files
 GENERATED_FILES_FILTER_OUT = \
 	$(wildcard *.generated.*) \
@@ -1217,7 +1256,7 @@ posthook/%:
 system: prehook/system
 system: ## Install system dependencies.
 	$(RM) Makefile.lazy
-	$(MAKE_DASH_F) $(SANE_SYSTEM)
+	$(MAKE_DASH_F) $(call sane-filter-out,SANE_SYSTEM)
 	$(MAKE_DASH_F) check/gnu-compat
 	$(MAKE_DASH_F) posthook/$@
 
@@ -1225,70 +1264,70 @@ system: ## Install system dependencies.
 .PHONY: all
 all: prehook/all
 all:
-	$(MAKE_DASH_F) $(SANE_ALL)
+	$(MAKE_DASH_F) $(call sane-filter-out,SANE_ALL)
 	$(MAKE_DASH_F) posthook/$@
 
 
 .PHONY: deps
 deps: prehook/deps
 deps: ## Install local dependencies.
-	$(MAKE_DASH_F) $(SANE_DEPS)
+	$(MAKE_DASH_F) $(call sane-filter-out,SANE_DEPS)
 	$(MAKE_DASH_F) posthook/$@
 
 
 .PHONY: deps/files
 deps/files: prehook/deps/files
 deps/files:
-	$(MAKE_DASH_F) $(SANE_DEPS_FILES)
+	$(MAKE_DASH_F) $(call sane-filter-out,SANE_DEPS_FILES)
 	$(MAKE_DASH_F) posthook/$@
 
 
 .PHONY: deps/folders
 deps/folders: prehook/deps/folders
 deps/folders:
-	$(MAKE_DASH_F) $(SANE_DEPS_FOLDERS)
+	$(MAKE_DASH_F) $(call sane-filter-out,SANE_DEPS_FOLDERS)
 	$(MAKE_DASH_F) posthook/$@
 
 
 .PHONY: deps/gitignore
 deps/gitignore: prehook/deps/gitignore
 deps/gitignore:
-	$(MAKE_DASH_F) $(SANE_DEPS_GITIGNORE)
+	$(MAKE_DASH_F) $(call sane-filter-out,SANE_DEPS_GITIGNORE)
 	$(MAKE_DASH_F) posthook/$@
 
 
 .PHONY: deps/upgrade
 deps/upgrade: prehook/deps/upgrade
 deps/upgrade: ## Upgrade local dependencies.
-	$(MAKE_DASH_F) $(SANE_DEPS_UPGRADE)
+	$(MAKE_DASH_F) $(call sane-filter-out,SANE_DEPS_UPGRADE)
 	$(MAKE_DASH_F) posthook/$@
 
 
 .PHONY: check
 check: prehook/check
 check: ## Check.
-	$(MAKE_DASH_F) $(SANE_CHECK)
+	$(MAKE_DASH_F) $(call sane-filter-out,SANE_CHECK)
 	$(MAKE_DASH_F) posthook/$@
 
 
 .PHONY: build
 build: prehook/build
 build: ## Build.
-	$(MAKE_DASH_F) $(SANE_BUILD)
+	$(MAKE_DASH_F) $(call sane-filter-out,SANE_BUILD)
 	$(MAKE_DASH_F) posthook/$@
 
 
 .PHONY: test
 test: prehook/test
 test: ## Test.
-	$(MAKE_DASH_F) $(SANE_TEST)
+	$(MAKE_DASH_F) $(call sane-filter-out,SANE_TEST)
 	$(MAKE_DASH_F) posthook/$@
 
 
 .PHONY: dist
 dist: prehook/dist
 dist: ## Build distribution files.
-	$(MAKE_DASH_F) $(SANE_DIST)
+	$(MAKE_DASH_F) $(call sane-filter-out,SANE_DIST)
 	$(MAKE_DASH_F) posthook/$@
 
 # ------------------------------------------------------------------------------
@@ -1296,14 +1335,14 @@ dist: ## Build distribution files.
 .PHONY: ci
 ci: prehook/ci
 ci: ## CI.
-	$(MAKE_DASH_F) $(SANE_CI)
+	$(MAKE_DASH_F) $(call sane-filter-out,SANE_CI)
 	$(MAKE_DASH_F) posthook/$@
 
 
 .PHONY: clean
 clean: prehook/clean
 clean: ## Clean.
-	$(MAKE_DASH_F) $(SANE_CLEAN)
+	$(MAKE_DASH_F) $(call sane-filter-out,SANE_CLEAN)
 	$(MAKE_DASH_F) posthook/$@
 
 
@@ -1315,7 +1354,7 @@ debug/%:
 .PHONY: debug
 debug: prehook/debug
 debug: ## Debug environment and software versions.
-	$(MAKE_DASH_F) $(SANE_DEBUG)
+	$(MAKE_DASH_F) $(call sane-filter-out,SANE_DEBUG)
 	$(MAKE_DASH_F) posthook/$@
 # END # target.std.inc.mk
 

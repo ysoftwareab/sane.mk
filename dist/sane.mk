@@ -3,7 +3,7 @@
 # https://github.com/ysoftwareab/sane.mk
 #
 # Licensed under the MIT License. See LICENSE.
-# version: 0.1.4
+# version: 0.1.5
 
 ifndef SANE_MK_INCLUDED
 
