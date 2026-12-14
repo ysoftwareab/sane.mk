@@ -25,8 +25,7 @@ BATS_FILES += \
 	$(BATS_FILES_EXT) \
 	$(BATS_FILES_SHEBANG) \
 
-BATS_FILES_EXT = $(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "\.bats$$")
-
+BATS_FILES_EXT = $(filter %.bats,$(GIT_LS_ONCE))
 
 BATS_FILES_SHEBANG = \
 	$(shell printf '%s\n' $(GIT_LS_ONCE) | \

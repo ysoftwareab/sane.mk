@@ -8,7 +8,7 @@ PATH_AQUA += $(AQUA_BIN)
 endif
 
 DEFAULT_FILES_FILTER_OUT += \
-	$(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "aqua-checksums\.json$$") \
+	$(filter %aqua-checksums.json,$(GIT_LS_ONCE)) \
 
 # ------------------------------------------------------------------------------
 

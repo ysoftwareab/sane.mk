@@ -1,4 +1,4 @@
-PYTHON_FILES_EXT = $(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "\.py$$")
+PYTHON_FILES_EXT = $(filter %.py,$(GIT_LS_ONCE))
 PYTHON_FILES_SHEBANG = \
 	$(shell printf '%s\n' $(GIT_LS_ONCE) | \
 		while read -r FILE; do \

@@ -8,8 +8,7 @@ AI_SLOP_DETECTOR_FILES += \
 	$(AI_SLOP_DETECTOR_FILES_EXT) \
 	$(AI_SLOP_DETECTOR_FILES_SHEBANG) \
 
-AI_SLOP_DETECTOR_FILES_EXT = $(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "\.jsx?$$" -e "\.py$$" -e "\.tsx?$$")
-
+AI_SLOP_DETECTOR_FILES_EXT = $(filter %.js %.jsx %.py %.ts %.tsx,$(GIT_LS_ONCE))
 
 AI_SLOP_DETECTOR_FILES_SHEBANG = \
 	$(shell printf '%s\n' $(GIT_LS_ONCE) | \

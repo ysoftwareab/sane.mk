@@ -9,7 +9,7 @@ ACTIONLINT_FLAGS += \
 ACTIONLINT_FILES += \
 	$(ACTIONLINT_FILES_EXT) \
 
-ACTIONLINT_FILES_EXT = $(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "^\.github/workflows/.*\.yml$$")
+ACTIONLINT_FILES_EXT = $(filter .github/workflows/%.yml,$(GIT_LS_ONCE))
 
 ACTIONLINT_FILES_FILTER_OUT += \
 	$(DEFAULT_FILES_FILTER_OUT) \

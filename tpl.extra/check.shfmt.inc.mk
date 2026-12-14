@@ -10,7 +10,7 @@ SHFMT_FILES += \
 	$(SHFMT_FILES_EXT) \
 	$(SHFMT_FILES_SHEBANG) \
 
-SHFMT_FILES_EXT = $(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "\.sh$$")
+SHFMT_FILES_EXT = $(filter %.sh,$(GIT_LS_ONCE))
 
 SHFMT_FILES_SHEBANG = $(SHELLCHECK_FILES_SHEBANG)
 

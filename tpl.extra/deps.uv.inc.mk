@@ -3,7 +3,7 @@ UVX ?= $(call which,UVX,uvx)
 $(foreach VAR,UV UVX,$(call make-lazy,$(VAR)))
 
 DEFAULT_FILES_FILTER_OUT += \
-	$(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "uv\.lock$$") \
+	$(filter %uv.lock,$(GIT_LS_ONCE)) \
 
 # ------------------------------------------------------------------------------
 

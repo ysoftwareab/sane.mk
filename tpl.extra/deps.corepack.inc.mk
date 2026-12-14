@@ -8,8 +8,8 @@ PATH_COREPACK += $(MAKE_PATH)/node_modules/.bin
 endif
 
 DEFAULT_FILES_FILTER_OUT += \
-	$(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "package-lock\.json$$") \
-	$(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "pnpm-lock\.yaml$$") \
+	$(filter %package-lock.json,$(GIT_LS_ONCE)) \
+	$(filter %pnpm-lock.yaml,$(GIT_LS_ONCE)) \
 
 # ------------------------------------------------------------------------------
 

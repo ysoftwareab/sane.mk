@@ -20,7 +20,7 @@ endif
 $(call make-lazy-once,PATH_MISE)
 
 DEFAULT_FILES_FILTER_OUT += \
-	$(shell printf '%s\n' $(GIT_LS_ONCE) | $(GREP) -e "mise.lock$$") \
+	$(filter %mise.lock,$(GIT_LS_ONCE)) \
 
 # ------------------------------------------------------------------------------
 
