@@ -1,0 +1,49 @@
+tpl.extra/deps.aqua.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 11
+tpl.extra/check.markdownlint.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 13,19
+tpl.extra/deps.mise.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 23
+tpl.extra/misc.scc.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 11
+tpl.extra/misc.python.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 1,3
+tpl.extra/deps.uv.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 6
+tpl.extra/test.pytest.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 10
+exe.misc.inc.mk
+  s_ccd64d5b22a2f2::t_75a7c10b46a77d 34-36
+tpl.extra/check.editorconfig-checker.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 16
+tpl.extra/check.shfmt.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 13
+tpl.extra/check.actionlint.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 12
+tpl.full/check.ai-slop-detector.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 11,15
+tpl.extra/check.shellcheck.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 10,16
+tpl.extra/deps.corepack.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 11-12
+tpl.extra/test.bats.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 28,32
+tpl.extra/check.yamllint.inc.mk
+  s_ccd64d5b22a2f2::t_dc59d943e7a888 11,17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cb013d0fb1c9b8eebf3a6cc0f796b7deb5940b88",
+  "prompts": {},
+  "sessions": {
+    "s_ccd64d5b22a2f2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3f6cb764-8a35-4062-b114-5b4d4e335b24",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
