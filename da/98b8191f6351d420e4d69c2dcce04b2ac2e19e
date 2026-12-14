@@ -1,0 +1,52 @@
+tpl.extra/deps.corepack.inc.mk
+  s_ccd64d5b22a2f2::t_d6214c37a68be8 11-12
+tpl.extra/deps.aqua.inc.mk
+  s_ccd64d5b22a2f2::t_7083e095967cb3 11
+tpl.extra/check.ruff.inc.mk
+  s_ccd64d5b22a2f2::t_75a0dd3dc104f4 18
+tpl.extra/misc.scc.inc.mk
+  s_ccd64d5b22a2f2::t_259a5da3efd029 11
+tpl.extra/check.shellcheck.inc.mk
+  s_ccd64d5b22a2f2::t_75a0dd3dc104f4 12
+  s_ccd64d5b22a2f2::t_ff62cd82d3503d 10
+tpl.extra/test.bats.inc.mk
+  s_ccd64d5b22a2f2::t_b485c32cb8097c 28
+tpl.extra/check.editorconfig-checker.inc.mk
+  s_ccd64d5b22a2f2::t_2080823f5bc804 16
+tpl.extra/check.markdownlint.inc.mk
+  s_ccd64d5b22a2f2::t_9ac585c70d4f2e 13
+  s_ccd64d5b22a2f2::t_75a0dd3dc104f4 15
+tpl.extra/misc.python.inc.mk
+  s_ccd64d5b22a2f2::t_74721ca3051c36 1
+tpl.extra/deps.uv.inc.mk
+  s_ccd64d5b22a2f2::t_e0d60c2a7b1863 6
+tpl.extra/deps.mise.inc.mk
+  s_ccd64d5b22a2f2::t_b690c93d2c885d 23
+tpl.extra/test.pytest.inc.mk
+  s_ccd64d5b22a2f2::t_831213f3e384f2 10
+tpl.extra/check.shfmt.inc.mk
+  s_ccd64d5b22a2f2::t_65175d1114117b 13
+tpl.extra/check.yamllint.inc.mk
+  s_ccd64d5b22a2f2::t_79090d6efc104e 11
+  s_ccd64d5b22a2f2::t_75a0dd3dc104f4 13
+tpl.extra/check.actionlint.inc.mk
+  s_ccd64d5b22a2f2::t_8488170e7f0733 12
+tpl.full/check.ai-slop-detector.inc.mk
+  s_ccd64d5b22a2f2::t_de40f553cbc6e5 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "da98b8191f6351d420e4d69c2dcce04b2ac2e19e",
+  "prompts": {},
+  "sessions": {
+    "s_ccd64d5b22a2f2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3f6cb764-8a35-4062-b114-5b4d4e335b24",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Andrei Neculau <andrei.neculau@gmail.com>"
+    }
+  }
+}
